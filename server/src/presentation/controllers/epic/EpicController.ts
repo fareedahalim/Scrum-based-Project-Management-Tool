@@ -16,6 +16,7 @@ import { IGetEpicsByProjectUseCase } from "../../../application/interface/epic/I
 import { CreateEpicDTO } from "../../../application/dtos/epic/requestDTOs/CreateEpicDTO";
 import { UpdateEpicDTO } from "../../../application/dtos/epic/requestDTOs/UpdateEpicDTO";
 
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 import logger from "../../../config/logger";
 
 @injectable()
@@ -57,10 +58,12 @@ export class EpicController {
                 projectId,
             });
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: MESSAGES.EPIC.EPIC_CREATED_SUCCESSFULLY,
-                data: epic,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.EPIC.EPIC_CREATED_SUCCESSFULLY,
+                epic
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -93,7 +96,7 @@ export class EpicController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -117,10 +120,12 @@ export class EpicController {
                 epicId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.EPIC.EPIC_UPDATED_SUCCESSFULLY,
-                data: epic,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.EPIC.EPIC_UPDATED_SUCCESSFULLY,
+                epic
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -155,7 +160,7 @@ export class EpicController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -177,10 +182,12 @@ export class EpicController {
                 epicId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.EPIC.EPIC_ARCHIVED_SUCCESSFULLY,
-                data: epic,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.EPIC.EPIC_ARCHIVED_SUCCESSFULLY,
+                epic
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -210,7 +217,7 @@ export class EpicController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -235,10 +242,12 @@ export class EpicController {
                 count: epics.length,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.EPIC.EPICS_FETCHED_SUCCESSFULLY,
-                data: epics,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.EPIC.EPICS_FETCHED_SUCCESSFULLY,
+                epics
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -263,7 +272,7 @@ export class EpicController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 }

@@ -233,9 +233,10 @@ const TeamDetailsPage = () => {
                                         onClick={() =>
                                             setIsChangeLeadModalOpen(true)
                                         }
-                                        className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900"
+                                        disabled={!members || members.length === 0}
+                                        className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
                                     >
-                                        Change Lead
+                                        {team.lead ? "Change Lead" : "Assign Team Lead"}
                                     </button>
 
                                 </div>
@@ -334,20 +335,20 @@ const TeamDetailsPage = () => {
                                     Loading team members...
                                 </p>
 
-                            /* Error */
+                                /* Error */
                             ) : isMembersError ? (
                                 <p className="text-sm text-red-500">
                                     Failed to load team members.
                                 </p>
 
-                            /* Empty */
+                                /* Empty */
                             ) : !members ||
                                 members.length === 0 ? (
                                 <p className="text-sm text-gray-500">
                                     No team members found.
                                 </p>
 
-                            /* Members List */
+                                /* Members List */
                             ) : (
                                 <div className="space-y-3">
 

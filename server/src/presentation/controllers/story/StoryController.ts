@@ -20,8 +20,8 @@ import { IGetStoryByIdUseCase } from "../../../application/interface/story/IGetS
 
 import { CreateStoryDTO } from "../../../application/dtos/story/requestDTOs/CreateStoryDTO";
 import { UpdateStoryDTO } from "../../../application/dtos/story/requestDTOs/UpdateStoryDTO";
-
 import logger from "../../../config/logger";
+import { sendError, sendSuccess } from "../../../shared/utils/apiResponse";
 
 @injectable()
 export class StoryController {
@@ -69,10 +69,12 @@ export class StoryController {
                 userId: createdBy,
             });
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: MESSAGES.STORY.STORY_CREATED_SUCCESSFULLY,
-                data: story,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.STORY.STORY_CREATED_SUCCESSFULLY,
+                story
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -103,7 +105,7 @@ export class StoryController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -131,10 +133,12 @@ export class StoryController {
                 userId: updatedBy,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.STORY.STORY_UPDATED_SUCCESSFULLY,
-                data: story,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.STORY.STORY_UPDATED_SUCCESSFULLY,
+                story
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -168,7 +172,7 @@ export class StoryController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -194,10 +198,12 @@ export class StoryController {
                 userId: archivedBy,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.STORY.STORY_ARCHIVED_SUCCESSFULLY,
-                data: story,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.STORY.STORY_ARCHIVED_SUCCESSFULLY,
+                story
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -226,7 +232,7 @@ export class StoryController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -278,10 +284,12 @@ export class StoryController {
                 limit: filters.limit,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.STORY.STORIES_FETCHED_SUCCESSFULLY,
-                data: result,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.STORY.STORIES_FETCHED_SUCCESSFULLY,
+                result
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -289,8 +297,7 @@ export class StoryController {
                     : STORY_ERRORS.STORIES_FETCH_FAILED;
 
             const status =
-                message === STORY_ERRORS.STORY_PROJECT_NOT_FOUND ||
-                    message === "Project not found."
+                message === STORY_ERRORS.STORY_PROJECT_NOT_FOUND
                     ? HTTP_STATUS.NOT_FOUND
                     : HTTP_STATUS.INTERNAL_SERVER_ERROR;
 
@@ -306,7 +313,7 @@ export class StoryController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -333,10 +340,12 @@ export class StoryController {
                 includeArchived,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.STORY.STORIES_FETCHED_SUCCESSFULLY,
-                data: stories,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.STORY.STORIES_FETCHED_SUCCESSFULLY,
+                stories
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -362,37 +371,39 @@ export class StoryController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
     getStoryById = async (
-    req: AuthRequest,
-    res: Response
-): Promise<void> => {
-    const storyId = req.params.storyId as string;
+        req: AuthRequest,
+        res: Response
+    ): Promise<void> => {
+        const storyId = req.params.storyId as string;
 
-    try {
-const story = await this._getStoryByIdUseCase.execute(
-    storyId,
-    req.user!.userId
-);
-        res.status(HTTP_STATUS.OK).json({
-            message: MESSAGES.STORY.STORIES_FETCHED_SUCCESSFULLY,
-            data: story,
-        });
-    } catch (error) {
-        const message =
-            error instanceof Error
-                ? error.message
-                : STORY_ERRORS.STORIES_FETCH_FAILED;
+        try {
+            const story = await this._getStoryByIdUseCase.execute(
+                storyId,
+                req.user!.userId
+            );
 
-        const status =
-            message === "Story not found."
-                ? HTTP_STATUS.NOT_FOUND
-                : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.STORY.STORIES_FETCHED_SUCCESSFULLY,
+                story
+            );
+        } catch (error) {
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : STORY_ERRORS.STORIES_FETCH_FAILED;
 
-        res.status(status).json({ message });
-    }
-};
+            const status =
+                message === STORY_ERRORS.STORY_NOT_FOUND ? HTTP_STATUS.NOT_FOUND
+                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+
+            sendError(res, status, message);
+        }
+    };
 }

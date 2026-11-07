@@ -4,7 +4,7 @@ export interface TeamDocument extends Document {
     _id: Types.ObjectId;
     name: string;
     description: string;
-    lead: Types.ObjectId;
+    lead: Types.ObjectId | null;
     isDeleted: boolean;
     deletedAt: Date | null;
     createdAt: Date;
@@ -18,7 +18,7 @@ const teamSchema = new mongoose.Schema<TeamDocument>(
             type: String,
             required: true,
             trim: true,
-            
+
         },
 
         description: {
@@ -28,10 +28,10 @@ const teamSchema = new mongoose.Schema<TeamDocument>(
         },
 
         lead: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
-            required: true,
-        },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    default: null,
+},
 
         isDeleted: {
             type: Boolean,
@@ -65,6 +65,6 @@ teamSchema.index(
 );
 
 export const TeamModel = mongoose.model<TeamDocument>(
- 'Team',
- teamSchema
+    'Team',
+    teamSchema
 );

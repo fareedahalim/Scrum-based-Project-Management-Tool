@@ -8,7 +8,7 @@ export class TeamMapper {
             _id: doc._id.toString(),
             name: doc.name,
             description: doc.description,
-            lead: doc.lead.toString(),
+            lead: doc.lead ? doc.lead.toString() : null,
             isDeleted: doc.isDeleted,
             deletedAt: doc.deletedAt,
             createdAt: doc.createdAt,

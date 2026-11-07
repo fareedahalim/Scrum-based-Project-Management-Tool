@@ -26,4 +26,12 @@ router.post(
     sprintPlanningMeetingController.createMeeting
 );
 
+// Get Sprint Planning Meeting by ID
+
+router.get(
+    ROUTES.MEETING.GET_MEETING_BY_ID,
+    authMiddleware.authenticate,
+    sprintPlanningMeetingController.getMeetingById
+);
+
 export default router;

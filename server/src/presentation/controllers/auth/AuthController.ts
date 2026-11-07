@@ -24,6 +24,7 @@ import { MESSAGES } from "../../../domain/constants/messages";
 import { ERROR_MESSAGES, USER_ERRORS } from "../../../domain/constants/errorMessages";
 import { env } from "../../../config/env";
 import logger from "../../../config/logger";
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 
 @injectable()
 export class AuthController {
@@ -80,13 +81,16 @@ export class AuthController {
 
             logger.info("User registration OTP sent");
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.OTP.OTP_SENT,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.OTP.OTP_SENT
+            );
         } catch (error: unknown) {
             logger.error("User registration failed", {
                 error: error instanceof Error ? error.message : "Unknown error",
             });
+
             next(error);
         }
     };
@@ -104,9 +108,11 @@ export class AuthController {
 
         logger.info("Email verification successful");
 
-        res.status(HTTP_STATUS.OK).json({
-            message: MESSAGES.OTP.OTP_VERIFIED_SUCCESSFULL,
-        });
+        sendSuccess(
+            res,
+            HTTP_STATUS.OK,
+            MESSAGES.OTP.OTP_VERIFIED_SUCCESSFULL
+        );
     };
 
     resendOtp = async (
@@ -119,9 +125,11 @@ export class AuthController {
 
         logger.info("Email verification OTP resent");
 
-        res.json({
-            message: MESSAGES.OTP.RESEND_OTP_SUCCESSFULL,
-        });
+        sendSuccess(
+            res,
+            HTTP_STATUS.OK,
+            MESSAGES.OTP.RESEND_OTP_SUCCESSFULL
+        );
     };
 
     login = async (
@@ -145,10 +153,12 @@ export class AuthController {
 
             logger.info("Login successful");
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.LOGIN_SUCCESS,
-                data: response,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.LOGIN_SUCCESS,
+                response
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -159,9 +169,11 @@ export class AuthController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.UNPROCESSABLE_ENTITY).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.UNPROCESSABLE_ENTITY,
+                message
+            );
         }
     };
 
@@ -172,9 +184,11 @@ export class AuthController {
         const refreshToken = req.cookies.refreshToken;
 
         if (!refreshToken) {
-            res.status(HTTP_STATUS.UNAUTHORIZED).json({
-                message: ERROR_MESSAGES.REFRESH_TOKEN_MISSING,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.UNAUTHORIZED,
+                ERROR_MESSAGES.REFRESH_TOKEN_MISSING
+            );
             return;
         }
 
@@ -187,10 +201,12 @@ export class AuthController {
 
             logger.info("Refresh token renewed");
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.REFRESH_TOKEN.REFRESH_SUCCESSFUL,
-                data: response,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.REFRESH_TOKEN.REFRESH_SUCCESSFUL,
+                response
+            );
         } catch (error: unknown) {
             logger.warn("Refresh token renewal failed", {
                 error: error instanceof Error ? error.message : "Unknown error",
@@ -203,9 +219,11 @@ export class AuthController {
                     ? error.message
                     : ERROR_MESSAGES.REFRESH_TOKEN_EXPIRED;
 
-            res.status(HTTP_STATUS.UNAUTHORIZED).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.UNAUTHORIZED,
+                message
+            );
         }
     };
 
@@ -222,9 +240,10 @@ export class AuthController {
 
             logger.info("Password reset request processed");
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.PASSWORD_UPDATED_SUCCESSFULLY,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+MESSAGES.USERS.PASSWORD_RESET_OTP_SENT            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -235,9 +254,11 @@ export class AuthController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.NOT_FOUND).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.NOT_FOUND,
+                message
+            );
         }
     };
 
@@ -249,9 +270,11 @@ export class AuthController {
 
         logger.info("Password reset OTP verified");
 
-        res.json({
-            message: MESSAGES.OTP.OTP_VERIFIED_SUCCESSFULL,
-        });
+        sendSuccess(
+            res,
+            HTTP_STATUS.OK,
+            MESSAGES.OTP.OTP_VERIFIED_SUCCESSFULL
+        );
     };
 
     resetPassword = async (
@@ -262,9 +285,11 @@ export class AuthController {
 
         logger.info("Password reset successful");
 
-        res.json({
-            message: MESSAGES.USERS.PASSWORD_RESET_SUCCESSFULLY,
-        });
+        sendSuccess(
+            res,
+            HTTP_STATUS.OK,
+            MESSAGES.USERS.PASSWORD_RESET_SUCCESSFULLY
+        );
     };
 
     logout = async (
@@ -283,9 +308,11 @@ export class AuthController {
 
             logger.info("User logged out");
 
-            res.json({
-                message: MESSAGES.USERS.LOGOUT_SECCESS,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.LOGOUT_SECCESS
+            );
         } catch (error: unknown) {
             logger.error("Logout failed", {
                 error: error instanceof Error ? error.message : "Unknown error",
@@ -324,9 +351,11 @@ export class AuthController {
             if (!code) {
                 logger.warn("Google OAuth callback received without a code");
 
-                res.status(400).json({
-                    message: "Google authorization code is missing",
-                });
+               sendError(
+    res,
+    HTTP_STATUS.BAD_REQUEST,
+    "Google authorization code is missing"
+);
                 return;
             }
 

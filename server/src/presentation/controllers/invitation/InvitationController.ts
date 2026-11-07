@@ -20,6 +20,7 @@ import {
 } from "../../../domain/constants/errorMessages";
 import { MESSAGES } from "../../../domain/constants/messages";
 
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 import logger from "../../../config/logger";
 
 @injectable()
@@ -39,7 +40,7 @@ export class InvitationController {
 
         @inject("ICancelInvitationUseCase")
         private readonly _cancelInvitationUseCase: ICancelInvitationUseCase
-    ) {}
+    ) { }
 
     createInvitation = async (
         req: AuthRequest,
@@ -54,9 +55,11 @@ export class InvitationController {
         if (!adminId) {
             logger.warn("Invitation creation attempted without authentication");
 
-            res.status(HTTP_STATUS.UNAUTHORIZED).json({
-                message: USER_ERRORS.UNAUTHORIZED,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.UNAUTHORIZED,
+                USER_ERRORS.UNAUTHORIZED
+            );
             return;
         }
 
@@ -70,10 +73,12 @@ export class InvitationController {
                 adminId,
             });
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: MESSAGES.INVITATION.INVITATION_CREATED_SUCCESSFULLY,
-                data: result,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.INVITATION.INVITATION_CREATED_SUCCESSFULLY,
+                result
+            );
         } catch (error: unknown) {
             logger.error("Failed to create invitation", {
                 error:
@@ -104,10 +109,11 @@ export class InvitationController {
 
             logger.info("Invitation accepted successfully");
 
-            res.status(HTTP_STATUS.OK).json({
-                message:
-                    INVITATION_ERRORS.INVITATION_ACCEPTED_SUCCESSFULLY,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.INVITATION.INVITATION_ACCEPTED_SUCCESSFULLY
+            );
         } catch (error: unknown) {
             logger.warn("Invitation acceptance failed", {
                 error:
@@ -149,9 +155,11 @@ export class InvitationController {
         ) {
             logger.warn("Invalid invitation status filter supplied");
 
-            res.status(HTTP_STATUS.BAD_REQUEST).json({
-                message: "Invalid invitation status",
-            });
+            sendError(
+                res,
+                HTTP_STATUS.BAD_REQUEST,
+                INVITATION_ERRORS.INVALID_INVITATION_STATUS
+            );
             return;
         }
 
@@ -170,9 +178,10 @@ export class InvitationController {
                 limit,
             });
 
-            res.status(HTTP_STATUS.BAD_REQUEST).json({
-                message: "Invalid page or limit",
-            });
+            sendError(
+                res,
+                HTTP_STATUS.BAD_REQUEST,
+                INVITATION_ERRORS.INVALID_INVITATION_PAGINATION);
             return;
         }
 
@@ -192,16 +201,19 @@ export class InvitationController {
                 count: result.invitations.length,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Invitations fetched successfully",
-                data: result.invitations,
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.INVITATION.INVITATIONS_FETCHED_SUCCESSFULLY, {
+                invitations: result.invitations,
                 pagination: {
                     total: result.total,
                     page: result.page,
                     limit: result.limit,
                     totalPages: result.totalPages,
                 },
-            });
+            }
+            );
         } catch (error: unknown) {
             logger.error("Failed to fetch invitations", {
                 error:
@@ -227,9 +239,10 @@ export class InvitationController {
                 invitationId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Invitation resent successfully",
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.INVITATION.INVITATION_RESENT_SUCCESSFULLY);
         } catch (error: unknown) {
             logger.error("Failed to resend invitation", {
                 invitationId,
@@ -256,9 +269,10 @@ export class InvitationController {
                 invitationId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Invitation cancelled successfully",
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.INVITATION.INVITATION_CANCELLED_SUCCESSFULLY,);
         } catch (error: unknown) {
             logger.error("Failed to cancel invitation", {
                 invitationId,

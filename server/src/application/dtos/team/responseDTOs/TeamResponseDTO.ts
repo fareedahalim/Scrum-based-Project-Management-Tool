@@ -6,7 +6,7 @@ export interface TeamResponseDTO {
     id: string;
     firstName: string;
     lastName: string;
-  };
+  } | null;
   createdAt: Date;
   updatedAt: Date;
 }

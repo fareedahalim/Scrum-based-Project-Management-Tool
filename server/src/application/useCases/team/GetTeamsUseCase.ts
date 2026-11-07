@@ -36,21 +36,25 @@ export class GetTeamsUseCase
         const teamResponses = await Promise.all(
             teams.map(async (team) => {
 
-                const lead = await this._userRepo.findById(
-                    team.lead
-                );
+                let leadData = null;
+
+                if (team.lead) {
+                    const lead = await this._userRepo.findById(
+                        team.lead
+                    );
+
+                    leadData = {
+                        id: team.lead,
+                        firstName: lead?.firstName ?? "",
+                        lastName: lead?.lastName ?? "",
+                    };
+                }
 
                 return {
                     id: team._id!,
                     name: team.name,
                     description: team.description,
-
-                    lead: {
-                        id: team.lead,
-                        firstName: lead?.firstName ?? "",
-                        lastName: lead?.lastName ?? "",
-                    },
-
+                    lead: leadData,
                     createdAt: team.createdAt,
                     updatedAt: team.updatedAt,
                 };

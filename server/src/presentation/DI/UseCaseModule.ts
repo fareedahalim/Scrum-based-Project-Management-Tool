@@ -117,6 +117,8 @@ import { ICreateSprintPlanningUseCase } from "../../application/interface/meetin
 import { CreateSprintPlanningMeetingUseCase } from "../../application/useCases/meeting/CreateSprintPlanningMeetingUseCase";
 import { IMarkAllNotificationsAsReadUseCase } from "../../application/interface/notification/IMarkAllNotificationsAsReadUseCase";
 import { MarkAllNotificationsAsReadUseCase } from "../../application/useCases/notification/MarkAllNotificationsAsReadUseCase";
+import { IGetSprintPlanningMeetingUseCase } from "../../application/interface/meeting/IGetSprintPlanningMeetingUseCase";
+import { GetSprintPlanningMeetingUseCase } from "../../application/useCases/meeting/GetSprintPlanningMeetingUseCase";
 
 export class UseCaseModule {
     static registerModule(): void {
@@ -388,6 +390,13 @@ export class UseCaseModule {
         container.register<ICreateSprintPlanningUseCase>("ICreateSprintPlanningUseCase", {
             useClass: CreateSprintPlanningMeetingUseCase,
         });
+
+        container.register<IGetSprintPlanningMeetingUseCase>("IGetSprintPlanningMeetingUseCase",{
+        useClass: GetSprintPlanningMeetingUseCase,
+
+        }
+    
+);
 
         
 

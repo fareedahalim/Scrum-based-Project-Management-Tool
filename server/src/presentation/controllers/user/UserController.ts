@@ -18,7 +18,9 @@ import { IDeactivateUserUseCase } from "../../../application/interface/user/IDea
 
 import { AuthRequest } from "../../middlewares/auth/authMiddleware";
 import { UserRoles } from "../../../domain/enums/UserRole";
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 import logger from "../../../config/logger";
+
 
 @injectable()
 export class UserController {
@@ -37,7 +39,7 @@ export class UserController {
 
         @inject("IDeactivateUserUseCase")
         private readonly _deactivateUserUseCase: IDeactivateUserUseCase
-    ) {}
+    ) { }
 
     // GET USERS WITH SEARCH, FILTERS AND PAGINATION
     getUsers = async (
@@ -70,9 +72,10 @@ export class UserController {
                     role: rawRole,
                 });
 
-                res.status(HTTP_STATUS.BAD_REQUEST).json({
-                    message: "Invalid user role",
-                });
+                sendError(
+                    res,
+                    HTTP_STATUS.BAD_REQUEST,
+                    USER_ERRORS.INVALID_USER_ROLE);
                 return;
             }
 
@@ -88,9 +91,10 @@ export class UserController {
                     status: rawStatus,
                 });
 
-                res.status(HTTP_STATUS.BAD_REQUEST).json({
-                    message: "Invalid user status",
-                });
+                sendError(
+                    res,
+                    HTTP_STATUS.BAD_REQUEST,
+                    USER_ERRORS.INVALID_USER_STATUS);
                 return;
             }
 
@@ -109,9 +113,10 @@ export class UserController {
                     limit,
                 });
 
-                res.status(HTTP_STATUS.BAD_REQUEST).json({
-                    message: "Invalid page or limit",
-                });
+                sendError(
+                    res,
+                    HTTP_STATUS.BAD_REQUEST,
+                    USER_ERRORS.INVALID_USER_PAGINATION);
                 return;
             }
 
@@ -133,17 +138,21 @@ export class UserController {
                 total: result.total,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.USERS_FETCH_SUCCESSFULLY,
-                data: result.users,
-                pagination: {
-                    total: result.total,
-                    page: result.page,
-                    limit: result.limit,
-                    totalPages: result.totalPages,
-                },
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.USERS_FETCH_SUCCESSFULLY,
+                {
+                    users: result.users,
+                    pagination: {
+                        total: result.total,
+                        page: result.page,
+                        limit: result.limit,
+                        totalPages: result.totalPages,
+                    },
+                }
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -153,9 +162,11 @@ export class UserController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -174,10 +185,11 @@ export class UserController {
                     userId,
                 });
 
-                res.status(HTTP_STATUS.NOT_FOUND).json({
-                    message: USER_ERRORS.USER_NOT_FOUND,
-                    data: null,
-                });
+                sendError(
+                    res,
+                    HTTP_STATUS.NOT_FOUND,
+                    USER_ERRORS.USER_NOT_FOUND
+                );
                 return;
             }
 
@@ -185,11 +197,13 @@ export class UserController {
                 userId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.USER_FETCHED_SUCCESSFULLY,
-                data: user,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.USER_FETCHED_SUCCESSFULLY,
+                user
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -200,9 +214,11 @@ export class UserController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -225,11 +241,13 @@ export class UserController {
                 userId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.USER_UPDATED_SUCCESSFULLY,
-                data: user,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.USER_UPDATED_SUCCESSFULLY,
+                user
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -240,9 +258,11 @@ export class UserController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -260,11 +280,13 @@ export class UserController {
                 userId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.USER_ACTIVATED_SUCCESSFULLY,
-                data: user,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.USER_ACTIVATED_SUCCESSFULLY,
+                user
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -275,9 +297,11 @@ export class UserController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -294,9 +318,11 @@ export class UserController {
                     targetUserId: userId,
                 });
 
-                res.status(HTTP_STATUS.UNAUTHORIZED).json({
-                    message: ERROR_MESSAGES.UNAUTHORIZED,
-                });
+                sendError(
+                    res,
+                    HTTP_STATUS.UNAUTHORIZED,
+                    ERROR_MESSAGES.UNAUTHORIZED
+                );
                 return;
             }
 
@@ -312,11 +338,13 @@ export class UserController {
                 performedBy: currentUserId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.USERS.USER_DEACTIVATED_SUCCESSFULLY,
-                data: user,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.USERS.USER_DEACTIVATED_SUCCESSFULLY,
+                user
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -327,9 +355,11 @@ export class UserController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 }

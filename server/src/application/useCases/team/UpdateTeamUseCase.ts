@@ -95,12 +95,22 @@ export class UpdateTeamUseCase
             );
         }
 
-        const leadUser = await this._userRepo.findById(
-            updatedTeam.lead
-        );
+        let leadData = null;
 
-        if (!leadUser) {
-            throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+        if (updatedTeam.lead) {
+            const leadUser = await this._userRepo.findById(
+                updatedTeam.lead
+            );
+
+            if (!leadUser) {
+                throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+            }
+
+            leadData = {
+                id: updatedTeam.lead,
+                firstName: leadUser.firstName,
+                lastName: leadUser.lastName,
+            };
         }
 
         // 5. Return response
@@ -108,11 +118,7 @@ export class UpdateTeamUseCase
             id: updatedTeam._id!,
             name: updatedTeam.name,
             description: updatedTeam.description,
-            lead: {
-                id: updatedTeam.lead,
-                firstName: leadUser.firstName,
-                lastName: leadUser.lastName,
-            },
+            lead: leadData,
             createdAt: updatedTeam.createdAt,
             updatedAt: updatedTeam.updatedAt,
         };

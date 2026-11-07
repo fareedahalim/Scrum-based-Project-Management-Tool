@@ -44,12 +44,25 @@ export class GetMyTeamUseCase implements IGetMyTeamUseCase {
         }
 
         // 3. Find the team lead.
-        const leadUser =
-            await this._userRepo.findById(team.lead);
+       // 3. Find the team lead, if assigned.
+let leadData = null;
 
-        if (!leadUser || !leadUser.isActive) {
-            throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
-        }
+if (team.lead) {
+    const leadUser =
+        await this._userRepo.findById(team.lead);
+
+    if (!leadUser || !leadUser.isActive) {
+        throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+    }
+
+    leadData = {
+        id: leadUser._id!,
+        firstName: leadUser.firstName,
+        lastName: leadUser.lastName,
+        email: leadUser.email,
+        profileImage: leadUser.profileImage,
+    };
+}
 
         // 4. Get all team memberships.
         const teamMemberships =
@@ -79,13 +92,7 @@ export class GetMyTeamUseCase implements IGetMyTeamUseCase {
             id: team._id!,
             name: team.name,
             description: team.description,
-            lead: {
-                id: leadUser._id!,
-                firstName: leadUser.firstName,
-                lastName: leadUser.lastName,
-                email: leadUser.email,
-                profileImage: leadUser.profileImage,
-            },
+           lead: leadData,
             members,
             createdAt: team.createdAt,
             updatedAt: team.updatedAt,

@@ -30,6 +30,7 @@ import {
   useMarkNotificationAsRead,
   useMarkAllNotificationsAsRead,
 } from "../../hooks/Notification/NotificationHooks";
+import { useGetMeetingById } from "../../hooks/Meeting/meetingHooks";
 
 import { useGetStoryById } from "../../hooks/Story/StoryHook";
 
@@ -47,6 +48,7 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [selectedStoryId, setSelectedStoryId] = useState("");
+  const [selectedMeetingId, setSelectedMeetingId] = useState("");
   const [notificationFilter, setNotificationFilter] = useState<
     "ALL" | "UNREAD"
   >("ALL");
@@ -64,6 +66,12 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
     isSuccess: isStoryFetched,
     isError: isStoryFetchError,
   } = useGetStoryById(selectedStoryId, Boolean(selectedStoryId));
+
+  const {
+    data: selectedMeeting,
+    isSuccess: isMeetingFetched,
+    isError: isMeetingFetchError,
+  } = useGetMeetingById(selectedMeetingId);
 
   const { mutate: logout, isPending } = useLogout();
 
@@ -104,22 +112,48 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
     navigate,
   ]);
 
+  useEffect(() => {
+    if (isMeetingFetched && selectedMeeting) {
+        navigate(
+            `/projects/${selectedMeeting.projectId}/meetings/${selectedMeeting.id}`
+        );
+
+        setSelectedMeetingId("");
+    }
+
+    if (isMeetingFetchError) {
+        setSelectedMeetingId("");
+    }
+}, [
+    isMeetingFetched,
+    isMeetingFetchError,
+    selectedMeeting,
+    navigate,
+]);
+
   const handleNotificationItemClick = (
     notification: Notification
-  ) => {
+) => {
     if (!notification.isRead) {
-      markAsRead(notification._id);
+        markAsRead(notification._id);
     }
 
     setIsNotificationOpen(false);
 
     if (
-      notification.eventType === "STORY_READY" &&
-      notification.resourceId
+        notification.eventType === "STORY_READY" &&
+        notification.resourceId
     ) {
-      setSelectedStoryId(notification.resourceId);
+        setSelectedStoryId(notification.resourceId);
     }
-  };
+
+    if (
+        notification.eventType === "SPRINT_PLANNING_MEETING" &&
+        notification.resourceId
+    ) {
+        setSelectedMeetingId(notification.resourceId);
+    }
+};
 
   const handleLogout = () => {
     logout(undefined, {
@@ -190,11 +224,10 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
               setIsNotificationOpen((prev) => !prev);
               setIsProfileOpen(false);
             }}
-            className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
-              isNotificationOpen
+            className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all ${isNotificationOpen
                 ? "bg-indigo-50 text-indigo-600"
                 : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
-            }`}
+              }`}
             aria-label="Notifications"
             aria-expanded={isNotificationOpen}
           >
@@ -247,11 +280,10 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
                   <button
                     type="button"
                     onClick={() => setNotificationFilter("ALL")}
-                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-                      notificationFilter === "ALL"
+                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${notificationFilter === "ALL"
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-500 hover:text-slate-800"
-                    }`}
+                      }`}
                   >
                     All
                   </button>
@@ -259,11 +291,10 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
                   <button
                     type="button"
                     onClick={() => setNotificationFilter("UNREAD")}
-                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-                      notificationFilter === "UNREAD"
+                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${notificationFilter === "UNREAD"
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-500 hover:text-slate-800"
-                    }`}
+                      }`}
                   >
                     Unread
                   </button>
@@ -296,9 +327,8 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
                   filteredNotifications.map((notification) => (
                     <div
                       key={notification._id}
-                      className={`group relative border-b border-slate-100 transition-colors hover:bg-slate-50 ${
-                        !notification.isRead ? "bg-indigo-50/40" : "bg-white"
-                      }`}
+                      className={`group relative border-b border-slate-100 transition-colors hover:bg-slate-50 ${!notification.isRead ? "bg-indigo-50/40" : "bg-white"
+                        }`}
                     >
                       <button
                         type="button"
@@ -307,21 +337,19 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
                         }
                         className="flex w-full gap-3 px-5 py-4 text-left"
                       >
-                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                          notification.isRead
+                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${notification.isRead
                             ? "bg-slate-100 text-slate-500"
                             : "bg-indigo-100 text-indigo-600"
-                        }`}>
+                          }`}>
                           <Sparkles size={18} />
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
-                            <p className={`text-[13px] leading-5 ${
-                              notification.isRead
+                            <p className={`text-[13px] leading-5 ${notification.isRead
                                 ? "font-medium text-slate-700"
                                 : "font-semibold text-slate-900"
-                            }`}>
+                              }`}>
                               {notification.message}
                             </p>
 
@@ -431,9 +459,8 @@ const DashboardHeader = ({ user }: DashboardHeaderProps) => {
 
             <ChevronDown
               size={15}
-              className={`hidden text-slate-400 transition-transform sm:block ${
-                isProfileOpen ? "rotate-180" : ""
-              }`}
+              className={`hidden text-slate-400 transition-transform sm:block ${isProfileOpen ? "rotate-180" : ""
+                }`}
             />
           </button>
 

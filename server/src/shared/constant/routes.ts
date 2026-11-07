@@ -90,6 +90,6 @@ export const ROUTES = {
 
     MEETING: {
     CREATE_SPRINT_PLANNING_MEETING: "/projects/:projectId/meetings/sprint-planning",
+    GET_MEETING_BY_ID: "/meetings/:meetingId",
 },
-
 }

@@ -1,25 +1,31 @@
 import { inject, injectable } from "tsyringe";
 import { Response } from "express";
+
 import { IGetNotificationsUseCase } from "../../../application/interface/notification/IGetNotificationsUseCase";
-import { HTTP_STATUS } from "../../../domain/constants/httpStatus";
-import { MESSAGES } from "../../../domain/constants/messages";
-import logger from "../../../config/logger";
-import { AuthRequest } from "../../middlewares/auth/authMiddleware";
 import { IMarkNotificationAsReadUseCase } from "../../../application/interface/notification/IMarkNotificationAsReadUseCase";
 import { IMarkAllNotificationsAsReadUseCase } from "../../../application/interface/notification/IMarkAllNotificationsAsReadUseCase";
+
+import { HTTP_STATUS } from "../../../domain/constants/httpStatus";
+import { MESSAGES } from "../../../domain/constants/messages";
+import { NOTIFICATION_ERRORS } from "../../../domain/constants/errorMessages";
+
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
+
+import logger from "../../../config/logger";
+import { AuthRequest } from "../../middlewares/auth/authMiddleware";
+
 @injectable()
 export class NotificationController {
     constructor(
         @inject("IGetNotificationsUseCase")
-        private _getNotificationsUseCase: IGetNotificationsUseCase,
+        private readonly _getNotificationsUseCase: IGetNotificationsUseCase,
 
         @inject("IMarkNotificationAsReadUseCase")
-        private _markNotificationAsReadUseCase: IMarkNotificationAsReadUseCase,
+        private readonly _markNotificationAsReadUseCase: IMarkNotificationAsReadUseCase,
 
         @inject("IMarkAllNotificationsAsReadUseCase")
-        private _markAllNotificationsAsReadUseCase: IMarkAllNotificationsAsReadUseCase,
-
-    ) { }
+        private readonly _markAllNotificationsAsReadUseCase: IMarkAllNotificationsAsReadUseCase
+    ) {}
 
     getNotifications = async (
         req: AuthRequest,
@@ -32,28 +38,32 @@ export class NotificationController {
 
             logger.info("Notifications fetched successfully", {
                 recipientId,
-                unreadCount: result.unreadCount
+                unreadCount: result.unreadCount,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.NOTIFICATION.NOTIFICATION_CREATED_SUCCESSFULLY,
-                data: result,
-            })
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.NOTIFICATION.NOTIFICATIONS_FETCHED_SUCCESSFULLY,
+                result
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to fetch notifications.";
+                    : NOTIFICATION_ERRORS.NOTIFICATIONS_FETCH_FAILED;
 
             logger.error("Failed to fetch notifications", {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
-    }
+    };
 
     markNotificationAsRead = async (
         req: AuthRequest,
@@ -63,20 +73,31 @@ export class NotificationController {
             const notificationId = req.params.notificationId as string;
             const recipientId = req.user!.userId;
 
-            const notification = await this._markNotificationAsReadUseCase.execute(notificationId, recipientId);
+            const notification =
+                await this._markNotificationAsReadUseCase.execute(
+                    notificationId,
+                    recipientId
+                );
 
-            logger.info('Notification marked as read', {
+            logger.info("Notification marked as read", {
                 notificationId,
-                recipientId
+                recipientId,
             });
+
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.NOTIFICATION.NOTIFICATION_MARKED_AS_READ_SUCCESSFULLY,
+                notification
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to mark notification as read.";
+                    : NOTIFICATION_ERRORS.NOTIFICATION_MARK_READ_FAILED;
 
             const status =
-                message === "Notification not found."
+                message === NOTIFICATION_ERRORS.NOTIFICATION_NOT_FOUND
                     ? HTTP_STATUS.NOT_FOUND
                     : HTTP_STATUS.INTERNAL_SERVER_ERROR;
 
@@ -86,9 +107,9 @@ export class NotificationController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
-    }
+    };
 
     markAllNotificationsAsRead = async (
         req: AuthRequest,
@@ -103,23 +124,26 @@ export class NotificationController {
                 recipientId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "All notifications marked as read successfully.",
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.NOTIFICATION.ALL_NOTIFICATIONS_MARKED_AS_READ_SUCCESSFULLY
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to mark all notifications as read.";
+                    : NOTIFICATION_ERRORS.NOTIFICATIONS_MARK_ALL_READ_FAILED;
 
             logger.error("Failed to mark all notifications as read", {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
-
 }

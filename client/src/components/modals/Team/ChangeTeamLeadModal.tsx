@@ -9,7 +9,7 @@ interface ChangeTeamLeadModalProps {
   isOpen: boolean;
   onClose: () => void;
   teamId: string;
-  currentLeadId: string;
+  currentLeadId?: string;
 }
 
 const ChangeTeamLeadModal = ({
@@ -80,11 +80,13 @@ const ChangeTeamLeadModal = ({
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-semibold text-gray-900">
-              Change Team Lead
+              {currentLeadId ? "Change Team Lead" : "Assign Team Lead"}
             </h2>
 
             <p className="mt-1 text-sm text-gray-500">
-              Select a member to become the new team lead.
+              {currentLeadId
+                ? "Select a member to become the new team lead."
+                : "Select a team member to assign as the team lead."}
             </p>
           </div>
 
@@ -163,8 +165,10 @@ const ChangeTeamLeadModal = ({
               className="rounded-lg bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {changeLeadMutation.isPending
-                ? "Changing..."
-                : "Change Lead"}
+                ? "Saving..."
+                : currentLeadId
+                  ? "Change Lead"
+                  : "Assign Lead"}
             </button>
           </div>
         </form>

@@ -13,9 +13,11 @@ export const createTeamSchema = z.object({
       .min(1, "Team description is required"),
 
     lead: z
-      .string({ message: "Team lead is required" })
+      .string()
       .trim()
-      .min(1, "Team lead is required"),
+      .min(1, "Team lead cannot be empty")
+      .nullable()
+      .optional(),
   }),
 });
 

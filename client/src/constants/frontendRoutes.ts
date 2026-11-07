@@ -24,11 +24,14 @@ export const FRONTEND_ROUTES = {
 
     PROJECTS: "/projects",
     PROJECT_DETAILS: "/projects/:projectId",
+    MEETING_DETAILS: "/projects/:projectId/meetings/:meetingId",
     EDIT_PROJECT: '/projects/:projectId/edit',
+
 
     PRODUCT_BACKLOG: "/projects/:projectId/backlog",
     BACKLOG_REVIEW: "/projects/:projectId/backlog/review",
     STORY_BACKLOG: "/projects/:projectId/stories",
+    
 
     NOTIFICATIONS: "/notifications",
     SETTINGS: "/settings",

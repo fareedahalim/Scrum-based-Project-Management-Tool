@@ -26,51 +26,54 @@ export class GetTeamByIdUseCase
         private _userRepo: IUserRepository
     ) { }
 
-    async execute(
-        teamId: string,
-        userId: string,
-        role: UserRoles
-    ): Promise<TeamResponseDTO> {
+    
+async execute(
+    teamId: string,
+    userId: string,
+    role: UserRoles
+): Promise<TeamResponseDTO> {
 
-        const team =
-            await this._teamRepo.findById(teamId);
+    const team = await this._teamRepo.findById(teamId);
 
-        if (!team) {
-            throw new Error(
-                TEAM_ERRORS.TEAM_NOT_FOUND
-            );
+    if (!team) {
+        throw new Error(TEAM_ERRORS.TEAM_NOT_FOUND);
+    }
+
+    if (role !== UserRoles.ADMIN) {
+        const membership = await this._teamMemberRepo.findMembership(
+            teamId,
+            userId
+        );
+
+        if (!membership) {
+            throw new Error(TEAM_ERRORS.TEAM_ACCESS_DENIED);
         }
+    }
 
+    let leadData = null;
 
-        if (role !== UserRoles.ADMIN) {
-            const membership =
-                await this._teamMemberRepo.findMembership(
-                    teamId,
-                    userId
-                );
-
-            if (!membership) {
-                throw new Error(
-                    TEAM_ERRORS.TEAM_ACCESS_DENIED
-                );
-            }
-        }
-
+    if (team.lead) {
         const leadUser = await this._userRepo.findById(team.lead);
+
         if (!leadUser) {
             throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
         }
-        return {
-            id: team._id!,
-            name: team.name,
-            description: team.description,
-            lead: {
-                id: team.lead,
-                firstName: leadUser.firstName,
-                lastName: leadUser.lastName,
-            },
-            createdAt: team.createdAt,
-            updatedAt: team.updatedAt,
+
+        leadData = {
+            id: team.lead,
+            firstName: leadUser.firstName,
+            lastName: leadUser.lastName,
         };
     }
+
+    return {
+        id: team._id!,
+        name: team.name,
+        description: team.description,
+        lead: leadData,
+        createdAt: team.createdAt,
+        updatedAt: team.updatedAt,
+    };
+}
+
 }

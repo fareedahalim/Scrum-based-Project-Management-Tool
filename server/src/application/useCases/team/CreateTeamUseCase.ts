@@ -37,54 +37,62 @@ export class CreateTeamUseCase implements ICreateTeamUseCase {
             throw new Error(TEAM_ERRORS.TEAM_ALREADY_EXISTS)
         }
 
-        const leadUser = await this._userRepo.findById(dto.lead)
+        let leadUser = null;
 
-        if(!leadUser) {
-            throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
-        }
+if (dto.lead) {
+    leadUser = await this._userRepo.findById(dto.lead);
 
-        if (leadUser.role !== UserRoles.MEMBER) {
-    throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+    if (!leadUser) {
+        throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+    }
+
+    if (leadUser.role !== UserRoles.MEMBER) {
+        throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+    }
+
+    const assignedUserIds =
+        await this._teamMemberRepo.getAssignedUserIds();
+
+    if (assignedUserIds.includes(leadUser._id!)) {
+        throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
+    }
 }
 
-const assignedUserIds =
-    await this._teamMemberRepo.getAssignedUserIds();
-
-if (assignedUserIds.includes(leadUser._id!)) {
-    throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
-}
-
-        
 const team: ITeamEntity = {
     name,
     description,
-    lead: dto.lead,
+    lead: dto.lead || null,
     isDeleted: false,
     deletedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),
 };
 
-        const createdTeam = await this._teamRepo.createTeam(team);
+const createdTeam = await this._teamRepo.createTeam(team);
 
-        const teamMember: ITeamMemberEntity = {
-            teamId: createdTeam._id!,
-            userId: dto.lead,
-            joinedAt: new Date(),
+if (dto.lead && leadUser) {
+    const teamMember: ITeamMemberEntity = {
+        teamId: createdTeam._id!,
+        userId: dto.lead,
+        joinedAt: new Date(),
+    };
+
+    await this._teamMemberRepo.addMember(teamMember);
+}
+
+return {
+    id: createdTeam._id!,
+    name: createdTeam.name,
+    description: createdTeam.description,
+    lead: leadUser
+        ? {
+            id: createdTeam.lead!,
+            firstName: leadUser.firstName,
+            lastName: leadUser.lastName,
         }
-        await this._teamMemberRepo.addMember(teamMember);
-
-        return {
-  id: createdTeam._id!,
-  name: createdTeam.name,
-  description: createdTeam.description,
-  lead: {
-    id: createdTeam.lead,
-    firstName: leadUser.firstName,
-    lastName: leadUser.lastName,
-  },
-  createdAt: createdTeam.createdAt,
-  updatedAt: createdTeam.updatedAt,
+        : null,
+    createdAt: createdTeam.createdAt,
+    updatedAt: createdTeam.updatedAt,
 };
     }
     

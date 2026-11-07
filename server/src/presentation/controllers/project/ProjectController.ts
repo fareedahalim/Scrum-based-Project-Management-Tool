@@ -5,27 +5,26 @@ import { inject, injectable } from "tsyringe";
 import { ICreateProjectUseCase } from "../../../application/interface/project/ICreateProjectUseCase";
 import { IUpdateProjectUseCase } from "../../../application/interface/project/IUpdateProjectUseCase";
 import { IGetProjectByIdUseCase } from "../../../application/interface/project/IGetProjectByIdUseCase";
-// import { IGetAllProjectsUseCase } from "../../../application/interface/project/IGetAllProjectsUseCase";
 import { IArchiveProjectUseCase } from "../../../application/interface/project/IArchiveProjectUseCase";
+import { IGetAllProjectsUseCase } from "../../../application/interface/project/IGetAllProjectUseCase";
 
-// import { CreateProjectDTO } from "../../../application/dtos/project/CreateProjectDTO";
-// import { UpdateProjectDTO } from "../../../application/dtos/project/UpdateProjectDTO";
+import { IGetProjectMembersUseCase } from "../../../application/interface/project/IGetProjectMembersUseCase";
+import { IAddProjectMemberUseCase } from "../../../application/interface/projectMember/IAddProjectMemberUseCase";
+import { IUpdateProjectMemberUseCase } from "../../../application/interface/projectMember/IUpdateProjectMemberUseCase";
+import { IRemoveProjectMemberUseCase } from "../../../application/interface/projectMember/IRemoveProjectMemberUseCase";
+import { IGetAvailableProjectMembersUseCase } from "../../../application/interface/projectMember/IGetAvailableProjectMembersUseCase";
 
+import { CreateProjectDTO } from "../../../application/dtos/project/requestDTOs/CreateProjectDTO";
+import { UpdateProjectDTO } from "../../../application/dtos/project/requestDTOs/UpdateProjectDTO";
+import { AddProjectMemberDTO } from "../../../application/dtos/projectMember/requestDTOs/AddProjectMemberDTO";
+
+import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
 import { MESSAGES } from "../../../domain/constants/messages";
 import { HTTP_STATUS } from "../../../domain/constants/httpStatus";
 import { PROJECT_ERRORS } from "../../../domain/constants/errorMessages";
 
 import { AuthRequest } from "../../middlewares/auth/authMiddleware";
-import { IGetAllProjectsUseCase } from "../../../application/interface/project/IGetAllProjectUseCase";
-import { CreateProjectDTO } from "../../../application/dtos/project/requestDTOs/CreateProjectDTO";
-import { UpdateProjectDTO } from "../../../application/dtos/project/requestDTOs/UpdateProjectDTO";
-import { IGetProjectMembersUseCase } from "../../../application/interface/project/IGetProjectMembersUseCase";
-import { IAddProjectMemberUseCase } from "../../../application/interface/projectMember/IAddProjectMemberUseCase";
-import { AddProjectMemberDTO } from "../../../application/dtos/projectMember/requestDTOs/AddProjectMemberDTO";
-import { IUpdateProjectMemberUseCase } from "../../../application/interface/projectMember/IUpdateProjectMemberUseCase";
-import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
-import { IRemoveProjectMemberUseCase } from "../../../application/interface/projectMember/IRemoveProjectMemberUseCase";
-import { IGetAvailableProjectMembersUseCase } from "../../../application/interface/projectMember/IGetAvailableProjectMembersUseCase";
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
@@ -60,7 +59,6 @@ export class ProjectController {
 
         @inject("IGetAvailableProjectMembersUseCase")
         private readonly _getAvailableProjectMembersUseCase: IGetAvailableProjectMembersUseCase,
-
     ) { }
 
     // Create Project
@@ -78,19 +76,24 @@ export class ProjectController {
                     createdBy
                 );
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: MESSAGES.PROJECT.PROJECT_CREATED_SUCCESSFULLY,
-                data: project,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.PROJECT.PROJECT_CREATED_SUCCESSFULLY,
+                project
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
                     : PROJECT_ERRORS.PROJECT_CREATION_FAILED;
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            const status =
+                error instanceof AppError
+                    ? error.statusCode
+                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+
+            sendError(res, status, message);
         }
     };
 
@@ -103,19 +106,24 @@ export class ProjectController {
             const projects =
                 await this._getAllProjectsUseCase.execute();
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.PROJECT.PROJECTS_FETCHED_SUCCESSFULLY,
-                data: projects,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECTS_FETCHED_SUCCESSFULLY,
+                projects
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
                     : PROJECT_ERRORS.PROJECTS_FETCH_FAILED;
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            const status =
+                error instanceof AppError
+                    ? error.statusCode
+                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+
+            sendError(res, status, message);
         }
     };
 
@@ -130,10 +138,12 @@ export class ProjectController {
             const project =
                 await this._getProjectByIdUseCase.execute(projectId);
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.PROJECT.PROJECT_FETCHED_SUCCESSFULLY,
-                data: project,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECT_FETCHED_SUCCESSFULLY,
+                project
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -141,11 +151,13 @@ export class ProjectController {
                     : PROJECT_ERRORS.PROJECT_FETCH_FAILED;
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.INTERNAL_SERVER_ERROR;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -164,26 +176,25 @@ export class ProjectController {
                     dto
                 );
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.PROJECT.PROJECT_UPDATED_SUCCESSFULLY,
-                data: project,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECT_UPDATED_SUCCESSFULLY,
+                project
+            );
         } catch (error) {
-    if (error instanceof AppError) {
-        res.status(error.statusCode).json({
-            success: false,
-            message: error.message,
-        });
-        return;
-    }
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : PROJECT_ERRORS.PROJECT_UPDATION_FAILED;
 
-    console.error("Update project failed:", error);
+            const status =
+                error instanceof AppError
+                    ? error.statusCode
+                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
 
-    res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-        success: false,
-        message: "Internal server error.",
-    });
-}
+            sendError(res, status, message);
+        }
     };
 
     // Archive Project
@@ -197,10 +208,12 @@ export class ProjectController {
             const project =
                 await this._archiveProjectUseCase.execute(projectId);
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.PROJECT.PROJECT_ARCHIVED_SUCCESSFULLY,
-                data: project,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECT_ARCHIVED_SUCCESSFULLY,
+                project
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -208,11 +221,13 @@ export class ProjectController {
                     : PROJECT_ERRORS.PROJECT_ARCHIVE_FAILED;
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.INTERNAL_SERVER_ERROR;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -227,10 +242,12 @@ export class ProjectController {
             const members =
                 await this._getProjectMembersUseCase.execute(projectId);
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Project members fetched successfully",
-                data: members,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECT_MEMBERS_FETCHED_SUCCESSFULLY,
+                members
+            );
         } catch (error) {
             const message =
                 error instanceof Error
@@ -238,11 +255,13 @@ export class ProjectController {
                     : PROJECT_ERRORS.PROJECT_FETCH_FAILED;
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.INTERNAL_SERVER_ERROR;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -261,22 +280,26 @@ export class ProjectController {
                     dto
                 );
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: "Project member added successfully",
-                data: membership,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.PROJECT.PROJECT_MEMBER_ADDED_SUCCESSFULLY,
+                membership
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to add project member";
+                    : PROJECT_ERRORS.PROJECT_MEMBER_ADD_FAILED;
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.BAD_REQUEST;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.BAD_REQUEST;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -297,22 +320,26 @@ export class ProjectController {
                     scrumRole
                 );
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Project member role updated successfully",
-                data: membership,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECT_MEMBER_ROLE_UPDATED_SUCCESSFULLY,
+                membership
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to update project member role";
+                    : PROJECT_ERRORS.PROJECT_MEMBER_UPDATE_FAILED;
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.BAD_REQUEST;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.BAD_REQUEST;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -330,21 +357,25 @@ export class ProjectController {
                 userId
             );
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Project member removed successfully",
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.PROJECT_MEMBER_REMOVED_SUCCESSFULLY
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to remove project member";
+                    : PROJECT_ERRORS.PROJECT_MEMBER_REMOVE_FAILED
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.BAD_REQUEST;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.BAD_REQUEST;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -359,25 +390,26 @@ export class ProjectController {
             const members =
                 await this._getAvailableProjectMembersUseCase.execute(projectId);
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Available project members fetched successfully",
-                data: members,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.PROJECT.AVAILABLE_PROJECT_MEMBERS_FETCHED_SUCCESSFULLY,
+                members
+            );
         } catch (error) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to fetch available project members";
+                    : PROJECT_ERRORS.AVAILABLE_PROJECT_MEMBERS_FETCH_FAILED;
 
             const status =
-                message === PROJECT_ERRORS.PROJECT_NOT_FOUND ||
-                    message === "Project not found"
-                    ? HTTP_STATUS.NOT_FOUND
-                    : HTTP_STATUS.BAD_REQUEST;
+                error instanceof AppError
+                    ? error.statusCode
+                    : message === PROJECT_ERRORS.PROJECT_NOT_FOUND
+                        ? HTTP_STATUS.NOT_FOUND
+                        : HTTP_STATUS.BAD_REQUEST;
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
-
-
 }

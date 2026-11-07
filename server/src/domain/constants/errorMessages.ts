@@ -12,7 +12,7 @@ export const ERROR_MESSAGES = {
     REFRESH_TOKEN_EXPIRED: "Refresh Token expired !",
     PASSWORD_NOT_MATCHING: "Password not matching",
     FORBIDDEN: "You do not have permission to perform this action",
-
+GOOGLE_AUTH_CODE_MISSING: "Google authorization code is missing",
     // OTP_RESEND_ERROR: "Error while resending otp",
     // INVALID_EMAIL: "Please provide a valid email",
     // PASSWORD_REQUIRED: "Password required",
@@ -27,7 +27,7 @@ export const ERROR_MESSAGES = {
     // ERROR_IN_LOGOUT: "Error while logging out !",
     // ERROR_CREATING_ACCESS_TOKEN: "Error while creating access token !",
     // ERROR_IN_RESETING_PASSWORD: "Error while reseting password !",
-    // INTERNAL_SERVER_ERROR: "Internal Server Error",
+    INTERNAL_SERVER_ERROR: "Internal Server Error",
     // AUTHENTICATION_CODE_MISSING: "Authentication code missing",
     // INVALID_ROLE: "Invalid role !",
     // TOKEN_DATA_MISSING: "Token data is missing",
@@ -70,6 +70,9 @@ export const USER_ERRORS = {
     USERS_FETCH_FAILED: "Users feching is failed",
     ADMIN_ACCOUNT_CANNOT_ACTIVATED: "Admin account cannot be activated through user management.",
     UNAUTHORIZED: "Unauthorized",
+    INVALID_USER_ROLE: "Invalid user role",
+INVALID_USER_STATUS: "Invalid user status",
+INVALID_USER_PAGINATION: "Invalid page or limit",
 };
 
 export const ORGANIZATION_ERRORS = {
@@ -86,7 +89,9 @@ export const INVITATION_ERRORS = {
     INVITATION_ALREADY_PROCESSED: "Invitation is already processed",
     INVITATION_EXPIRED: "Invitation Expired",
     INVITATION_INVALID: "Invitation is invalid",
-    INVITATION_ACCEPTED_SUCCESSFULLY: "Invitation accepted Successfully"
+    INVITATION_ACCEPTED_SUCCESSFULLY: "Invitation accepted Successfully",
+    INVALID_INVITATION_STATUS: "Invalid invitation status",
+INVALID_INVITATION_PAGINATION: "Invalid page or limit",
 
 }
 
@@ -110,6 +115,10 @@ export const TEAM_ERRORS = {
     TEAM_MEMBER_REMOVE_FAILED: "Team member removal become failed",
     TEAM_LEAD_CHANGE_FAILED: " can not change the team lead",
     USER_ALREADY_BELONGS_TO_TEAM: "This user already belongs to another team",
+    AVAILABLE_TEAM_MEMBERS_FETCH_FAILED:
+    "Failed to fetch available team members",
+TEAM_DELETION_FAILED:
+    "Failed to delete team",
 
 }
 
@@ -135,8 +144,14 @@ export const PROJECT_ERRORS = {
     PROJECT_ROLE_ASSIGNMENT_CONFLICT: "Product Owner and Scrum Master are the same user",
     PROJECT_ADDITIONAL_DUPLICATE_MEMBER_NOT_ALLOWED: "Duplicate additional member IDs are not allowed",
     PROJECT_PRODUCT_OWNER_SCRUM_MASTER_NOT_REPEATED_AS_ADDITIONAL_MEMBERS: "Product Owner and Scrum Master must not be repeated as additional members.",
-    PROJECT_END_DATE_CAN_NOT_EARLIER_THAN_START_DATE: "End date cannot be earlier than start date."
+    PROJECT_END_DATE_CAN_NOT_EARLIER_THAN_START_DATE: "End date cannot be earlier than start date.",
+    PROJECT_MEMBERS_FETCH_FAILED: "Failed to fetch project members",
+PROJECT_MEMBER_ADD_FAILED: "Failed to add project member",
+PROJECT_MEMBER_UPDATE_FAILED: "Failed to update project member role",
+PROJECT_MEMBER_REMOVE_FAILED: "Failed to remove project member",
+AVAILABLE_PROJECT_MEMBERS_FETCH_FAILED: "Failed to fetch available project members",
 
+    ONLY_ASSIGNED_PRODUCT_OWNER_MANAGE_BACKLOG: "Only the assigned Product Owner can manage the backlog.",
 
 
 }
@@ -152,6 +167,8 @@ export const EPIC_ERRORS = {
     EPIC_ALREADY_ARCHIVED: "Epic is already archived.",
     EPIC_TITLE_REQUIRED: "Epic title is required.",
     EPIC_PROJECT_NOT_FOUND: "Project not found.",
+    EPIC_DOES_NOT_BELONG_SPECIFIED_PROJECT: "Epic does not belong to the specified project.",
+
 };
 
 export const STORY_ERRORS = {
@@ -171,20 +188,27 @@ export const STORY_ERRORS = {
         "Story's epic does not belong to its project.",
     STORY_ARCHIVED_EPIC_NOT_ALLOWED:
         "Cannot update a story under an archived epic.",
-    STORY_CREATE_UNDER_ARCHIVED_EPIC:
+    STORY_CREATE_UNDER_NOT_ALLOWED_ARCHIVED_EPIC:
         "Cannot create a story under an archived epic.",
     SELECTED_STORY_NOT_BELONGS_TO_PROJECT:
         "Selected story does not belong to this project",
     ONLY_ACTIVE_READY_STORY_SELECTED:
         "Only active READY stories can be selected",
+    GENERATED_STORY_KEY_ALREADY_EXIST: "Generated story key already exists. Please try again.",
+    STORY_CREATE_UNDER_ARCHIVED_EPIC: "The story try to create under archived epic"
+
 };
 
 export const NOTIFICATION_ERRORS = {
-    NOTIFICATION_NOT_FOUND: "Notification not found",
-}
+    NOTIFICATION_NOT_FOUND: "Notification not found.",
+    NOTIFICATIONS_FETCH_FAILED: "Failed to fetch notifications.",
+    NOTIFICATION_MARK_READ_FAILED: "Failed to mark notification as read.",
+    NOTIFICATIONS_MARK_ALL_READ_FAILED: "Failed to mark all notifications as read.",
+};
 
 
 export const MEETING_ERRORS = {
     SCRUM_MASTER_CAN_SCHEDULE_MEETING: "Only the assigned Scrum Master can schedule a meeting",
     SELECT_AT_LEAST_ONE: "Please select at least one READY story",
+    MEETING_NOT_FOUND: " Meeting not found",
 }

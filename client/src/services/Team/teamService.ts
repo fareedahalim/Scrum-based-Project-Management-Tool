@@ -9,7 +9,7 @@ export interface Team {
     id: string;
     firstName: string;
     lastName: string;
-  };
+  } | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -49,7 +49,7 @@ export interface MyTeam {
   id: string;
   name: string;
   description: string;
-  lead: MyTeamMember;
+  lead: MyTeamMember | null;
   members: MyTeamMember[];
   createdAt: string;
   updatedAt: string;
@@ -59,7 +59,7 @@ export interface MyTeam {
 export interface CreateTeamPayload {
   name: string;
   description: string;
-  lead: string;
+  lead: string | null;
 }
 
 export interface UpdateTeamPayload {

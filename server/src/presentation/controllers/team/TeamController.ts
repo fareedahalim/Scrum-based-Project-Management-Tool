@@ -24,31 +24,32 @@ import { HTTP_STATUS } from "../../../domain/constants/httpStatus";
 import { TEAM_ERRORS } from "../../../domain/constants/errorMessages";
 
 import { AuthRequest } from "../../middlewares/auth/authMiddleware";
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 import logger from "../../../config/logger";
 
 @injectable()
 export class TeamController {
     constructor(
         @inject("ICreateTeamUseCase")
-        private _createTeamUseCase: ICreateTeamUseCase,
+        private readonly _createTeamUseCase: ICreateTeamUseCase,
 
         @inject("IGetTeamsUseCase")
-        private _getTeamsUseCase: IGetTeamsUseCase,
+        private readonly _getTeamsUseCase: IGetTeamsUseCase,
 
         @inject("IGetTeamByIdUseCase")
-        private _getTeamByIdUseCase: IGetTeamByIdUseCase,
+        private readonly _getTeamByIdUseCase: IGetTeamByIdUseCase,
 
         @inject("IUpdateTeamUseCase")
-        private _updateTeamUseCase: IUpdateTeamUseCase,
+        private readonly _updateTeamUseCase: IUpdateTeamUseCase,
 
         @inject("IAddTeamMemberUseCase")
-        private _addTeamMemberUseCase: IAddTeamMemberUseCase,
+        private readonly _addTeamMemberUseCase: IAddTeamMemberUseCase,
 
         @inject("IRemoveTeamMemberUseCase")
-        private _removeTeamMemberUseCase: IRemoveTeamMemberUseCase,
+        private readonly _removeTeamMemberUseCase: IRemoveTeamMemberUseCase,
 
         @inject("IChangeTeamLeadUseCase")
-        private _changeTeamLeadUseCase: IChangeTeamLeadUseCase,
+        private readonly _changeTeamLeadUseCase: IChangeTeamLeadUseCase,
 
         @inject("IGetTeamMembersUseCase")
         private readonly _getTeamMembersUseCase: IGetTeamMembersUseCase,
@@ -61,7 +62,7 @@ export class TeamController {
 
         @inject("IGetMyTeamUseCase")
         private readonly _getMyTeamUseCase: IGetMyTeamUseCase
-    ) {}
+    ) { }
 
     // Create Team
     createTeam = async (
@@ -75,11 +76,13 @@ export class TeamController {
 
             logger.info("Team created successfully");
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: MESSAGES.TEAM.TEAM_CREATED_SUCCESSFULLY,
-                data: team,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.TEAM.TEAM_CREATED_SUCCESSFULLY,
+                team
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -89,9 +92,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -114,11 +119,13 @@ export class TeamController {
                 role,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.TEAM.TEAMS_FETCHED_SUCCESSFULLY,
-                data: teams,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAMS_FETCHED_SUCCESSFULLY,
+                teams
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -128,9 +135,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -156,11 +165,13 @@ export class TeamController {
                 userId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.TEAM.TEAM_FETCHED_SUCCESSFULLY,
-                data: team,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAM_FETCHED_SUCCESSFULLY,
+                team
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -171,9 +182,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -196,11 +209,13 @@ export class TeamController {
                 teamId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.TEAM.TEAM_UPDATED_SUCCESSFULLY,
-                data: team,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAM_UPDATED_SUCCESSFULLY,
+                team
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -211,9 +226,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -236,10 +253,12 @@ export class TeamController {
                 teamId,
             });
 
-            res.status(HTTP_STATUS.CREATED).json({
-                message: MESSAGES.TEAM.TEAM_MEMBER_ADDED_SUCCESSFULLY,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.CREATED,
+                MESSAGES.TEAM.TEAM_MEMBER_ADDED_SUCCESSFULLY
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -250,9 +269,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -275,10 +296,12 @@ export class TeamController {
                 userId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.TEAM.TEAM_MEMBER_REMOVED_SUCCESSFULLY,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAM_MEMBER_REMOVED_SUCCESSFULLY
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -290,9 +313,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -315,10 +340,12 @@ export class TeamController {
                 teamId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.TEAM.TEAM_LEAD_CHANGED_SUCCESSFULLY,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAM_LEAD_CHANGED_SUCCESSFULLY
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
@@ -329,9 +356,11 @@ export class TeamController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -351,11 +380,13 @@ export class TeamController {
                 teamId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.TEAM.TEAM_MEMBERS_FETCHED,
-                data: members,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAM_MEMBERS_FETCHED,
+                members
+            );
+        } catch (error: unknown) {
             logger.error("Failed to fetch team members", {
                 teamId,
                 error:
@@ -381,23 +412,27 @@ export class TeamController {
                 count: users.length,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Available team members fetched successfully",
-                data: users,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.AVAILABLE_TEAM_MEMBERS_FETCHED_SUCCESSFULLY,
+                users
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to fetch available team members";
+                    : TEAM_ERRORS.AVAILABLE_TEAM_MEMBERS_FETCH_FAILED;
 
             logger.error("Failed to fetch available team members", {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -415,14 +450,16 @@ export class TeamController {
                 teamId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "Team deleted successfully",
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.TEAM_DELETED_SUCCESSFULLY
+            );
+        } catch (error: unknown) {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Failed to delete team";
+                    : TEAM_ERRORS.TEAM_DELETION_FAILED;
 
             const status =
                 message === TEAM_ERRORS.TEAM_NOT_FOUND
@@ -441,7 +478,7 @@ export class TeamController {
                 });
             }
 
-            res.status(status).json({ message });
+            sendError(res, status, message);
         }
     };
 
@@ -460,11 +497,13 @@ export class TeamController {
                 userId,
             });
 
-            res.status(HTTP_STATUS.OK).json({
-                message: "My team fetched successfully",
-                data: team,
-            });
-        } catch (error) {
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.TEAM.MY_TEAM_FETCHED_SUCCESSFULLY,
+                team
+            );
+        } catch (error: unknown) {
             logger.error("Failed to fetch user's team", {
                 userId,
                 error:

@@ -15,6 +15,7 @@ import { ProjectMemberStatus } from "../../../domain/enums/ProjectMemberStatus";
 import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
 
 import { CreateStoryDTO } from "../../dtos/story/requestDTOs/CreateStoryDTO";
+import { EPIC_ERRORS, PROJECT_ERRORS, STORY_ERRORS } from "../../../domain/constants/errorMessages";
 
 @injectable()
 export class CreateStoryUseCase implements ICreateStoryUseCase {
@@ -30,7 +31,7 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
 
         @inject("IProjectMemberRepository")
         private _projectMemberRepository: IProjectMemberRepository,
-    ) {}
+    ) { }
 
     async execute(
         data: CreateStoryDTO,
@@ -42,7 +43,7 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
         );
 
         if (!project) {
-            throw new Error("Project not found.");
+            throw new Error(PROJECT_ERRORS.PROJECT_NOT_FOUND);
         }
 
         // 2. Verify that the user is the active Product Owner.
@@ -58,27 +59,24 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
             membership.scrumRole !== ProjectScrumRole.PRODUCT_OWNER
         ) {
             throw new Error(
-                "Only the assigned Product Owner can manage the backlog.",
-            );
+                PROJECT_ERRORS.ONLY_ASSIGNED_PRODUCT_OWNER_MANAGE_BACKLOG);
         }
 
         // 3. Verify that the Epic exists and belongs to this project.
         const epic = await this._epicRepository.findById(data.epicId);
 
         if (!epic) {
-            throw new Error("Epic not found.");
+            throw new Error(EPIC_ERRORS.EPIC_NOT_FOUND);
         }
 
         if (epic.projectId !== data.projectId) {
             throw new Error(
-                "Epic does not belong to the specified project.",
-            );
+                EPIC_ERRORS.EPIC_DOES_NOT_BELONG_SPECIFIED_PROJECT);
         }
 
         if (epic.isArchived) {
             throw new Error(
-                "Cannot create a story under an archived epic.",
-            );
+                STORY_ERRORS.STORY_ARCHIVE_FAILED);
         }
 
         // 4. Validate the Story fields.
@@ -86,17 +84,17 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
         const description = data.description.trim();
 
         if (!title) {
-            throw new Error("Story title is required.");
+            throw new Error(STORY_ERRORS.STORY_TITLE_REQUIRED);
         }
 
         if (!description) {
-            throw new Error("Story description is required.");
+            throw new Error(STORY_ERRORS.STORY_DESCRIPTION_REQUIRED);
         }
 
         const priority = data.priority ?? ProjectPriority.MEDIUM;
 
         if (!Object.values(ProjectPriority).includes(priority)) {
-            throw new Error("Invalid story priority.");
+            throw new Error(STORY_ERRORS.STORY_POINTS_INVALID);
         }
 
         const storyPoints = data.storyPoints ?? null;
@@ -107,7 +105,7 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
             !validStoryPoints.includes(storyPoints)
         ) {
             throw new Error(
-                "Story points must be 1, 2, 3, 5, 8, 13, or 21.",
+STORY_ERRORS.STORY_POINTS_INVALID,
             );
         }
 
@@ -121,7 +119,7 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
 
         if (existingStory) {
             throw new Error(
-                "Generated story key already exists. Please try again.",
+                STORY_ERRORS.GENERATED_STORY_KEY_ALREADY_EXIST
             );
         }
 

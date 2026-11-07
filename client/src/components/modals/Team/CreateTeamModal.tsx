@@ -46,16 +46,13 @@ const CreateTeamModal = ({
       return;
     }
 
-    if (!leadId) {
-      toast.error("Please select a team lead");
-      return;
-    }
+
 
     try {
       await createTeamMutation.mutateAsync({
         name: name.trim(),
         description: description.trim(),
-        lead: leadId,
+        lead: leadId || null,
       });
 
       toast.success("Team created successfully");
@@ -100,8 +97,7 @@ const CreateTeamModal = ({
             </h2>
 
             <p className="mt-1 text-sm text-gray-500">
-              Create a team and assign a team lead.
-            </p>
+              Create a team. Assign a team lead now or later.            </p>
           </div>
 
           <button
@@ -156,7 +152,7 @@ const CreateTeamModal = ({
           {/* Team Lead */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
-              Team Lead
+              Team Lead (Optional)
             </label>
 
             {isUsersError ? (
@@ -181,8 +177,8 @@ const CreateTeamModal = ({
                     ? "Loading members..."
                     : !availableMembers ||
                       availableMembers.length === 0
-                    ? "No available members"
-                    : "Select a team lead"}
+                      ? "No available members"
+                      : "No team lead (assign later)"}
                 </option>
 
                 {availableMembers?.map((user) => (
@@ -228,8 +224,7 @@ const CreateTeamModal = ({
                 isUsersLoading ||
                 isUsersError ||
                 !name.trim() ||
-                !description.trim() ||
-                !leadId
+                !description.trim()
               }
               className="rounded-lg bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
             >

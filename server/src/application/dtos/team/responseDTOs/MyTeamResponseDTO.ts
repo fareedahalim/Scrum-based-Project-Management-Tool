@@ -10,7 +10,7 @@ export interface MyTeamResponseDTO {
     id: string;
     name: string;
     description: string;
-    lead: MyTeamMemberDTO;
+    lead: MyTeamMemberDTO | null;
     members: MyTeamMemberDTO[];
     createdAt: Date;
     updatedAt: Date;

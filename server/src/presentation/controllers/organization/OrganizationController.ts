@@ -11,7 +11,9 @@ import { MESSAGES } from "../../../domain/constants/messages";
 import { ORGANIZATION_ERRORS } from "../../../domain/constants/errorMessages";
 
 import { OrganizationDTO } from "../../../application/dtos/organization/requestDTOs/OrganizationDTO";
+import { sendSuccess, sendError } from "../../../shared/utils/apiResponse";
 import logger from "../../../config/logger";
+
 
 @injectable()
 export class OrganizationController {
@@ -43,10 +45,12 @@ export class OrganizationController {
 
             logger.info("Organization created successfully");
 
-            res.status(HTTP_STATUS.OK).json({
-                message: MESSAGES.ORGANIZATION.ORGANIZATION_SETUP_COMPLETED,
-                data: response,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.ORGANIZATION.ORGANIZATION_SETUP_COMPLETED,
+                response
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -57,9 +61,11 @@ export class OrganizationController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -74,20 +80,22 @@ export class OrganizationController {
             if (!response) {
                 logger.warn("Organization not found");
 
-                res.status(HTTP_STATUS.NOT_FOUND).json({
-                    message: ORGANIZATION_ERRORS.ORGANIZATION_NOT_FOUND,
-                    data: null,
-                });
+                sendError(
+                    res,
+                    HTTP_STATUS.NOT_FOUND,
+                    ORGANIZATION_ERRORS.ORGANIZATION_NOT_FOUND
+                );
                 return;
             }
 
             logger.info("Organization fetched successfully");
 
-            res.status(HTTP_STATUS.OK).json({
-                message:
-                    MESSAGES.ORGANIZATION.ORGANIZATION_FETCHED_SUCCUSSFULLY,
-                data: response,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.ORGANIZATION.ORGANIZATION_FETCHED_SUCCUSSFULLY,
+                response
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -98,9 +106,11 @@ export class OrganizationController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 
@@ -121,11 +131,12 @@ export class OrganizationController {
 
             logger.info("Organization updated successfully");
 
-            res.status(HTTP_STATUS.OK).json({
-                message:
-                    MESSAGES.ORGANIZATION.ORGANIZATION_UPDATED_SUCCESSFULLY,
-                data: response,
-            });
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                MESSAGES.ORGANIZATION.ORGANIZATION_UPDATED_SUCCESSFULLY,
+                response
+            );
         } catch (error: unknown) {
             const message =
                 error instanceof Error
@@ -136,9 +147,11 @@ export class OrganizationController {
                 error: message,
             });
 
-            res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-                message,
-            });
+            sendError(
+                res,
+                HTTP_STATUS.INTERNAL_SERVER_ERROR,
+                message
+            );
         }
     };
 }
