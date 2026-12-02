@@ -26,6 +26,7 @@ export interface ProjectMember {
     scrumRole: ProjectScrumRole;
     status: ProjectMemberStatus;
     membershipSource: ProjectMembershipSource;
+    teamName?: string;
 }
 
 export interface ProjectMembersResponse {

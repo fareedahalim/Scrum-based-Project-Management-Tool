@@ -15,6 +15,7 @@ export interface ProjectMemberListItemDTO {
     scrumRole: ProjectScrumRole;
     status: ProjectMemberStatus;
     membershipSource: ProjectMembershipSource;
+    teamName?: string;
 }
 
 export interface ProjectMembersListResponseDTO {

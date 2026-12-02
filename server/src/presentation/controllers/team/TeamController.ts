@@ -146,7 +146,8 @@ export class TeamController {
     // Get Team By ID
     getTeamById = async (
         req: AuthRequest,
-        res: Response
+        res: Response,
+        next: NextFunction
     ): Promise<void> => {
         const teamId = req.params.teamId as string;
 
@@ -171,23 +172,16 @@ export class TeamController {
                 MESSAGES.TEAM.TEAM_FETCHED_SUCCESSFULLY,
                 team
             );
-        } catch (error: unknown) {
-            const message =
-                error instanceof Error
-                    ? error.message
-                    : TEAM_ERRORS.TEAM_FETCH_FAILED;
+       } catch (error: unknown) {
+    logger.error("Failed to fetch team", {
+        teamId,
+        error: error instanceof Error
+            ? error.message
+            : "Unknown error",
+    });
 
-            logger.error("Failed to fetch team", {
-                teamId,
-                error: message,
-            });
-
-            sendError(
-                res,
-                HTTP_STATUS.INTERNAL_SERVER_ERROR,
-                message
-            );
-        }
+    next(error);
+}
     };
 
     // Update Team
@@ -237,7 +231,8 @@ export class TeamController {
     // Add Team Member
     addTeamMember = async (
         req: Request,
-        res: Response
+        res: Response,
+        next: NextFunction
     ): Promise<void> => {
         const teamId = req.params.teamId as string;
 
@@ -259,21 +254,7 @@ export class TeamController {
                 MESSAGES.TEAM.TEAM_MEMBER_ADDED_SUCCESSFULLY
             );
         } catch (error: unknown) {
-            const message =
-                error instanceof Error
-                    ? error.message
-                    : TEAM_ERRORS.TEAM_MEMBER_ADD_FAILED;
-
-            logger.error("Failed to add team member", {
-                teamId,
-                error: message,
-            });
-
-            sendError(
-                res,
-                HTTP_STATUS.INTERNAL_SERVER_ERROR,
-                message
-            );
+            next(error);
         }
     };
 
@@ -371,10 +352,15 @@ export class TeamController {
         next: NextFunction
     ): Promise<void> => {
         const teamId = req.params.teamId as string;
+        const userId = req.user!.userId;
+        const role = req.user!.role;
 
         try {
-            const members =
-                await this._getTeamMembersUseCase.execute(teamId);
+            const members = await this._getTeamMembersUseCase.execute(
+                teamId,
+                userId,
+                role
+            );
 
             logger.info("Team members fetched successfully", {
                 teamId,

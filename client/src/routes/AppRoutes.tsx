@@ -35,6 +35,7 @@ import ProductBacklogPage from "../pages/Project/ProductBacklogPage";
 import StoryBacklogPage from "../pages/Story/StoryBacklogPage";
 import BacklogReviewPage from "../pages/Project/BacklogReviewPage";
 import MeetingDetailsPage from "../pages/Meeting/MeetingDetailsPage";
+import SprintPlanningMeetingsPage from "../pages/Meeting/SprintPlanningMeetingsPage";
 // import GuestRoute from "./GuestRoute";
 
 const AppRoutes = () => {
@@ -103,6 +104,11 @@ const AppRoutes = () => {
             <Route
               path={FRONTEND_ROUTES.MEETING_DETAILS}
               element={<MeetingDetailsPage />}
+            />
+
+            <Route
+              path={FRONTEND_ROUTES.SPRINT_PLANNING_MEETINGS}
+              element={<SprintPlanningMeetingsPage />}
             />
 
             <Route

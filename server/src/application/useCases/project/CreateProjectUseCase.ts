@@ -22,6 +22,7 @@ import { IProjectEntity } from "../../../domain/entities/Project/IProjectEntity"
 import { ProjectPriority } from "../../../domain/enums/ProjectPriority";
 import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
 import { ProjectMemberStatus } from "../../../domain/enums/ProjectMemberStatus";
+import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
 export class CreateProjectUseCase implements ICreateProjectUseCase {
@@ -46,14 +47,49 @@ export class CreateProjectUseCase implements ICreateProjectUseCase {
         data: CreateProjectDTO,
         createdBy: string
     ): Promise<ProjectResponseDTO> {
+
+        const name = data.name.trim();
+        if (!name) {
+            throw new AppError(
+                PROJECT_ERRORS.  PROJECT_NAME_REQUIRED,
+                400
+            );
+        }
+        const description = data.description.trim();
+        if(!description) {
+            throw new AppError(
+                PROJECT_ERRORS.PROJECT_DESCRIPTION_REQUIRED,
+                400
+            )
+        }
+
+        const key = data.key.trim();
+        if(!key) {
+            throw new AppError(
+                PROJECT_ERRORS.PROJECT_KEY_REQUIRED,
+                400
+            )
+        }
+
         // 1. Validate the project creator.
+
+
         const creator =
             await this._userRepository.findById(createdBy);
 
         if (!creator || !creator.isActive) {
-            throw new Error(PROJECT_ERRORS.PROJECT_CREATOR_INVALID);
+            throw new AppError(PROJECT_ERRORS.PROJECT_CREATOR_INVALID);
         }
 
+        const existingProjectsByName = await this._projectRepository.findByName(name);
+
+        if(existingProjectsByName) {
+            throw new AppError(
+                PROJECT_ERRORS.PROJECT_ALREADY_EXISTS,
+                409
+
+            )
+        }
         // 2. Validate the selected team.
         const team =
             await this._teamRepository.findById(data.teamId);
@@ -61,7 +97,7 @@ export class CreateProjectUseCase implements ICreateProjectUseCase {
         if (!team) {
             throw new Error(PROJECT_ERRORS.PROJECT_TEAM_NOT_FOUND);
         }
-
+       
         // 3. A team can only be assigned to one unfinished project.
         const existingProjects =
             await this._projectRepository.getProjectsByTeam(

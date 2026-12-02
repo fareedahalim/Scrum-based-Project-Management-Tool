@@ -150,6 +150,12 @@ const ProjectsPage = () => {
         : projectList.filter(
             (project) => accessibleProjectIds[project.id] === true
         );
+        console.log("Logged-in user:", user);
+console.log("User role:", user?.role);
+console.log("Is Admin:", isAdmin);
+console.log("Projects:", projects);
+console.log("Project List:", projectList);
+console.log("Visible Projects:", visibleProjects);
 
     const isCheckingMemberProjects =
         !isAdmin &&

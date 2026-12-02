@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { toast } from "react-hot-toast";
 import {
@@ -13,10 +13,21 @@ import {
     Link as LinkIcon,
 } from "lucide-react";
 
-import { useCreateSprintPlanningMeeting } from "../../../hooks/Meeting/meetingHooks";
+import {
+    useCreateSprintPlanningMeeting,
+    useUpdateSprintPlanningMeeting,
+} from "../../../hooks/Meeting/meetingHooks";
+// import {
+//     createSprintPlanningMeetingSchema,
+//     editSprintPlanningMeetingSchema,
+// } from "../../validation/meeting/createSprintPlanningMeetingSchema";
+
+import type { SprintPlanningMeeting } from "../../../services/Meeting/meetingService";
 import type { Epic } from "../../../services/Epic/epicService";
 import type { Story } from "../../../services/Story/storyService";
-import { createSprintPlanningMeetingSchema } from "../../../lib/validations/createSprintPlanningMeeting.schema";
+import { createSprintPlanningMeetingSchema, editSprintPlanningMeetingSchema } from "../../../lib/validations/createSprintPlanningMeeting.schema";
+
+// import { createSprintPlanningMeetingSchema } from "../../../lib/validations/createSprintPlanningMeeting.schema";
 
 interface ScheduleSprintPlanningModalProps {
     isOpen: boolean;
@@ -24,6 +35,7 @@ interface ScheduleSprintPlanningModalProps {
     projectId: string;
     readyStories: Story[];
     epics: Epic[];
+    meetingToEdit?: SprintPlanningMeeting | null;
 }
 
 type MeetingFormErrors = Partial<
@@ -38,12 +50,49 @@ type MeetingFormErrors = Partial<
     >
 >;
 
+const convertTo12HourTime = (time: string) => {
+    const match = time.trim().match(
+        /^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i
+    );
+
+    if (!match) {
+        return {
+            hour: "",
+            minute: "00",
+            period: "AM",
+            backendTime: "",
+        };
+    }
+
+    let hour = Number(match[1]);
+    const minute = match[2];
+    const existingPeriod = match[3]?.toUpperCase();
+
+    if (existingPeriod) {
+        if (existingPeriod === "PM" && hour !== 12) {
+            hour += 12;
+        } else if (existingPeriod === "AM" && hour === 12) {
+            hour = 0;
+        }
+    }
+
+    const period = hour >= 12 ? "PM" : "AM";
+
+    return {
+        hour: String(hour % 12 || 12).padStart(2, "0"),
+        minute,
+        period,
+        backendTime: `${String(hour).padStart(2, "0")}:${minute}`,
+    };
+};
+
 const ScheduleSprintPlanningModal = ({
     isOpen,
     onClose,
     projectId,
     readyStories,
     epics,
+    meetingToEdit = null,
 }: ScheduleSprintPlanningModalProps) => {
     const [selectedStoryIds, setSelectedStoryIds] = useState<string[]>([]);
     const [title, setTitle] = useState("Sprint Planning Meeting");
@@ -59,6 +108,51 @@ const ScheduleSprintPlanningModal = ({
     const createMeetingMutation =
         useCreateSprintPlanningMeeting(projectId);
 
+    const updateMeetingMutation =
+        useUpdateSprintPlanningMeeting(projectId);
+
+    const isSubmitting =
+        createMeetingMutation.isPending ||
+        updateMeetingMutation.isPending;
+
+    const resetForm = () => {
+        setSelectedStoryIds([]);
+        setTitle("Sprint Planning Meeting");
+        setMeetingDate("");
+        setMeetingHour("");
+        setMeetingMinute("00");
+        setMeetingPeriod("AM");
+        setMeetingTime("");
+        setAgenda("");
+        setMeetingLink("");
+        setErrors({});
+    };
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        if (meetingToEdit) {
+            const time = convertTo12HourTime(
+                meetingToEdit.meetingTime
+            );
+
+            setTitle(meetingToEdit.title);
+            setMeetingDate(
+                meetingToEdit.meetingDate.slice(0, 10)
+            );
+            setMeetingHour(time.hour);
+            setMeetingMinute(time.minute);
+            setMeetingPeriod(time.period);
+            setMeetingTime(time.backendTime);
+            setAgenda(meetingToEdit.agenda);
+            setMeetingLink(meetingToEdit.meetingLink ?? "");
+            setSelectedStoryIds(meetingToEdit.selectedStoryIds);
+            setErrors({});
+        } else {
+            resetForm();
+        }
+    }, [isOpen, meetingToEdit]);
+
     const clearFieldError = (field: keyof MeetingFormErrors) => {
         setErrors((previous) => ({
             ...previous,
@@ -66,11 +160,10 @@ const ScheduleSprintPlanningModal = ({
         }));
     };
 
-    // Convert 12-hour time into backend-friendly HH:mm format.
     const updateMeetingTime = (
         hour: string,
         minute: string,
-        period: string,
+        period: string
     ) => {
         if (!hour) {
             setMeetingTime("");
@@ -106,86 +199,106 @@ const ScheduleSprintPlanningModal = ({
         updateMeetingTime(meetingHour, meetingMinute, value);
     };
 
-    const resetForm = () => {
-        setSelectedStoryIds([]);
-        setTitle("Sprint Planning Meeting");
-        setMeetingDate("");
-        setMeetingHour("");
-        setMeetingMinute("00");
-        setMeetingPeriod("AM");
-        setMeetingTime("");
-        setAgenda("");
-        setMeetingLink("");
-        setErrors({});
-    };
-
     const handleClose = () => {
-        if (createMeetingMutation.isPending) return;
+        if (isSubmitting) return;
+
+        resetForm();
         onClose();
     };
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    
+const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-        const validationResult = createSprintPlanningMeetingSchema.safeParse({
-            title,
-            meetingDate,
-            meetingTime,
-            agenda,
-            meetingLink,
-            selectedStoryIds,
+    const formData = {
+        title,
+        meetingDate,
+        meetingTime,
+        agenda,
+        meetingLink,
+        selectedStoryIds,
+    };
+
+    const validationSchema = meetingToEdit
+        ? editSprintPlanningMeetingSchema(
+            meetingToEdit.meetingDate.slice(0, 10)
+        )
+        : createSprintPlanningMeetingSchema;
+
+    const validationResult = validationSchema.safeParse(formData);
+
+    if (!validationResult.success) {
+        const fieldErrors: MeetingFormErrors = {};
+
+        validationResult.error.issues.forEach((issue) => {
+            const field = issue.path[0] as keyof MeetingFormErrors;
+
+            if (!fieldErrors[field]) {
+                fieldErrors[field] = issue.message;
+            }
         });
 
-        if (!validationResult.success) {
-            const fieldErrors =
-                validationResult.error.flatten().fieldErrors;
+        setErrors(fieldErrors);
+        return;
+    }
 
-            setErrors({
-                title: fieldErrors.title?.[0],
-                meetingDate: fieldErrors.meetingDate?.[0],
-                meetingTime: fieldErrors.meetingTime?.[0],
-                agenda: fieldErrors.agenda?.[0],
-                meetingLink: fieldErrors.meetingLink?.[0],
-                selectedStoryIds: fieldErrors.selectedStoryIds?.[0],
-            });
+    setErrors({});
 
-            return;
-        }
+    const payload = {
+        title: validationResult.data.title,
+        meetingDate: validationResult.data.meetingDate,
+        meetingTime: validationResult.data.meetingTime,
+        agenda: validationResult.data.agenda,
+        meetingLink: validationResult.data.meetingLink || undefined,
+        selectedStoryIds: validationResult.data.selectedStoryIds,
+    };
 
-        setErrors({});
-
-        createMeetingMutation.mutate(
+    if (meetingToEdit) {
+        updateMeetingMutation.mutate(
             {
-                title: validationResult.data.title,
-                meetingDate: validationResult.data.meetingDate,
-                meetingTime: validationResult.data.meetingTime,
-                agenda: validationResult.data.agenda,
-                meetingLink:
-                    validationResult.data.meetingLink || undefined,
-                selectedStoryIds:
-                    validationResult.data.selectedStoryIds,
+                meetingId: meetingToEdit.id,
+                payload,
             },
             {
                 onSuccess: () => {
                     toast.success(
-                        "Sprint Planning meeting scheduled successfully!",
+                        "Sprint Planning meeting updated successfully!"
                     );
-
                     resetForm();
                     onClose();
                 },
-                onError: () => {
-                    toast.error(
-                        "Failed to schedule Sprint Planning meeting.",
-                    );
-                },
-            },
+                onError: (error) => {
+    console.error("Update meeting error:", error);
+
+    toast.error(
+        "Failed to update Sprint Planning meeting. Check console for details."
+    );
+},
+            }
         );
-    };
+    } else {
+        createMeetingMutation.mutate(payload, {
+            onSuccess: () => {
+                toast.success(
+                    "Sprint Planning meeting scheduled successfully!"
+                );
+                resetForm();
+                onClose();
+            },
+            onError: () => {
+                toast.error(
+                    "Failed to schedule Sprint Planning meeting."
+                );
+            },
+        });
+    }
+};
+
 
     if (!isOpen) return null;
 
     const today = new Date();
+
     const minimumDate = [
         today.getFullYear(),
         String(today.getMonth() + 1).padStart(2, "0"),
@@ -203,7 +316,6 @@ const ScheduleSprintPlanningModal = ({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-5">
-
             <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
 
                 {/* Header */}
@@ -219,12 +331,15 @@ const ScheduleSprintPlanningModal = ({
 
                             <div>
                                 <h2 className="text-xl font-bold text-white sm:text-2xl">
-                                    Schedule Sprint Planning
+                                    {meetingToEdit
+                                        ? "Edit Sprint Planning Meeting"
+                                        : "Schedule Sprint Planning"}
                                 </h2>
 
                                 <p className="mt-1.5 max-w-md text-sm leading-relaxed text-indigo-100">
-                                    Organize your team meeting and finalize
-                                    the stories for your upcoming sprint.
+                                    {meetingToEdit
+                                        ? "Update the meeting details and selected stories."
+                                        : "Organize your team meeting and finalize the stories for your upcoming sprint."}
                                 </p>
                             </div>
                         </div>
@@ -232,7 +347,7 @@ const ScheduleSprintPlanningModal = ({
                         <button
                             type="button"
                             onClick={handleClose}
-                            disabled={createMeetingMutation.isPending}
+                            disabled={isSubmitting}
                             aria-label="Close modal"
                             className="rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white disabled:opacity-50"
                         >
@@ -245,11 +360,13 @@ const ScheduleSprintPlanningModal = ({
                             Sprint Planning
                         </span>
                         <span className="h-1 w-1 rounded-full bg-indigo-200" />
-                        <span>Meeting Setup</span>
+                        <span>
+                            {meetingToEdit ? "Edit Meeting" : "Meeting Setup"}
+                        </span>
                     </div>
                 </div>
 
-                {/* Form Content */}
+                {/* Form */}
                 <form
                     onSubmit={handleSubmit}
                     noValidate
@@ -297,7 +414,7 @@ const ScheduleSprintPlanningModal = ({
                                 <div className="max-h-64 space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/60 p-2">
                                     {readyStories.map((story) => {
                                         const epic = epics.find(
-                                            (item) => item._id === story.epicId,
+                                            (item) => item._id === story.epicId
                                         );
 
                                         const isSelected =
@@ -306,11 +423,10 @@ const ScheduleSprintPlanningModal = ({
                                         return (
                                             <label
                                                 key={story._id}
-                                                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${
-                                                    isSelected
-                                                        ? "border-indigo-300 bg-indigo-50/70"
-                                                        : "border-transparent bg-white hover:border-slate-200 hover:bg-slate-50"
-                                                }`}
+                                                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${isSelected
+                                                    ? "border-indigo-300 bg-indigo-50/70"
+                                                    : "border-transparent bg-white hover:border-slate-200 hover:bg-slate-50"
+                                                    }`}
                                             >
                                                 <input
                                                     type="checkbox"
@@ -319,19 +435,13 @@ const ScheduleSprintPlanningModal = ({
                                                         setSelectedStoryIds(
                                                             (previous) =>
                                                                 e.target.checked
-                                                                    ? [
-                                                                          ...previous,
-                                                                          story._id,
-                                                                      ]
+                                                                    ? [...previous, story._id]
                                                                     : previous.filter(
-                                                                          (id) =>
-                                                                              id !== story._id,
-                                                                      ),
+                                                                        (id) => id !== story._id
+                                                                    )
                                                         );
 
-                                                        clearFieldError(
-                                                            "selectedStoryIds",
-                                                        );
+                                                        clearFieldError("selectedStoryIds");
                                                     }}
                                                     className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                                                 />
@@ -430,7 +540,12 @@ const ScheduleSprintPlanningModal = ({
                                     <input
                                         type="date"
                                         value={meetingDate}
-                                        min={minimumDate}
+                                        min={
+                                            meetingToEdit &&
+                                                meetingDate === meetingToEdit.meetingDate.slice(0, 10)
+                                                ? undefined
+                                                : minimumDate
+                                        }
                                         onChange={(e) => {
                                             setMeetingDate(e.target.value);
                                             clearFieldError("meetingDate");
@@ -455,7 +570,6 @@ const ScheduleSprintPlanningModal = ({
                                     </label>
 
                                     <div className="grid grid-cols-3 gap-3">
-                                        {/* Hour */}
                                         <div>
                                             <label className="mb-1.5 block text-xs font-medium text-slate-500">
                                                 Hour
@@ -463,29 +577,22 @@ const ScheduleSprintPlanningModal = ({
 
                                             <select
                                                 value={meetingHour}
-                                                onChange={(e) =>
-                                                    handleHourChange(e.target.value)
-                                                }
+                                                onChange={(e) => handleHourChange(e.target.value)}
                                                 className={selectClass}
                                             >
                                                 <option value="">Hour</option>
+                                                {Array.from({ length: 12 }, (_, index) => {
+                                                    const hour = String(index + 1).padStart(2, "0");
 
-                                                {Array.from(
-                                                    { length: 12 },
-                                                    (_, index) => {
-                                                        const hour = String(index + 1).padStart(2, "0");
-
-                                                        return (
-                                                            <option key={hour} value={hour}>
-                                                                {hour}
-                                                            </option>
-                                                        );
-                                                    },
-                                                )}
+                                                    return (
+                                                        <option key={hour} value={hour}>
+                                                            {hour}
+                                                        </option>
+                                                    );
+                                                })}
                                             </select>
                                         </div>
 
-                                        {/* Minute */}
                                         <div>
                                             <label className="mb-1.5 block text-xs font-medium text-slate-500">
                                                 Minute
@@ -493,27 +600,21 @@ const ScheduleSprintPlanningModal = ({
 
                                             <select
                                                 value={meetingMinute}
-                                                onChange={(e) =>
-                                                    handleMinuteChange(e.target.value)
-                                                }
+                                                onChange={(e) => handleMinuteChange(e.target.value)}
                                                 className={selectClass}
                                             >
-                                                {Array.from(
-                                                    { length: 60 },
-                                                    (_, index) => {
-                                                        const minute = String(index).padStart(2, "0");
+                                                {Array.from({ length: 60 }, (_, index) => {
+                                                    const minute = String(index).padStart(2, "0");
 
-                                                        return (
-                                                            <option key={minute} value={minute}>
-                                                                {minute}
-                                                            </option>
-                                                        );
-                                                    },
-                                                )}
+                                                    return (
+                                                        <option key={minute} value={minute}>
+                                                            {minute}
+                                                        </option>
+                                                    );
+                                                })}
                                             </select>
                                         </div>
 
-                                        {/* AM / PM */}
                                         <div>
                                             <label className="mb-1.5 block text-xs font-medium text-slate-500">
                                                 Period
@@ -521,9 +622,7 @@ const ScheduleSprintPlanningModal = ({
 
                                             <select
                                                 value={meetingPeriod}
-                                                onChange={(e) =>
-                                                    handlePeriodChange(e.target.value)
-                                                }
+                                                onChange={(e) => handlePeriodChange(e.target.value)}
                                                 className={`${selectClass} font-bold text-indigo-700`}
                                             >
                                                 <option value="AM">AM</option>
@@ -623,20 +722,24 @@ const ScheduleSprintPlanningModal = ({
                             <button
                                 type="button"
                                 onClick={handleClose}
-                                disabled={createMeetingMutation.isPending}
+                                disabled={isSubmitting}
                                 className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Cancel
+                                Close
                             </button>
 
                             <button
                                 type="submit"
-                                disabled={createMeetingMutation.isPending}
+                                disabled={isSubmitting}
                                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                {createMeetingMutation.isPending
-                                    ? "Scheduling..."
-                                    : "Schedule Meeting"}
+                                {isSubmitting
+                                    ? meetingToEdit
+                                        ? "Updating..."
+                                        : "Scheduling..."
+                                    : meetingToEdit
+                                        ? "Update Meeting"
+                                        : "Schedule Meeting"}
                             </button>
                         </div>
                     </div>

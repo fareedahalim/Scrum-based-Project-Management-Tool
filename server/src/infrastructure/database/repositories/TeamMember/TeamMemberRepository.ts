@@ -55,33 +55,33 @@ export class TeamMemberRepository
     }
 
 
-   
-async findMembershipByUser(
-    userId: string
-): Promise<ITeamMemberEntity | null> {
-    const activeTeams = await TeamModel.find({
-        isDeleted: false,
-    }).select("_id");
 
-    const activeTeamIds = activeTeams.map(
-        (team) => team._id
-    );
+    async findMembershipByUser(
+        userId: string
+    ): Promise<ITeamMemberEntity | null> {
+        const activeTeams = await TeamModel.find({
+            isDeleted: false,
+        }).select("_id");
 
-    if (activeTeamIds.length === 0) {
-        return null;
+        const activeTeamIds = activeTeams.map(
+            (team) => team._id
+        );
+
+        if (activeTeamIds.length === 0) {
+            return null;
+        }
+
+        const membership = await TeamMemberModel.findOne({
+            userId,
+            teamId: { $in: activeTeamIds },
+        });
+
+        if (!membership) {
+            return null;
+        }
+
+        return TeamMemberMapper.toEntity(membership);
     }
-
-    const membership = await TeamMemberModel.findOne({
-        userId,
-        teamId: { $in: activeTeamIds },
-    });
-
-    if (!membership) {
-        return null;
-    }
-
-    return TeamMemberMapper.toEntity(membership);
-}
 
     async getMembersByTeam(
         teamId: string
@@ -162,27 +162,33 @@ async findMembershipByUser(
     }
 
     async getAssignedUserIdsByTeam(
-    teamId: string
-): Promise<string[]> {
-    const activeTeam = await TeamModel.exists({
-        _id: teamId,
-        isDeleted: false,
-    });
+        teamId: string
+    ): Promise<string[]> {
+        const activeTeam = await TeamModel.exists({
+            _id: teamId,
+            isDeleted: false,
+        });
 
-    if (!activeTeam) {
-        return [];
+        if (!activeTeam) {
+            return [];
+        }
+
+        const memberships = await TeamMemberModel.find({
+            teamId,
+        }).select("userId");
+
+        return [
+            ...new Set(
+                memberships.map((membership) =>
+                    membership.userId.toString()
+                )
+            ),
+        ];
     }
 
-    const memberships = await TeamMemberModel.find({
-        teamId,
-    }).select("userId");
-
-    return [
-        ...new Set(
-            memberships.map((membership) =>
-                membership.userId.toString()
-            )
-        ),
-    ];
-}
+    async deleteMembersByTeam(teamId: string): Promise<void> {
+        await TeamMemberModel.deleteMany({
+            teamId,
+        })
+    }
 }

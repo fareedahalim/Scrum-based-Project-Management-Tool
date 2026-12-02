@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import type { RootState } from "../../store/store";
 import { useNavigate, useParams, Link } from "react-router-dom";
@@ -122,12 +122,23 @@ const ProjectDetailsPage = () => {
     } | null>(null);
 
     // Project query
-    const {
-        data: project,
-        isLoading,
-        isError,
-        refetch,
-    } = useGetProjectById(projectId ?? "");
+   const {
+    data: project,
+    isLoading,
+    isError,
+    error,
+    refetch,
+} = useGetProjectById(projectId ?? "");
+
+useEffect(() => {
+    if (
+        isError &&
+        axios.isAxiosError(error) &&
+        error.response?.status === 404
+    ) {
+        navigate("/projects", { replace: true });
+    }
+}, [isError, error, navigate]);
 
     // Project members query
     const {
@@ -293,7 +304,7 @@ const ProjectDetailsPage = () => {
             await archiveProjectMutation.mutateAsync(projectId);
 
             setIsArchiveModalOpen(false);
-            navigate("/projects");
+            navigate("/projects", { replace: true });
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 setArchiveError(
@@ -439,6 +450,15 @@ const ProjectDetailsPage = () => {
                     </Link>
                 )}
 
+                {canViewBacklog && (
+    <Link
+        to={`/projects/${projectId}/sprint-planning`}
+        className="rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-900"
+    >
+        Sprint Planning
+    </Link>
+)}
+
                 {canShowSprintNavigation && (
                     <Link
                         to={`/projects/${projectId}/sprints`}
@@ -473,8 +493,8 @@ const ProjectDetailsPage = () => {
                 <div className="flex items-start gap-3">
                     <div
                         className={`rounded-xl p-3 ${isProjectArchived
-                                ? "bg-gray-100"
-                                : "bg-indigo-50"
+                            ? "bg-gray-100"
+                            : "bg-indigo-50"
                             }`}
                     >
                         <FolderKanban
@@ -766,16 +786,24 @@ const ProjectDetailsPage = () => {
                                                 </div>
                                             )}
 
-                                            <div className="min-w-0">
-                                                <p className="truncate font-medium text-gray-900">
-                                                    {member.firstName}{" "}
-                                                    {member.lastName}
-                                                </p>
+                                           
+<div className="min-w-0">
+    <p className="truncate font-medium text-gray-900">
+        {member.firstName}{" "}
+        {member.lastName}
+    </p>
 
-                                                <p className="truncate text-sm text-gray-500">
-                                                    {member.email}
-                                                </p>
-                                            </div>
+    <p className="truncate text-sm text-gray-500">
+        {member.email}
+    </p>
+
+    {member.teamName && (
+        <p className="mt-1 text-sm text-gray-500">
+            Team: {member.teamName}
+        </p>
+    )}
+</div>
+
                                         </div>
 
                                         <div className="flex flex-wrap items-center gap-2 sm:justify-end">

@@ -15,6 +15,7 @@ import { ITokenBlacklistRepository } from "../../../domain/interfaces/repositori
 import { IUserRepository } from "../../../domain/interfaces/repositories/User/IUserRepository";
 import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
 import { IProjectMemberRepository } from "../../../domain/interfaces/repositories/ProjectMember/IProjectMemberRepository";
+import { UserRoles } from "../../../domain/enums/UserRole";
 
 export interface AuthRequest extends Request {
   user?: JwtPayload;
@@ -127,12 +128,12 @@ export class AuthMiddleware {
         return;
       }
 
-      if (req.user.role !== "ADMIN") {
-        res.status(HTTP_STATUS.FORBIDDEN).json({
-          message: ERROR_MESSAGES.FORBIDDEN,
-        });
-        return;
-      }
+      if (req.user.role !== UserRoles.ADMIN) {
+    res.status(HTTP_STATUS.FORBIDDEN).json({
+        message: ERROR_MESSAGES.FORBIDDEN,
+    });
+    return;
+}
 
       next();
     } catch {

@@ -12,7 +12,7 @@ export const ERROR_MESSAGES = {
     REFRESH_TOKEN_EXPIRED: "Refresh Token expired !",
     PASSWORD_NOT_MATCHING: "Password not matching",
     FORBIDDEN: "You do not have permission to perform this action",
-GOOGLE_AUTH_CODE_MISSING: "Google authorization code is missing",
+    GOOGLE_AUTH_CODE_MISSING: "Google authorization code is missing",
     // OTP_RESEND_ERROR: "Error while resending otp",
     // INVALID_EMAIL: "Please provide a valid email",
     // PASSWORD_REQUIRED: "Password required",
@@ -71,8 +71,8 @@ export const USER_ERRORS = {
     ADMIN_ACCOUNT_CANNOT_ACTIVATED: "Admin account cannot be activated through user management.",
     UNAUTHORIZED: "Unauthorized",
     INVALID_USER_ROLE: "Invalid user role",
-INVALID_USER_STATUS: "Invalid user status",
-INVALID_USER_PAGINATION: "Invalid page or limit",
+    INVALID_USER_STATUS: "Invalid user status",
+    INVALID_USER_PAGINATION: "Invalid page or limit",
 };
 
 export const ORGANIZATION_ERRORS = {
@@ -91,7 +91,7 @@ export const INVITATION_ERRORS = {
     INVITATION_INVALID: "Invitation is invalid",
     INVITATION_ACCEPTED_SUCCESSFULLY: "Invitation accepted Successfully",
     INVALID_INVITATION_STATUS: "Invalid invitation status",
-INVALID_INVITATION_PAGINATION: "Invalid page or limit",
+    INVALID_INVITATION_PAGINATION: "Invalid page or limit",
 
 }
 
@@ -116,16 +116,17 @@ export const TEAM_ERRORS = {
     TEAM_LEAD_CHANGE_FAILED: " can not change the team lead",
     USER_ALREADY_BELONGS_TO_TEAM: "This user already belongs to another team",
     AVAILABLE_TEAM_MEMBERS_FETCH_FAILED:
-    "Failed to fetch available team members",
-TEAM_DELETION_FAILED:
-    "Failed to delete team",
+        "Failed to fetch available team members",
+    TEAM_DELETION_FAILED:
+        "Failed to delete team",
 
 }
 
 export const PROJECT_ERRORS = {
     PROJECT_NAME_REQUIRED: "Project name is missing",
+    PROJECT_DESCRIPTION_REQUIRED: "Project description is missing",
     PROJECT_KEY_REQUIRED: "Project key is missing",
-    PROJECT_ALREADY_EXISTS: "A project with the same key already exists",
+    PROJECT_ALREADY_EXISTS: "This project is already exists",
     PROJECT_NOT_FOUND: 'The project does not exist or is unavailable',
     PROJECT_CREATION_FAILED: "Project creation failed",
     PROJECTS_FETCH_FAILED: "Fetching projects failed",
@@ -146,10 +147,10 @@ export const PROJECT_ERRORS = {
     PROJECT_PRODUCT_OWNER_SCRUM_MASTER_NOT_REPEATED_AS_ADDITIONAL_MEMBERS: "Product Owner and Scrum Master must not be repeated as additional members.",
     PROJECT_END_DATE_CAN_NOT_EARLIER_THAN_START_DATE: "End date cannot be earlier than start date.",
     PROJECT_MEMBERS_FETCH_FAILED: "Failed to fetch project members",
-PROJECT_MEMBER_ADD_FAILED: "Failed to add project member",
-PROJECT_MEMBER_UPDATE_FAILED: "Failed to update project member role",
-PROJECT_MEMBER_REMOVE_FAILED: "Failed to remove project member",
-AVAILABLE_PROJECT_MEMBERS_FETCH_FAILED: "Failed to fetch available project members",
+    PROJECT_MEMBER_ADD_FAILED: "Failed to add project member",
+    PROJECT_MEMBER_UPDATE_FAILED: "Failed to update project member role",
+    PROJECT_MEMBER_REMOVE_FAILED: "Failed to remove project member",
+    AVAILABLE_PROJECT_MEMBERS_FETCH_FAILED: "Failed to fetch available project members",
 
     ONLY_ASSIGNED_PRODUCT_OWNER_MANAGE_BACKLOG: "Only the assigned Product Owner can manage the backlog.",
 
@@ -195,8 +196,8 @@ export const STORY_ERRORS = {
     ONLY_ACTIVE_READY_STORY_SELECTED:
         "Only active READY stories can be selected",
     GENERATED_STORY_KEY_ALREADY_EXIST: "Generated story key already exists. Please try again.",
-    STORY_CREATE_UNDER_ARCHIVED_EPIC: "The story try to create under archived epic"
-
+    STORY_CREATE_UNDER_ARCHIVED_EPIC: "The story try to create under archived epic",
+    SELECT_AT_LEAST_ONE: "Select at least one story"
 };
 
 export const NOTIFICATION_ERRORS = {
@@ -211,4 +212,6 @@ export const MEETING_ERRORS = {
     SCRUM_MASTER_CAN_SCHEDULE_MEETING: "Only the assigned Scrum Master can schedule a meeting",
     SELECT_AT_LEAST_ONE: "Please select at least one READY story",
     MEETING_NOT_FOUND: " Meeting not found",
+    SCHEDULED_MEETING_ONLY_UPDATED: "Only scheduled meetings can be updated.",
+    ONLY_SCHEDULED_MEETINGS_CAN_BE_CANCELLED: "Only scheduled meetings can be cancelled.",
 }

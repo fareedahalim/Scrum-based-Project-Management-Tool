@@ -119,6 +119,12 @@ import { IMarkAllNotificationsAsReadUseCase } from "../../application/interface/
 import { MarkAllNotificationsAsReadUseCase } from "../../application/useCases/notification/MarkAllNotificationsAsReadUseCase";
 import { IGetSprintPlanningMeetingUseCase } from "../../application/interface/meeting/IGetSprintPlanningMeetingUseCase";
 import { GetSprintPlanningMeetingUseCase } from "../../application/useCases/meeting/GetSprintPlanningMeetingUseCase";
+import { IUpdateSprintPlanningMeetingUseCase } from "../../application/interface/meeting/IUpdateSprintPlanningMeetingUseCase";
+import { UpdateSprintPlanningMeetingUseCase } from "../../application/useCases/meeting/UpdateSprintPlanningMeetingUseCase";
+import { ICancelSprintPlanningMeetingUseCase } from "../../application/interface/meeting/ICancelSprintPlanningMeetingUseCase";
+import { CancelSprintPlanningMeetingUseCase } from "../../application/useCases/meeting/CancelSprintPlanningMeetingUseCase";
+import { IGetSprintPlanningMeetingsByProjectUseCase } from "../../application/interface/meeting/IGetSprintPlanningMeetingsByProjectUseCase";
+import { GetSprintPlanningMeetingsByProjectUseCase } from "../../application/useCases/meeting/GetSprintPlanningMeetingsByProjectUseCase";
 
 export class UseCaseModule {
     static registerModule(): void {
@@ -329,7 +335,7 @@ export class UseCaseModule {
         });
 
         container.register<IGetAvailableProjectMembersUseCase>("IGetAvailableProjectMembersUseCase", {
-            useClass: GetAvailableProjectMembersUseCase ,
+            useClass: GetAvailableProjectMembersUseCase,
         });
 
         container.register<ICreateEpicUseCase>("ICreateEpicUseCase", {
@@ -341,7 +347,7 @@ export class UseCaseModule {
         });
 
         container.register<IGetEpicsByProjectUseCase>("IGetEpicsByProjectUseCase", {
-            useClass: GetEpicsByProjectUseCase ,
+            useClass: GetEpicsByProjectUseCase,
         });
 
         //story
@@ -363,7 +369,7 @@ export class UseCaseModule {
         });
         container.register<IGetStoriesByEpicUseCase>("IGetStoriesByEpicUseCase", {
             useClass: GetStoriesByEpicUseCase,
-        }); 
+        });
 
         container.register<IArchiveStoryUseCase>("IArchiveStoryUseCase", {
             useClass: ArchiveStoryUseCase,
@@ -377,7 +383,7 @@ export class UseCaseModule {
         container.register<IGetNotificationsUseCase>("IGetNotificationsUseCase", {
             useClass: GetNotificationsUseCase,
         });
-        
+
         container.register<IMarkNotificationAsReadUseCase>("IMarkNotificationAsReadUseCase", {
             useClass: MarkNotificationAsReadUseCase,
         });
@@ -391,19 +397,28 @@ export class UseCaseModule {
             useClass: CreateSprintPlanningMeetingUseCase,
         });
 
-        container.register<IGetSprintPlanningMeetingUseCase>("IGetSprintPlanningMeetingUseCase",{
-        useClass: GetSprintPlanningMeetingUseCase,
+        container.register<IGetSprintPlanningMeetingUseCase>("IGetSprintPlanningMeetingUseCase", {
+            useClass: GetSprintPlanningMeetingUseCase,
 
-        }
-    
-);
+        });
 
-        
+        container.register<IUpdateSprintPlanningMeetingUseCase>("IUpdateSprintPlanningMeetingUseCase", {
+            useClass: UpdateSprintPlanningMeetingUseCase,
+
+        });
+
+        container.register<IGetSprintPlanningMeetingsByProjectUseCase>("IGetSprintPlanningMeetingsByProjectUseCase", {
+            useClass: GetSprintPlanningMeetingsByProjectUseCase,
+
+        });
 
 
-
-
-
+        container.register<ICancelSprintPlanningMeetingUseCase>(
+            "ICancelSprintPlanningMeetingUseCase",
+            {
+                useClass: CancelSprintPlanningMeetingUseCase,
+            }
+        );
 
 
 

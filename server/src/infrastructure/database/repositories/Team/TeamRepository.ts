@@ -64,29 +64,40 @@ async createTeam(team: ITeamEntity): Promise<ITeamEntity> {
     }
 
 
-    async getTeamsByMember(
-        userId: string
-    ): Promise<ITeamEntity[]> {
-        const teamMembers = await TeamMemberModel.find({
-            userId,
-        }).select("teamId");
+   
+async getTeamsByMember(
+    userId: string
+): Promise<ITeamEntity[]> {
 
-        const teamIds = teamMembers.map(
-            (member) => member.teamId
-        );
+    const activeTeams = await TeamModel.find({
+        isDeleted: false,
+    }).select("_id");
 
-        if (teamIds.length === 0) {
-            return [];
-        }
+    const activeTeamIds = activeTeams.map(
+        team => team._id
+    );
 
-        const teams = await TeamModel.find({
-            _id: {
-                $in: teamIds,
-            }, isDeleted: false,
-        }).sort({ createdAt: -1 });
+    const teamMembers = await TeamMemberModel.find({
+        userId,
+        teamId: { $in: activeTeamIds },
+    }).select("teamId");
 
-        return teams.map(TeamMapper.toEntity);
+    const teamIds = teamMembers.map(
+        member => member.teamId
+    );
+
+    if (teamIds.length === 0) {
+        return [];
     }
+
+    const teams = await TeamModel.find({
+        _id: { $in: teamIds },
+        isDeleted: false,
+    }).sort({ createdAt: -1 });
+
+    return teams.map(TeamMapper.toEntity);
+}
+
 
    
 async updateTeam(

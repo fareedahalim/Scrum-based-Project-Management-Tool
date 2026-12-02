@@ -254,10 +254,4 @@ export class StoryRepository implements IStoryRepository {
     return doc ? StoryMapper.toEntity(doc) : null;
   }
 
-  // userstory with point 3 created today
-
-  // async getStoryWithStoryPoint(projrctId): Promise<IStroyEnitity>{
-  //   // const story = await StoryModel.find(projectId).D
-  // const res = await storyModel.findAll(story._id,{stroyPoint:3}).Date.
-  // }
 }

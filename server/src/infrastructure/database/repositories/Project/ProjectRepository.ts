@@ -45,6 +45,20 @@ export class ProjectRepository implements IProjectRepository {
     return doc ? ProjectMapper.toEntity(doc) : null;
   }
 
+  async findByName(name: string): Promise<IProjectEntity | null> {
+      const escapedName = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const project = await ProjectModel.findOne({
+      name: {
+        $regex: `^${escapedName}$`,
+        $options: "i",
+      },
+      status:{$ne: ProjectStatus.ARCHIVED,}
+      
+    })
+    return project ? ProjectMapper.toEntity(project) : null;
+  }
+
   async getAllProjects(): Promise<IProjectEntity[]> {
     const docs = await ProjectModel.find({
       status: { $ne: ProjectStatus.ARCHIVED },

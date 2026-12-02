@@ -22,13 +22,16 @@ export interface InvitationPagination {
   limit: number;
   totalPages: number;
 }
-
-export interface GetInvitationsResponse {
-  message: string;
-  data: Invitation[];
+export interface GetInvitationsResponseData {
+  invitations: Invitation[];
   pagination: InvitationPagination;
 }
 
+export interface GetInvitationsResponse {
+  success: boolean;
+  message: string;
+  data: GetInvitationsResponseData;
+}
 export interface GetInvitationsParams {
   search?: string;
   status?: InvitationStatus | "ALL";

@@ -96,6 +96,11 @@ MEETING: {
         "Sprint planning meeting scheduled successfully",
     SPRINT_PLANNING_MEETING_FETCHED_SUCCESSFULLY:
         "Sprint planning meeting fetched successfully.",
+    SPRINT_PLANNING_MEETING_UPDATED_SUCCESSFULLY:
+            "Sprint Planning meeting updated successfully.",
+    SPRINT_PLANNING_MEETING_CANCELLED_SUCCESSFULLY:
+            "Sprint Planning meeting cancelled successfully.",
+
 },
 
 

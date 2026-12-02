@@ -26,9 +26,10 @@ router.get(
 
 // Get available team members
 router.get(
-  ROUTES.TEAM.GET_AVAILABLE_MEMBERS,
-  authMiddleware.authenticate,
-  teamController.getAvailableTeamMembers
+    ROUTES.TEAM.GET_AVAILABLE_MEMBERS,
+    authMiddleware.authenticate,
+    authMiddleware.authorizeAdmin,
+    teamController.getAvailableTeamMembers
 );
 
 router.get(

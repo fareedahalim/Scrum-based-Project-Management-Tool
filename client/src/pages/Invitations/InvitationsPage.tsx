@@ -40,8 +40,10 @@ const InvitationsPage = () => {
     limit,
   });
 
-  const invitations: Invitation[] = data?.data ?? [];
-  const pagination = data?.pagination;
+  const invitations: Invitation[] =
+  data?.data?.invitations ?? [];
+
+const pagination = data?.data?.pagination;
 
   const totalPages = Math.max(
     pagination?.totalPages ?? 0,

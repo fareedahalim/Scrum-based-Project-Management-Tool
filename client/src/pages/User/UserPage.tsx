@@ -64,8 +64,8 @@ const UsersPage = () => {
   const activateMutation = useActivateUser();
   const deactivateMutation = useDeactivateUser();
 
-  const users: User[] = data?.data ?? [];
-  const pagination = data?.pagination;
+  const users: User[] = data?.data?.users ?? [];
+  const pagination = data?.data?.pagination;
 
   const total = pagination?.total ?? 0;
   const totalPages = Math.max(
@@ -87,40 +87,40 @@ const UsersPage = () => {
     });
   };
 
-  
-const handleDeactivate = (id: string) => {
-  if (!isAdmin || id === currentUser?._id) return;
 
-  deactivateMutation.mutate(id, {
-    onSuccess: () => {
-      setSelectedUser((current) =>
-        current ? { ...current, isActive: false } : null
-      );
+  const handleDeactivate = (id: string) => {
+    if (!isAdmin || id === currentUser?._id) return;
 
-      toast.success("Member deactivated successfully.");
-    },
+    deactivateMutation.mutate(id, {
+      onSuccess: () => {
+        setSelectedUser((current) =>
+          current ? { ...current, isActive: false } : null
+        );
 
-    onError: (error: unknown) => {
-      const apiError = error as {
-        response?: {
-          data?: {
-            message?: string;
-            error?: string;
+        toast.success("Member deactivated successfully.");
+      },
+
+      onError: (error: unknown) => {
+        const apiError = error as {
+          response?: {
+            data?: {
+              message?: string;
+              error?: string;
+            };
           };
+          message?: string;
         };
-        message?: string;
-      };
 
-      const errorMessage =
-        apiError.response?.data?.message ||
-        apiError.response?.data?.error ||
-        apiError.message ||
-        "Unable to deactivate this member.";
+        const errorMessage =
+          apiError.response?.data?.message ||
+          apiError.response?.data?.error ||
+          apiError.message ||
+          "Unable to deactivate this member.";
 
-      toast.error(errorMessage);
-    },
-  });
-};
+        toast.error(errorMessage);
+      },
+    });
+  };
 
 
   const isStatusUpdating =
@@ -195,17 +195,17 @@ const handleDeactivate = (id: string) => {
 
         {/* Main layout */}
         <div
-          className={`grid gap-6 ${
-            isAdmin && selectedUser
+          className={`grid gap-6 ${isAdmin && selectedUser
               ? "lg:grid-cols-[minmax(0,1fr)_420px]"
               : "grid-cols-1"
-          }`}
+            }`}
         >
           <div className="min-w-0">
             {/* Search and filters */}
             <div className="mb-4 rounded-xl border border-slate-200 bg-white p-4">
               <div className="flex flex-col gap-3 lg:flex-row">
                 <div className="relative flex-1">
+                  
                   <Search
                     size={18}
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"

@@ -73,8 +73,7 @@ const CreateProjectModal = ({
         isError: isTeamMembersError,
     } = useGetTeamMembers(formData.teamId);
 
-    const users = usersResponse?.data ?? [];
-
+const users = usersResponse?.data?.users ?? [];
     // Only active, verified MEMBER users can be assigned project roles.
     const eligibleUsers = users.filter(
         (user) =>

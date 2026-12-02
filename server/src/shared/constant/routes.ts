@@ -91,5 +91,8 @@ export const ROUTES = {
     MEETING: {
     CREATE_SPRINT_PLANNING_MEETING: "/projects/:projectId/meetings/sprint-planning",
     GET_MEETING_BY_ID: "/meetings/:meetingId",
+    GET_MEETINGS_BY_PROJECT: "/projects/:projectId/meetings/sprint-planning",
+    UPDATE_SPRINT_PLANNING_MEETING:'/meetings/:meetingId',
+    CANCEL_SPRINT_PLANNING_MEETING: "/meetings/:meetingId/cancel",
 },
 }

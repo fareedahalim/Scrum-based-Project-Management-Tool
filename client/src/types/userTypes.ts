@@ -19,11 +19,15 @@ export interface UserPagination {
   limit: number;
   totalPages: number;
 }
+export interface GetUsersResponseData {
+  users: User[];
+  pagination: UserPagination;
+}
 
 export interface GetUsersResponse {
+  success: boolean;
   message: string;
-  data: User[];
-  pagination: UserPagination;
+  data: GetUsersResponseData;
 }
 
 export interface GetUsersParams {

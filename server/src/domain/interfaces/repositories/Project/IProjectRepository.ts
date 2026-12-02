@@ -2,6 +2,7 @@ import { IProjectEntity } from "../../../entities/Project/IProjectEntity";
 
 export interface IProjectRepository {
     createProject(project: IProjectEntity): Promise<IProjectEntity>;
+    findByName(name: string): Promise<IProjectEntity | null>
     findById(projectId: string): Promise<IProjectEntity | null>;
     findByKey(key: string): Promise<IProjectEntity | null>;
     getAllProjects(): Promise<IProjectEntity[]>;

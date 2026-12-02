@@ -31,4 +31,6 @@ export interface ITeamMemberRepository {
   getAssignedUserIds(): Promise<string[]>;
 
   getAssignedUserIdsByTeam(teamId: string): Promise<string[]>;
+
+  deleteMembersByTeam(teamId: string): Promise<void>;
 }

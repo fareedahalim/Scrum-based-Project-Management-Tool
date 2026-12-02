@@ -130,13 +130,22 @@ export const API_ROUTES = {
             `/notifications/${notificationId}/read`,
         MARK_ALL_AS_READ: "/notifications/read-all",
     },
-    
+
     MEETING: {
         CREATE_SPRINT_PLANNING_MEETING: (projectId: string) =>
             `/projects/${projectId}/meetings/sprint-planning`,
 
         GET_MEETING_BY_ID: (meetingId: string) =>
             `/meetings/${meetingId}`,
+
+        GET_MEETINGS_BY_PROJECT: (projectId: string) =>
+            `/projects/${projectId}/meetings/sprint-planning`,
+
+        UPDATE_SPRINT_PLANNING_MEETING: (meetingId: string) =>
+            `/meetings/${meetingId}`,
+
+        CANCEL_SPRINT_PLANNING_MEETING: (meetingId: string) =>
+            `/meetings/${meetingId}/cancel`,
     },
 
 

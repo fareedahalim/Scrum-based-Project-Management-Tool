@@ -1,5 +1,5 @@
-
 import { inject, injectable } from "tsyringe";
+
 import { IGetUsersUseCase } from "../../interface/user/IGetUsersUseCase";
 import { IUserRepository } from "../../../domain/interfaces/repositories/User/IUserRepository";
 import type { UserSearchParams } from "../../../domain/interfaces/repositories/User/IUserRepository";

@@ -87,39 +87,56 @@ const MyTeamPage = () => {
       </div>
 
       {/* Team lead */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-gray-900">
-          Team Lead
-        </h2>
+      
+{/* Team Lead */}
+<section className="space-y-3">
+  <h2 className="text-lg font-semibold text-gray-900">
+    Team Lead
+  </h2>
 
-        <div className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-5">
-          {team.lead.profileImage ? (
-            <img
-              src={team.lead.profileImage}
-              alt={`${team.lead.firstName} ${team.lead.lastName}`}
-              className="h-14 w-14 rounded-full object-cover"
-            />
-          ) : (
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100">
-              <UserRound className="h-7 w-7 text-indigo-600" />
-            </div>
-          )}
-
-          <div className="min-w-0 flex-1">
-            <p className="font-semibold text-gray-900">
-              {team.lead.firstName} {team.lead.lastName}
-            </p>
-            <p className="mt-1 flex items-center gap-2 text-sm text-gray-500">
-              <Mail size={15} />
-              {team.lead.email}
-            </p>
-          </div>
-
-          <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-700">
-            Team Lead
-          </span>
+  {team.lead ? (
+    <div className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-5">
+      {team.lead.profileImage ? (
+        <img
+          src={team.lead.profileImage}
+          alt={`${team.lead.firstName} ${team.lead.lastName}`}
+          className="h-14 w-14 rounded-full object-cover"
+        />
+      ) : (
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100">
+          <UserRound className="h-7 w-7 text-indigo-600" />
         </div>
-      </section>
+      )}
+
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold text-gray-900">
+          {team.lead.firstName} {team.lead.lastName}
+        </p>
+
+        <p className="mt-1 flex items-center gap-2 text-sm text-gray-500">
+          <Mail size={15} />
+          {team.lead.email}
+        </p>
+      </div>
+
+      <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-700">
+        Team Lead
+      </span>
+    </div>
+  ) : (
+    <div className="rounded-xl border border-gray-200 bg-white p-6 text-center">
+      <UserRound className="mx-auto h-10 w-10 text-gray-400" />
+
+      <p className="mt-3 font-medium text-gray-700">
+        No team lead assigned
+      </p>
+
+      <p className="mt-1 text-sm text-gray-500">
+        This team currently does not have a team lead.
+      </p>
+    </div>
+  )}
+</section>
 
       {/* Team members */}
       <section className="space-y-3">
@@ -139,7 +156,7 @@ const MyTeamPage = () => {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {team.members.map((member) => {
-              const isLead = member.id === team.lead.id;
+              const isLead = member.id === team.lead?.id;
 
               return (
                 <div

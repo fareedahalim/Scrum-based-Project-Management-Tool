@@ -13,11 +13,11 @@ import { AddTeamMemberDTO } from "../../dtos/team/requestDTOs/AddTeamMemberDTO";
 import { ITeamMemberEntity } from "../../../domain/entities/TeamMember/ITeamMemberEntity";
 
 import { TEAM_ERRORS, USER_ERRORS } from "../../../domain/constants/errorMessages";
+import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
 export class AddTeamMemberUseCase
-  implements IAddTeamMemberUseCase
-{
+  implements IAddTeamMemberUseCase {
   constructor(
     @inject("ITeamRepository")
     private _teamRepo: ITeamRepository,
@@ -27,7 +27,7 @@ export class AddTeamMemberUseCase
 
     @inject("IUserRepository")
     private _userRepo: IUserRepository
-  ) {}
+  ) { }
 
   async execute(
     teamId: string,
@@ -38,8 +38,8 @@ export class AddTeamMemberUseCase
       await this._teamRepo.findById(teamId);
 
     if (!team) {
-      throw new Error(
-        TEAM_ERRORS.TEAM_NOT_FOUND
+      throw new AppError(
+        TEAM_ERRORS.TEAM_NOT_FOUND, 404
       );
     }
 
@@ -50,8 +50,9 @@ export class AddTeamMemberUseCase
       );
 
     if (!user) {
-      throw new Error(
-        USER_ERRORS.USER_NOT_FOUND
+      throw new AppError(
+        USER_ERRORS.USER_NOT_FOUND,
+        404
       );
     }
 
@@ -64,21 +65,22 @@ export class AddTeamMemberUseCase
       );
 
     if (existingMembership) {
-      throw new Error(
-        TEAM_ERRORS.TEAM_MEMBER_ALREADY_EXISTS
+      throw new AppError(
+        TEAM_ERRORS.TEAM_MEMBER_ALREADY_EXISTS,
+        409
       );
     }
 
     const existingTeamMembership =
-  await this._teamMemberRepo.findMembershipByUser(
-    dto.userId
-  );
-
-if (existingTeamMembership) {
-  throw new Error(
-    TEAM_ERRORS.USER_ALREADY_BELONGS_TO_TEAM
-  );
-}
+      await this._teamMemberRepo.findMembershipByUser(
+        dto.userId
+      );
+    if (existingTeamMembership) {
+      throw new AppError(
+        TEAM_ERRORS.USER_ALREADY_BELONGS_TO_TEAM,
+        409
+      );
+    }
 
     // 4. Create team membership
     const teamMember: ITeamMemberEntity = {

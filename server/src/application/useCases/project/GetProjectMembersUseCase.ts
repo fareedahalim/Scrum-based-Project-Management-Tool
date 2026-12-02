@@ -13,6 +13,7 @@ import { ProjectMemberStatus } from "../../../domain/enums/ProjectMemberStatus";
 
 import { PROJECT_ERRORS } from "../../../domain/constants/errorMessages";
 import { ProjectMembersListResponseDTO } from "../../dtos/projectMember/responseDTOs/ProjectMembersListResponseDTO";
+import { ITeamRepository } from "../../../domain/interfaces/repositories/Team/ITeamRepository";
 
 @injectable()
 export class GetProjectMembersUseCase implements IGetProjectMembersUseCase {
@@ -26,6 +27,9 @@ export class GetProjectMembersUseCase implements IGetProjectMembersUseCase {
         @inject("ITeamMemberRepository")
         private readonly _teamMemberRepository: ITeamMemberRepository,
 
+        @inject("ITeamRepository")
+private readonly _teamRepository: ITeamRepository,
+
         @inject("IUserRepository")
         private readonly _userRepository: IUserRepository
     ) {}
@@ -38,6 +42,8 @@ export class GetProjectMembersUseCase implements IGetProjectMembersUseCase {
         if (!project || project.status === "ARCHIVED") {
             throw new Error(PROJECT_ERRORS.PROJECT_NOT_FOUND);
         }
+ 
+        const team = await this._teamRepository.findById(project.teamId);
 
         const [projectMemberships, teamMemberships] = await Promise.all([
             this._projectMemberRepository.getMembersByProject(projectId),
@@ -92,6 +98,10 @@ export class GetProjectMembersUseCase implements IGetProjectMembersUseCase {
             if (!user || !user.isActive) {
                 continue;
             }
+const userTeams = await this._teamMemberRepository.getTeamsByUser(
+        member.userId
+    );
+        const teamName = userTeams[0]?.name;
 
             members.push({
                 userId: member.userId,
@@ -103,6 +113,8 @@ export class GetProjectMembersUseCase implements IGetProjectMembersUseCase {
                 scrumRole: member.scrumRole,
                 status: member.status,
                 membershipSource: member.membershipSource,
+                teamName,
+
             });
         }
 

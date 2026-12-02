@@ -14,6 +14,7 @@ import {
 } from "../../../domain/constants/errorMessages";
 import { IAcceptInvitationUseCase } from "../../interface/invitation/IAcceptInvitation";
 import { UserRoles } from "../../../domain/enums/UserRole";
+import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
 export class AcceptInvitationUseCase
@@ -42,10 +43,11 @@ export class AcceptInvitationUseCase
       await this._invitationRedisRepo.getTokenData(dto.token);
 
     if (!tokenData) {
-      throw new Error(
-        INVITATION_ERRORS.INVITATION_INVALID_OR_EXPIRED
-      );
-    }
+    throw new AppError(
+        INVITATION_ERRORS.INVITATION_INVALID_OR_EXPIRED,
+        400
+    );
+}
 
     // 2. Find invitation in MongoDB
     const invitation =
@@ -53,18 +55,20 @@ export class AcceptInvitationUseCase
         tokenData.invitationId
       );
 
-    if (!invitation) {
-      throw new Error(
-        INVITATION_ERRORS.INVITATION_NOT_FOUND
-      );
-    }
+   if (!invitation) {
+    throw new AppError(
+        INVITATION_ERRORS.INVITATION_NOT_FOUND,
+        404
+    );
+}
 
     // 3. Check invitation status
-    if (invitation.status !== "PENDING") {
-      throw new Error(
-        INVITATION_ERRORS.INVITATION_ALREADY_PROCESSED
-      );
-    }
+   if (invitation.status !== "PENDING") {
+    throw new AppError(
+        INVITATION_ERRORS.INVITATION_ALREADY_PROCESSED,
+        409
+    );
+}
 
     // 4. Check MongoDB expiry
     if (invitation.expiresAt < new Date()) {
@@ -78,9 +82,10 @@ export class AcceptInvitationUseCase
         dto.token
       );
 
-      throw new Error(
-        INVITATION_ERRORS.INVITATION_EXPIRED
-      );
+      throw new AppError(
+        INVITATION_ERRORS.INVITATION_EXPIRED,
+        410
+    );
     }
 
     // 5. Make sure email from Redis matches invitation
@@ -88,9 +93,10 @@ export class AcceptInvitationUseCase
       tokenData.email.toLowerCase() !==
       invitation.email.toLowerCase()
     ) {
-      throw new Error(
-        INVITATION_ERRORS.INVITATION_INVALID
-      );
+ throw new AppError(
+        INVITATION_ERRORS.INVITATION_INVALID,
+        400
+    );
     }
 
     // 6. Check whether user already exists
@@ -100,17 +106,19 @@ export class AcceptInvitationUseCase
       );
 
     if (existingUser) {
-      throw new Error(
-        USER_ERRORS.USER_ALREADY_EXISTS
-      );
-    }
+    throw new AppError(
+        USER_ERRORS.USER_ALREADY_EXISTS,
+        409
+    );
+}
 
     // 7. Check password confirmation
     if (dto.password !== dto.confirmPassword) {
-      throw new Error(
-        ERROR_MESSAGES.PASSWORD_NOT_MATCHING
-      );
-    }
+    throw new AppError(
+        ERROR_MESSAGES.PASSWORD_NOT_MATCHING,
+        400
+    );
+}
 
     // 8. Hash password
     const hashedPassword =

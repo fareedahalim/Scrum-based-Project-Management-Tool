@@ -1,3 +1,4 @@
+
 import crypto from "crypto";
 import { inject, injectable } from "tsyringe";
 
@@ -15,6 +16,7 @@ import {
 } from "../../../domain/constants/errorMessages";
 
 import { env } from "../../../config/env";
+import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
 export class CreateInvitationUseCase
@@ -47,15 +49,19 @@ export class CreateInvitationUseCase
       await this._userRepo.findByEmail(email);
 
     if (existingUser) {
-      throw new Error(USER_ERRORS.USER_ALREADY_EXISTS);
+      throw new AppError(
+        USER_ERRORS.USER_ALREADY_EXISTS,
+        409
+      );
     }
 
     const existingInvitation =
       await this._invitationRepo.findPendingByEmail(email);
 
     if (existingInvitation) {
-      throw new Error(
-        INVITATION_ERRORS.PENDING_INVITATION_EXIST
+      throw new AppError(
+        INVITATION_ERRORS.PENDING_INVITATION_EXIST,
+        409
       );
     }
 
@@ -79,7 +85,10 @@ export class CreateInvitationUseCase
     const invitationId = invitation._id;
 
     if (!invitationId) {
-      throw new Error("Invitation ID was not generated");
+      throw new AppError(
+        "Invitation ID was not generated",
+        500
+      );
     }
 
     await this._invitationRedisRepo.saveToken(

@@ -25,6 +25,7 @@ export const FRONTEND_ROUTES = {
     PROJECTS: "/projects",
     PROJECT_DETAILS: "/projects/:projectId",
     MEETING_DETAILS: "/projects/:projectId/meetings/:meetingId",
+    SPRINT_PLANNING_MEETINGS: "/projects/:projectId/sprint-planning",
     EDIT_PROJECT: '/projects/:projectId/edit',
 
 

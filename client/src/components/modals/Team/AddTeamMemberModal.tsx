@@ -1,6 +1,7 @@
 import { useState } from "react";
 // import { useGetAvailableTeamMembers } from "../../../hooks/User/UserHooks";
 import { useAddTeamMember, useGetAvailableTeamMembers } from "../../../hooks/Team/TeamHook";
+import toast from "react-hot-toast";
 
 interface AddTeamMemberModalProps {
     isOpen: boolean;
@@ -33,6 +34,7 @@ const AddTeamMemberModal = ({
         event.preventDefault();
 
         if (!userId) {
+            toast.error("Please select a user.");
             return;
         }
 
@@ -46,12 +48,21 @@ const AddTeamMemberModal = ({
 
             setUserId("");
             onClose();
-        } catch (error) {
-            console.error(
-                "Failed to add team member:",
-                error
-            );
+        } catch (error: unknown) {
+    const errorMessage = (
+        error as {
+            response?: {
+                data?: {
+                    message?: string;
+                };
+            };
         }
+    )?.response?.data?.message;
+
+    toast.error(
+        errorMessage || "Unable to add team member. Please try again."
+    );
+}
     };
 
     const handleClose = () => {
@@ -115,21 +126,21 @@ const AddTeamMemberModal = ({
                                     {isUsersLoading
                                         ? "Loading users..."
                                         : !users ||
-                                          users.length === 0
-                                        ? "No users available"
-                                        : "Select user"}
+                                            users.length === 0
+                                            ? "No users available"
+                                            : "Select user"}
                                 </option>
 
                                 {users?.map((user) => (
-    <option
-        key={user.id}
-        value={user.id}
-    >
-        {user.firstName}{" "}
-        {user.lastName} -{" "}
-        {user.email}
-    </option>
-))}
+                                    <option
+                                        key={user.id}
+                                        value={user.id}
+                                    >
+                                        {user.firstName}{" "}
+                                        {user.lastName} -{" "}
+                                        {user.email}
+                                    </option>
+                                ))}
                             </select>
                         )}
                     </div>

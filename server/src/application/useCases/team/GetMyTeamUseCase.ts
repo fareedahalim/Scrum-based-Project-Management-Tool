@@ -1,14 +1,11 @@
+
 import { inject, injectable } from "tsyringe";
 
 import { IGetMyTeamUseCase } from "../../interface/team/IGetMyTeamUseCase";
-
 import { ITeamRepository } from "../../../domain/interfaces/repositories/Team/ITeamRepository";
 import { ITeamMemberRepository } from "../../../domain/interfaces/repositories/TeamMember/ITeamMemberRepository";
 import { IUserRepository } from "../../../domain/interfaces/repositories/User/IUserRepository";
-
 import { MyTeamResponseDTO } from "../../dtos/team/responseDTOs/MyTeamResponseDTO";
-
-import { TEAM_ERRORS } from "../../../domain/constants/errorMessages";
 
 @injectable()
 export class GetMyTeamUseCase implements IGetMyTeamUseCase {
@@ -27,7 +24,7 @@ export class GetMyTeamUseCase implements IGetMyTeamUseCase {
         userId: string
     ): Promise<MyTeamResponseDTO | null> {
 
-        // 1. Find the logged-in user's team membership.
+        // 1. Find the user's team membership
         const membership =
             await this._teamMemberRepo.findMembershipByUser(userId);
 
@@ -35,40 +32,37 @@ export class GetMyTeamUseCase implements IGetMyTeamUseCase {
             return null;
         }
 
-        // 2. Find the active team.
+        // 2. Find the active team
         const team =
             await this._teamRepo.findById(membership.teamId);
 
-        if (!team) {
+        if (!team || team.isDeleted) {
             return null;
         }
 
-        // 3. Find the team lead.
-       // 3. Find the team lead, if assigned.
-let leadData = null;
+        // 3. Get team lead if assigned
+        let leadData = null;
 
-if (team.lead) {
-    const leadUser =
-        await this._userRepo.findById(team.lead);
+        if (team.lead) {
+            const leadUser =
+                await this._userRepo.findById(team.lead);
 
-    if (!leadUser || !leadUser.isActive) {
-        throw new Error(TEAM_ERRORS.TEAM_LEAD_NOT_FOUND);
-    }
+            if (leadUser && leadUser.isActive) {
+                leadData = {
+                    id: leadUser._id!,
+                    firstName: leadUser.firstName,
+                    lastName: leadUser.lastName,
+                    email: leadUser.email,
+                    profileImage: leadUser.profileImage,
+                };
+            }
+        }
 
-    leadData = {
-        id: leadUser._id!,
-        firstName: leadUser.firstName,
-        lastName: leadUser.lastName,
-        email: leadUser.email,
-        profileImage: leadUser.profileImage,
-    };
-}
-
-        // 4. Get all team memberships.
+        // 4. Get team memberships
         const teamMemberships =
             await this._teamMemberRepo.getMembersByTeam(team._id!);
 
-        // 5. Fetch the corresponding user details.
+        // 5. Get active user details
         const userResults = await Promise.all(
             teamMemberships.map((item) =>
                 this._userRepo.findById(item.userId)
@@ -87,12 +81,12 @@ if (team.lead) {
                 profileImage: user!.profileImage,
             }));
 
-        // 6. Return only the fields needed by the frontend.
+        // 6. Return team details
         return {
             id: team._id!,
             name: team.name,
             description: team.description,
-           lead: leadData,
+            lead: leadData,
             members,
             createdAt: team.createdAt,
             updatedAt: team.updatedAt,

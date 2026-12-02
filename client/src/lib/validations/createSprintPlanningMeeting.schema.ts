@@ -1,62 +1,61 @@
+
 import { z } from "zod";
 
-export const createSprintPlanningMeetingSchema = z
-    .object({
-        title: z
-            .string()
-            .trim()
-            .min(3, "Meeting title must be at least 3 characters")
-            .max(100, "Meeting title must not exceed 100 characters"),
+const meetingDateSchema = (existingDate?: string) => {
+    const today = new Date();
 
-        meetingDate: z
-            .string()
-            .min(1, "Meeting date is required")
-            .refine(
-                (value) => !Number.isNaN(Date.parse(value)),
-                "Please enter a valid meeting date",
-            )
-            .refine(
-                (value) => {
-                    const today = new Date();
+    const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+    ].join("-");
 
-                    const localToday = [
-                        today.getFullYear(),
-                        String(today.getMonth() + 1).padStart(2, "0"),
-                        String(today.getDate()).padStart(2, "0"),
-                    ].join("-");
+    return z.string()
+        .min(1, "Meeting date is required")
+        .refine(
+            value => !Number.isNaN(Date.parse(value)),
+            "Please enter a valid meeting date"
+        )
+        .refine(
+            value => value >= localToday || value === existingDate,
+            "Meeting date cannot be in the past"
+        );
+};
 
-                    return value >= localToday;
-                },
-                "Meeting date cannot be in the past",
-            ),
+export const createSprintPlanningMeetingSchema = z.object({
+    title: z.string()
+        .trim()
+        .min(3, "Meeting title must be at least 3 characters")
+        .max(100, "Meeting title must not exceed 100 characters"),
 
-        meetingTime: z
-            .string()
-            .min(1, "Meeting time is required"),
+    meetingDate: meetingDateSchema(),
 
-        agenda: z
-            .string()
-            .trim()
-            .min(10, "Agenda must be at least 10 characters")
-            .max(500, "Agenda must not exceed 500 characters"),
+    meetingTime: z.string()
+        .min(1, "Meeting time is required"),
 
-        meetingLink: z
-            .string()
-            .trim()
-            .optional()
-            .or(z.literal(""))
-            .refine(
-                (value) =>
-                    !value ||
-                    z.string().url().safeParse(value).success,
-                "Please enter a valid meeting URL",
-            ),
+    agenda: z.string()
+        .trim()
+        .min(10, "Agenda must be at least 10 characters")
+        .max(500, "Agenda must not exceed 500 characters"),
 
-        selectedStoryIds: z
-            .array(z.string())
-            .min(1, "Please select at least one READY story"),
-    });
+    meetingLink: z.string()
+        .trim()
+        .optional()
+        .or(z.literal(""))
+        .refine(
+            value => !value || z.string().url().safeParse(value).success,
+            "Please enter a valid meeting URL"
+        ),
+
+    selectedStoryIds: z.array(z.string())
+        .min(1, "Please select at least one READY story"),
+});
 
 export type CreateSprintPlanningMeetingFormData = z.infer<
     typeof createSprintPlanningMeetingSchema
 >;
+
+export const editSprintPlanningMeetingSchema = (existingDate: string) =>
+    createSprintPlanningMeetingSchema.extend({
+        meetingDate: meetingDateSchema(existingDate),
+    });

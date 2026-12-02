@@ -8,6 +8,7 @@ import { IProjectMemberRepository } from "../../../domain/interfaces/repositorie
 
 import { IUserEntity } from "../../../domain/entities/User/IUserEntity";
 import { USER_ERRORS } from "../../../domain/constants/errorMessages";
+import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
 export class DeactivateUserUseCase implements IDeactivateUserUseCase {
@@ -29,8 +30,9 @@ export class DeactivateUserUseCase implements IDeactivateUserUseCase {
 
         // 1. Prevent admin from deactivating their own account
         if (userId === currentUserId) {
-            throw new Error(
-                "You cannot deactivate your own account."
+            throw new AppError(
+                "You cannot deactivate your own account.",
+                403
             );
         }
 
@@ -38,13 +40,14 @@ export class DeactivateUserUseCase implements IDeactivateUserUseCase {
         const user = await this._userRepo.findById(userId);
 
         if (!user) {
-            throw new Error(USER_ERRORS.USER_NOT_FOUND);
+            throw new AppError(USER_ERRORS.USER_NOT_FOUND, 404);
         }
 
         // 3. Prevent deactivation of admin accounts
         if (user.role === "ADMIN") {
-            throw new Error(
-                "Admin account cannot be deactivated."
+            throw new AppError(
+                "Admin account cannot be deactivated.",
+                403
             );
         }
 
@@ -53,8 +56,9 @@ export class DeactivateUserUseCase implements IDeactivateUserUseCase {
             await this._teamMemberRepo.findMembershipByUser(userId);
 
         if (teamMembership) {
-            throw new Error(
-                "Unable to deactivate this member because they are part of a team."
+            throw new AppError(
+                "Unable to deactivate this member because they are part of a team.",
+                409
             );
         }
 
@@ -67,19 +71,20 @@ export class DeactivateUserUseCase implements IDeactivateUserUseCase {
         );
 
         if (hasActiveProject) {
-            throw new Error(
-                "Unable to deactivate this member because they are part of a project."
+            throw new AppError(
+                "Unable to deactivate this member because they are part of a project.",
+                409
             );
         }
 
-        // 6. Deactivate only if the user has no team or active project membership
+        // 6. Deactivate user
         const updatedUser = await this._userRepo.updateStatus(
             userId,
             false
         );
 
         if (!updatedUser) {
-            throw new Error(USER_ERRORS.USER_UPDATE_FAILED);
+            throw new AppError(USER_ERRORS.USER_UPDATE_FAILED, 500);
         }
 
         return updatedUser;
