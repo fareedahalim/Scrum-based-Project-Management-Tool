@@ -1,3 +1,4 @@
+
 import { IStoryEntity } from "../../domain/entities/Story/IStoryEntity";
 import { StoryDocument } from "../database/models/Story/StoryModel";
 
@@ -7,6 +8,9 @@ export class StoryMapper {
             _id: doc._id.toString(),
             projectId: doc.projectId.toString(),
             epicId: doc.epicId.toString(),
+            sprintId: doc.sprintId
+                ? doc.sprintId.toString()
+                : null,
             key: doc.key,
             title: doc.title,
             description: doc.description,

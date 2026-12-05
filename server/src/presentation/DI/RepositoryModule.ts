@@ -27,6 +27,8 @@ import { INotificationRepository } from "../../domain/interfaces/repositories/No
 import { NotificationRepository } from "../../infrastructure/database/repositories/Notification/NotificationRepository";
 import { ISprintPlanningMeetingRepository } from "../../domain/interfaces/repositories/Meeting/ISprintPlanningMeetingRepository";
 import { SprintPlanningMeetingRepository } from "../../infrastructure/database/repositories/Meeting/SprintPlanningMeetingRepository";
+import { ISprintRepository } from "../../domain/interfaces/repositories/Sprint/ISprintRepository";
+import { SprintRepository } from "../../infrastructure/database/repositories/Sprint/SprintRepository";
 
 export class RepositoryModule {
     static registerModules(): void {
@@ -84,6 +86,10 @@ export class RepositoryModule {
         //SprintPlanningMeetingRepository
         container.register<ISprintPlanningMeetingRepository>("ISprintPlanningMeetingRepository", {
             useClass: SprintPlanningMeetingRepository
+        })
+
+        container.register<ISprintRepository>("ISprintRepository", {
+            useClass: SprintRepository
         })
 
 

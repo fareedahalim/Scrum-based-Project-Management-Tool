@@ -16,6 +16,7 @@ import { IUserRepository } from "../../../domain/interfaces/repositories/User/IU
 import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
 import { IProjectMemberRepository } from "../../../domain/interfaces/repositories/ProjectMember/IProjectMemberRepository";
 import { UserRoles } from "../../../domain/enums/UserRole";
+import { ProjectMemberStatus } from "../../../domain/enums/ProjectMemberStatus";
 
 export interface AuthRequest extends Request {
   user?: JwtPayload;
@@ -129,11 +130,11 @@ export class AuthMiddleware {
       }
 
       if (req.user.role !== UserRoles.ADMIN) {
-    res.status(HTTP_STATUS.FORBIDDEN).json({
-        message: ERROR_MESSAGES.FORBIDDEN,
-    });
-    return;
-}
+        res.status(HTTP_STATUS.FORBIDDEN).json({
+          message: ERROR_MESSAGES.FORBIDDEN,
+        });
+        return;
+      }
 
       next();
     } catch {
@@ -175,7 +176,10 @@ export class AuthMiddleware {
             req.user.userId
           );
 
-        if (!membership) {
+        if (
+          !membership ||
+          membership.status !== ProjectMemberStatus.ACTIVE
+        ) {
           res.status(HTTP_STATUS.FORBIDDEN).json({
             message: ERROR_MESSAGES.FORBIDDEN,
           });
@@ -202,41 +206,44 @@ export class AuthMiddleware {
     req: AuthRequest,
     res: Response,
     next: NextFunction
-): Promise<void> => {
+  ): Promise<void> => {
     try {
-        if (!req.user) {
-            res.status(HTTP_STATUS.UNAUTHORIZED).json({
-                message: ERROR_MESSAGES.UNAUTHORIZED,
-            });
-            return;
-        }
+      if (!req.user) {
+        res.status(HTTP_STATUS.UNAUTHORIZED).json({
+          message: ERROR_MESSAGES.UNAUTHORIZED,
+        });
+        return;
+      }
 
-        const projectId = req.params.projectId;
+      const projectId = req.params.projectId;
 
-        if (!projectId) {
-            res.status(HTTP_STATUS.BAD_REQUEST).json({
-                message: "Project ID is required.",
-            });
-            return;
-        }
+      if (!projectId) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+          message: "Project ID is required.",
+        });
+        return;
+      }
 
-        const membership =
-            await this._projectMemberRepository.findMembership(
-                projectId as string,
-                req.user.userId
-            );
+      const membership =
+        await this._projectMemberRepository.findMembership(
+          projectId as string,
+          req.user.userId
+        );
 
-        if (!membership) {
-            res.status(HTTP_STATUS.FORBIDDEN).json({
-                message: ERROR_MESSAGES.FORBIDDEN,
-            });
-            return;
-        }
+      if (
+        !membership ||
+        membership.status !== ProjectMemberStatus.ACTIVE
+      ) {
+        res.status(HTTP_STATUS.FORBIDDEN).json({
+          message: ERROR_MESSAGES.FORBIDDEN,
+        });
+        return;
+      }
 
-        next();
+      next();
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  };
 
 }

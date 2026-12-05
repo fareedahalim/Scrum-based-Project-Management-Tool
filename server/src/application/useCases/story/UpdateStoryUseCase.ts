@@ -15,6 +15,7 @@ import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
 import { ProjectMemberStatus } from "../../../domain/enums/ProjectMemberStatus";
 import { ProjectPriority } from "../../../domain/enums/ProjectPriority";
 import { StoryStatus } from "../../../domain/enums/StoryStatus";
+
 import { ISocketService } from "../../../domain/interfaces/services/ISocketService";
 import { INotificationRepository } from "../../../domain/interfaces/repositories/Notification/INotificationRepository";
 import { NotificationType } from "../../../domain/entities/Notification/INotificationEntity";
@@ -58,7 +59,7 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             throw new Error("Story does not belong to this project.");
         }
 
-        // 3. Verify the active Product Owner.
+        // 1. Verify the active Product Owner.
         const membership =
             await this._projectMemberRepository.findMembership(
                 story.projectId,
@@ -79,7 +80,29 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             throw new Error("Cannot update an archived story.");
         }
 
-        // 5. Prepare the updates.
+        // 2. Protect Stories assigned to a Sprint.
+        // An assigned Story must remain READY.
+        if (
+            story.sprintId !== null &&
+            data.status === StoryStatus.DRAFT
+        ) {
+            throw new Error(
+                "Cannot change an assigned story to DRAFT. Remove it from the Sprint first.",
+            );
+        }
+
+        // Story Points cannot change while the Story is assigned.
+        if (
+            story.sprintId !== null &&
+            data.storyPoints !== undefined &&
+            data.storyPoints !== story.storyPoints
+        ) {
+            throw new Error(
+                "Cannot change story points while the story is assigned to a Sprint. Remove it from the Sprint first.",
+            );
+        }
+
+        // 3. Prepare the updates.
         const updates: Partial<IStoryEntity> = {};
 
         if (data.title !== undefined) {
@@ -141,7 +164,7 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             updates.labels = data.labels.map((label) => label.trim());
         }
 
-
+        // 4. Validate the Story if it is or will be READY.
         const isBeingMarkedReady =
             data.status === StoryStatus.READY ||
             (data.status === undefined &&
@@ -160,13 +183,11 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             const acceptanceCriteria =
                 updates.acceptanceCriteria ?? story.acceptanceCriteria;
 
-
             if (!title.trim()) {
                 throw new Error(
                     "A title is required for a READY story.",
                 );
             }
-
 
             if (!description.trim()) {
                 throw new Error(
@@ -174,13 +195,11 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
                 );
             }
 
-
             if (!Object.values(ProjectPriority).includes(priority)) {
                 throw new Error(
                     "A valid priority is required for a READY story.",
                 );
             }
-
 
             const validStoryPoints = [1, 2, 3, 5, 8, 13, 21];
 
@@ -192,7 +211,6 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
                     "A valid story point estimate is required for a READY story.",
                 );
             }
-
 
             if (
                 !Array.isArray(acceptanceCriteria) ||
@@ -216,6 +234,7 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             }
         }
 
+        // 5. Verify the Project and Epic.
         const project = await this._projectRepository.findById(
             story.projectId,
         );
@@ -242,13 +261,14 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             );
         }
 
-        // 8. Update audit fields and save.
+        // 6. Update audit fields and save.
         updates.updatedBy = updatedBy;
         updates.updatedAt = new Date();
 
         const isStoryMarkedReady =
             story.status === StoryStatus.DRAFT &&
             updates.status === StoryStatus.READY;
+
         const updatedStory = await this._storyRepository.updateStory(
             storyId,
             updates,
@@ -258,35 +278,39 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
             throw new Error("Failed to update story.");
         }
 
+        // 7. Notify the Scrum Master when a Story becomes READY.
         if (isStoryMarkedReady) {
-    const projectMembers =
-        await this._projectMemberRepository.getMembersByProject(projectId);
+            const projectMembers =
+                await this._projectMemberRepository.getMembersByProject(
+                    projectId,
+                );
 
-    const scrumMaster = projectMembers.find(
-        (member) =>
-            member.scrumRole === ProjectScrumRole.SCRUM_MASTER
-    );
+            const scrumMaster = projectMembers.find(
+                (member) =>
+                    member.scrumRole === ProjectScrumRole.SCRUM_MASTER &&
+                    member.status === ProjectMemberStatus.ACTIVE,
+            );
 
-    if (scrumMaster) {
-        // 1. Prepare the notification.
-        const notification = await this._notificationRepository.createNotification({
-            recipientId: scrumMaster.userId,
-            senderId: updatedBy,
-            eventType: NotificationEventType.STORY_READY,
-            message: `The story "${updatedStory.title}" is ready for sprint planning.`,
-            resourceId: updatedStory._id,
-            resourceType: NotificationType.STORY,
-            isRead: false,
-            createdAt: new Date(),
-        });
+            if (scrumMaster) {
+                const notification =
+                    await this._notificationRepository.createNotification({
+                        recipientId: scrumMaster.userId,
+                        senderId: updatedBy,
+                        eventType: NotificationEventType.STORY_READY,
+                        message: `The story "${updatedStory.title}" is ready for sprint planning.`,
+                        resourceId: updatedStory._id,
+                        resourceType: NotificationType.STORY,
+                        isRead: false,
+                        createdAt: new Date(),
+                    });
 
-        this._socketService.emitToUser(
-            scrumMaster.userId,
-            "notification:story-ready",
-            notification
-        );
-    }
-}
+                this._socketService.emitToUser(
+                    scrumMaster.userId,
+                    "notification:story-ready",
+                    notification,
+                );
+            }
+        }
 
         return updatedStory;
     }

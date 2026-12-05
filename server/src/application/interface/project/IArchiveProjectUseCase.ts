@@ -1,4 +1,4 @@
-import { ProjectRespons/eDTO } from "../../dtos/project/responseDTOs/ProjectResponseDTO";
+import { ProjectResponseDTO } from "../../dtos/project/responseDTOs/ProjectResponseDTO";
 
 
 export interface IArchiveProjectUseCase {

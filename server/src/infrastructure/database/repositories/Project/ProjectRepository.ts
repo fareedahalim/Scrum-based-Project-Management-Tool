@@ -132,4 +132,23 @@ export class ProjectRepository implements IProjectRepository {
 
     return doc ? ProjectMapper.toEntity(doc) : null;
   }
+
+  async updateStatusIfCurrent(projectId: string, expectedStatus: ProjectStatus, newStatus: ProjectStatus): Promise<IProjectEntity | null> {
+    
+    const doc = await ProjectModel.findOneAndUpdate(
+      {
+        _id: projectId,
+        status: expectedStatus
+      },
+      {
+        $set: {status: newStatus}
+      },
+      {
+        new: true,
+        runValidator: true,
+      }
+    )
+
+    return doc ? ProjectMapper.toEntity(doc): null
+  }
 }

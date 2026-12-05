@@ -89,10 +89,32 @@ export const ROUTES = {
     },
 
     MEETING: {
-    CREATE_SPRINT_PLANNING_MEETING: "/projects/:projectId/meetings/sprint-planning",
-    GET_MEETING_BY_ID: "/meetings/:meetingId",
-    GET_MEETINGS_BY_PROJECT: "/projects/:projectId/meetings/sprint-planning",
-    UPDATE_SPRINT_PLANNING_MEETING:'/meetings/:meetingId',
-    CANCEL_SPRINT_PLANNING_MEETING: "/meetings/:meetingId/cancel",
-},
+        CREATE_SPRINT_PLANNING_MEETING: "/projects/:projectId/meetings/sprint-planning",
+        GET_MEETING_BY_ID: "/meetings/:meetingId",
+        GET_MEETINGS_BY_PROJECT: "/projects/:projectId/meetings/sprint-planning",
+        UPDATE_SPRINT_PLANNING_MEETING: '/meetings/:meetingId',
+        CANCEL_SPRINT_PLANNING_MEETING: "/meetings/:meetingId/cancel",
+    },
+    SPRINT: {
+        CREATE_SPRINT: "/:projectId/sprints",
+        GET_SPRINTS_BY_PROJECT: "/:projectId/sprints",
+        GET_SPRINT_BY_ID: "/:projectId/sprints/:sprintId",
+
+        GET_SPRINT_BACKLOG: "/:projectId/sprints/:sprintId/backlog",
+
+        GET_AVAILABLE_STORIES_FOR_SPRINT:
+            "/:projectId/sprints/available-stories",
+
+        ADD_STORY_TO_SPRINT:
+            "/:projectId/sprints/:sprintId/backlog/:storyId",
+
+        REMOVE_STORY_FROM_SPRINT:
+            "/:projectId/sprints/:sprintId/backlog/:storyId",
+
+       START_SPRINT: "/:projectId/sprints/:sprintId/start",
+       
+       COMPLETE_SPRINT: "/:projectId/sprints/:sprintId/complete",
+    },
+
+
 }

@@ -148,5 +148,51 @@ export const API_ROUTES = {
             `/meetings/${meetingId}/cancel`,
     },
 
+    SPRINT: {
+        CREATE_SPRINT: (projectId: string) =>
+            `/projects/${projectId}/sprints`,
+
+        GET_SPRINTS_BY_PROJECT: (projectId: string) =>
+            `/projects/${projectId}/sprints`,
+
+        GET_SPRINT_BY_ID: (
+            projectId: string,
+            sprintId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}`,
+
+        GET_SPRINT_BACKLOG: (
+            projectId: string,
+            sprintId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/backlog`,
+
+        GET_AVAILABLE_STORIES_FOR_SPRINT: (projectId: string) =>
+            `/projects/${projectId}/sprints/available-stories`,
+
+        ADD_STORY_TO_SPRINT: (
+            projectId: string,
+            sprintId: string,
+            storyId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/backlog/${storyId}`,
+
+        REMOVE_STORY_FROM_SPRINT: (
+            projectId: string,
+            sprintId: string,
+            storyId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/backlog/${storyId}`,
+
+
+         START_SPRINT: (
+        projectId: string,
+        sprintId: string    
+    ) => `/projects/${projectId}/sprints/${sprintId}/start`,
+
+    COMPLETE_SPRINT: (
+        projectId: string,
+        sprintId: string
+    ) => `/projects/${projectId}/sprints/${sprintId}/complete`,
+    },
+
+   
+
 
 }

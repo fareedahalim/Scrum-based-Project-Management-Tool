@@ -1,0 +1,10 @@
+import { IStoryEntity } from "../../../domain/entities/Story/IStoryEntity";
+
+export interface IAddStoryToSprintUseCase {
+    execute(
+        projectId: string,
+        sprintId: string,
+        storyId: string,
+        userId: string,
+    ): Promise<IStoryEntity>;
+}

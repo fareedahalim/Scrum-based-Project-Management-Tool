@@ -125,6 +125,24 @@ import { ICancelSprintPlanningMeetingUseCase } from "../../application/interface
 import { CancelSprintPlanningMeetingUseCase } from "../../application/useCases/meeting/CancelSprintPlanningMeetingUseCase";
 import { IGetSprintPlanningMeetingsByProjectUseCase } from "../../application/interface/meeting/IGetSprintPlanningMeetingsByProjectUseCase";
 import { GetSprintPlanningMeetingsByProjectUseCase } from "../../application/useCases/meeting/GetSprintPlanningMeetingsByProjectUseCase";
+import { ICreateSprintUseCase } from "../../application/interface/sprint/ICreateSprintUseCase";
+import { CreateSprintUseCase } from "../../application/useCases/sprint/CreateSprintUseCase";
+import { IGetSprintsByProjectUseCase } from "../../application/interface/sprint/IGetSprintsByProjectUseCase";
+import { GetSprintsByProjectUseCase } from "../../application/useCases/sprint/GetSprintsByProjectUseCase";
+import { IGetSprintByIdUseCase } from "../../application/interface/sprint/IGetSprintByIdUseCase";
+import { GetSprintByIdUseCase } from "../../application/useCases/sprint/GetSprintByIdUseCase";
+import { IGetSprintBacklogUseCase } from "../../application/interface/sprint/IGetSprintBacklogUseCase";
+import { GetSprintBacklogUseCase } from "../../application/useCases/sprint/GetSprintBacklogUseCase";
+import { IAddStoryToSprintUseCase } from "../../application/interface/sprint/IAddStoryToSprintUseCase";
+import { AddStoryToSprintUseCase } from "../../application/useCases/sprint/AddStoryToSprintUseCase";
+import { IRemoveStoryFromSprintUseCase } from "../../application/interface/sprint/IRemoveStoryFromSprintUseCase";
+import { RemoveStoryFromSprintUseCase } from "../../application/useCases/sprint/RemoveStoryFromSprintUseCase";
+import { IGetAvailableStoriesForSprintUseCase } from "../../application/interface/sprint/IGetAvailableStoriesForSprintUseCase";
+import { GetAvailableStoriesForSprintUseCase } from "../../application/useCases/sprint/GetAvailableStoriesForSprintUseCase";
+import { IStartSprintUseCase } from "../../application/interface/sprint/IStartSprintUseCase";
+import { StartSprintUseCase } from "../../application/useCases/sprint/StartSprintUseCase";
+import { ICompleteSprintUseCase } from "../../application/interface/sprint/ICompleteSprintUseCase";
+import { CompleteSprintUseCase } from "../../application/useCases/sprint/CompleteSprintUseCase";
 
 export class UseCaseModule {
     static registerModule(): void {
@@ -417,6 +435,71 @@ export class UseCaseModule {
             "ICancelSprintPlanningMeetingUseCase",
             {
                 useClass: CancelSprintPlanningMeetingUseCase,
+            }
+        );
+
+        // sprint
+
+        container.register<ICreateSprintUseCase>(
+            "ICreateSprintUseCase",
+            {
+                useClass: CreateSprintUseCase,
+            }
+        );
+
+        container.register<IGetSprintsByProjectUseCase>(
+            "IGetSprintsByProjectUseCase",
+            {
+                useClass: GetSprintsByProjectUseCase,
+            }
+        );
+
+        container.register<IGetSprintByIdUseCase>(
+            "IGetSprintByIdUseCase",
+            {
+                useClass: GetSprintByIdUseCase,
+            }
+        );
+
+        container.register<IGetSprintBacklogUseCase>(
+            "IGetSprintBacklogUseCase",
+            {
+                useClass: GetSprintBacklogUseCase,
+            }
+        );
+
+        container.register<IAddStoryToSprintUseCase>(
+            "IAddStoryToSprintUseCase",
+            {
+                useClass: AddStoryToSprintUseCase,
+            }
+        );
+
+        container.register<IRemoveStoryFromSprintUseCase>(
+            "IRemoveStoryFromSprintUseCase",
+            {
+                useClass: RemoveStoryFromSprintUseCase,
+            }
+        );
+
+        container.register<IGetAvailableStoriesForSprintUseCase>(
+            "IGetAvailableStoriesForSprintUseCase",
+            {
+                useClass: GetAvailableStoriesForSprintUseCase,
+            }
+        );
+
+        container.register<IStartSprintUseCase>(
+            "IStartSprintUseCase",
+            {
+                useClass: StartSprintUseCase,
+            }
+        );
+        
+        container.register<ICompleteSprintUseCase>(
+            "ICompleteSprintUseCase",
+            {
+                useClass: CompleteSprintUseCase,
             }
         );
 

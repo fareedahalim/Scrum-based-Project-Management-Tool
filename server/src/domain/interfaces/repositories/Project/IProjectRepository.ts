@@ -1,4 +1,5 @@
 import { IProjectEntity } from "../../../entities/Project/IProjectEntity";
+import { ProjectStatus } from "../../../enums/ProjectStatus";
 
 export interface IProjectRepository {
     createProject(project: IProjectEntity): Promise<IProjectEntity>;
@@ -9,4 +10,9 @@ export interface IProjectRepository {
     getProjectsByTeam(teamId: string): Promise<IProjectEntity[]>;
     updateProject(projectId:string, data: Partial<IProjectEntity>): Promise<IProjectEntity | null>;
     archiveProject(projectId: string): Promise<IProjectEntity | null>;
+    updateStatusIfCurrent(
+    projectId: string,
+    expectedStatus: ProjectStatus,
+    newStatus: ProjectStatus
+): Promise<IProjectEntity | null>;
 }

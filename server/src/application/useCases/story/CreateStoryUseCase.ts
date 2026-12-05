@@ -105,7 +105,7 @@ export class CreateStoryUseCase implements ICreateStoryUseCase {
             !validStoryPoints.includes(storyPoints)
         ) {
             throw new Error(
-STORY_ERRORS.STORY_POINTS_INVALID,
+                STORY_ERRORS.STORY_POINTS_INVALID,
             );
         }
 
@@ -129,6 +129,7 @@ STORY_ERRORS.STORY_POINTS_INVALID,
         const storyData: IStoryEntity = {
             projectId: data.projectId,
             epicId: data.epicId,
+            sprintId: null,
             key,
             title,
             description,

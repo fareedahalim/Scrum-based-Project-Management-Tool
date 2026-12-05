@@ -11,6 +11,7 @@ export interface IStoryEntity {
     _id?: string;
     projectId: string;
     epicId: string;
+    sprintId: string | null;
     key: string;
     title: string;
     description: string;

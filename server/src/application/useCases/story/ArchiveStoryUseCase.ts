@@ -1,3 +1,4 @@
+
 import { inject, injectable } from "tsyringe";
 
 import { IArchiveStoryUseCase } from "../../interface/story/IArchiveStoryUseCase";
@@ -50,6 +51,13 @@ export class ArchiveStoryUseCase implements IArchiveStoryUseCase {
 
         if (story.isArchived) {
             throw new Error("Story is already archived.");
+        }
+
+        // A Story must be removed from its Sprint before archiving.
+        if (story.sprintId !== null) {
+            throw new Error(
+                "Cannot archive a story assigned to a Sprint. Remove it from the Sprint first."
+            );
         }
 
         const archivedStory = await this._storyRepository.archiveStory(

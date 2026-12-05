@@ -13,6 +13,7 @@ export interface StoryDocument extends Document {
     _id: Types.ObjectId;
     projectId: Types.ObjectId;
     epicId: Types.ObjectId;
+    sprintId: Types.ObjectId | null;
     key: string;
     title: string;
     description: string;
@@ -64,6 +65,11 @@ const storySchema = new mongoose.Schema<StoryDocument>(
             type: mongoose.Schema.Types.ObjectId,
             ref: "Epic",
             required: true,
+        },
+        sprintId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Sprint",
+            default: null,
         },
         key: {
             type: String,

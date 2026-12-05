@@ -32,6 +32,9 @@ export const FRONTEND_ROUTES = {
     PRODUCT_BACKLOG: "/projects/:projectId/backlog",
     BACKLOG_REVIEW: "/projects/:projectId/backlog/review",
     STORY_BACKLOG: "/projects/:projectId/stories",
+
+    SPRINTS: "/projects/:projectId/sprints",
+SPRINT_DETAILS: "/projects/:projectId/sprints/:sprintId",
     
 
     NOTIFICATIONS: "/notifications",

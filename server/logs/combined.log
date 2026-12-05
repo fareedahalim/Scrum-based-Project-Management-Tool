@@ -7336,3 +7336,850 @@
 {"count":0,"level":"info","message":"Available team members fetched successfully","timestamp":"2026-12-01T20:11:27.783Z"}
 {"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T05:57:58.460Z"}
 {"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T05:57:58.552Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T08:29:05.980Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T08:29:06.007Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T10:46:31.214Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T10:46:31.253Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T10:46:44.434Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T10:46:44.474Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T10:47:45.965Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T10:47:45.991Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T10:48:08.182Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T10:48:08.300Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:02:53.045Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:02:53.075Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:06:24.316Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:06:24.356Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:06:50.923Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:06:50.974Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:07:02.808Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:07:02.825Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:07:16.217Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:07:16.249Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:07:26.679Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:07:26.715Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:08:00.234Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:08:00.275Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T11:08:45.027Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T11:08:45.050Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:15:23.164Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:15:23.212Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:16:17.044Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:16:17.118Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:16:53.790Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:16:53.822Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:17:15.428Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:17:15.466Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:18:42.794Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:18:42.819Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:19:15.337Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:19:15.363Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:24:29.794Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:24:29.810Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T12:26:03.053Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T12:26:03.146Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-02T12:29:27.551Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-02T13:02:23.751Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T13:14:02.237Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T13:14:02.310Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T13:16:42.366Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T13:16:42.387Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T13:18:54.124Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T13:18:54.172Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-02T13:23:31.390Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T13:26:50.283Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T13:26:50.296Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T13:26:50.705Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T13:26:50.969Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T13:26:51.082Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T13:29:41.892Z","total":4}
+{"adminId":"6ad6645f7a001f9c9fbaf22c","level":"info","message":"Invitation created successfully","timestamp":"2026-12-02T13:29:57.387Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-02T13:30:07.499Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-02T13:31:22.772Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T18:07:08.495Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T18:07:08.520Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:07:20.600Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:07:20.615Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:07:20.742Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T18:07:20.892Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T18:07:20.913Z","total":4}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:07:34.838Z"}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T18:07:34.945Z","total":4}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T18:07:34.957Z","unreadCount":0}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:07:50.741Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:07:50.749Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:07:50.850Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:07:51.123Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:07:51.133Z","unreadCount":7}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-02T18:07:56.974Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T18:08:05.496Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T18:08:05.549Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T18:10:22.297Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:10:22.313Z"}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T18:10:22.325Z","total":4}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:10:26.243Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:10:26.432Z","unreadCount":7}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T18:10:54.678Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T18:10:54.705Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T18:10:59.607Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T18:10:59.622Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:13:12.921Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:13:12.936Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:13:13.135Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:13:13.149Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:18:20.433Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:18:20.460Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:18:21.504Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T18:18:22.432Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T18:18:22.440Z","total":4}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:31:34.978Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:31:35.058Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:31:37.441Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:31:37.486Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:31:37.685Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:31:37.897Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:34:10.526Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:34:10.543Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:46:46.969Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:46:47.202Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:46:49.939Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T18:46:49.954Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T18:46:50.089Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T18:46:50.221Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:02:33.667Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:02:33.954Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:02:37.260Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:02:37.289Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:02:37.460Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:02:37.567Z","unreadCount":7}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:02:48.464Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:02:48.508Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:02:52.204Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:02:52.223Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:04:25.865Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:04:25.870Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-02T19:04:32.800Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:05:02.063Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:05:02.072Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:08:09.955Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:08:13.007Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:14:57.297Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:14:57.322Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:14:57.463Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:14:57.687Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:46:00.818Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:46:00.856Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:46:00.874Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:46:04.133Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:46:04.152Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:46:04.493Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:46:04.636Z","unreadCount":7}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-02T19:47:10.068Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"count":0,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b07056d7906882bf27338d1","timestamp":"2026-12-02T19:47:13.800Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b07056d7906882bf27338d1","timestamp":"2026-12-02T19:47:13.847Z"}
+{"count":0,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b07056d7906882bf27338d1","timestamp":"2026-12-02T19:47:27.497Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b07056d7906882bf27338d1","timestamp":"2026-12-02T19:47:27.502Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-02T19:47:30.795Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-02T19:47:34.153Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T19:53:48.993Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T19:53:49.057Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T19:54:54.182Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T19:54:54.212Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:55:08.187Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:55:08.242Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:55:09.564Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T19:55:09.579Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:55:09.931Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T19:55:10.276Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T19:55:10.310Z","total":4}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:55:31.489Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-02T19:55:31.497Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-02T19:55:31.501Z","total":4}
+{"level":"info","message":"User logged out","timestamp":"2026-12-02T19:55:34.055Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-02T19:55:43.077Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:55:43.209Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:55:43.244Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff49e532370204069fd5bc","timestamp":"2026-12-02T19:55:43.269Z","unreadCount":7}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-02T19:55:45.125Z","userId":"6aff49e532370204069fd5bc"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:55:53.753Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-02T19:55:53.769Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T19:56:49.488Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T19:56:49.493Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:23:54.851Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:23:54.882Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T20:23:55.315Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff49e532370204069fd5bc","timestamp":"2026-12-02T20:23:55.617Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.274Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.286Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.354Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.373Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.385Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.899Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-02T20:26:32.912Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-02T20:26:32.963Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-02T20:26:33.070Z","unreadCount":7}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T21:10:54.337Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T21:10:54.377Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T21:14:46.648Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T21:14:46.679Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T21:15:19.718Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T21:15:19.742Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T21:33:53.931Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T21:33:53.989Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-02T21:36:02.371Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-02T21:36:02.404Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:10:52.200Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:10:52.229Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:12:11.072Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:12:11.139Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:18:20.738Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:18:20.768Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:18:43.516Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:18:43.537Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:19:25.152Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:19:25.173Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:19:36.609Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:19:36.625Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:19:44.564Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:19:44.582Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:20:46.549Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:20:46.565Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T13:21:24.987Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T13:21:25.014Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:07:21.611Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:07:21.670Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:07:57.803Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:07:57.822Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:08:05.305Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:08:05.326Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:08:16.418Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:08:16.436Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:08:33.407Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:08:33.428Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:09:57.371Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:09:57.385Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:11:08.644Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:11:08.672Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:11:39.266Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:11:39.298Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:12:59.081Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:12:59.104Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:13:29.352Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:13:29.373Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:14:56.298Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:14:56.330Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:15:37.324Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:15:37.346Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:16:01.076Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:16:01.107Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:16:11.871Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:16:11.888Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:17:00.524Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:17:00.554Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:17:30.945Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:17:30.970Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:18:19.007Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:18:19.026Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:19:40.381Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:19:40.401Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:20:10.056Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:20:10.076Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:21:27.080Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:21:27.125Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:22:24.957Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:22:24.992Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T14:23:06.042Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T14:23:06.092Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T17:04:13.837Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T17:04:13.857Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T17:46:35.660Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T17:46:35.686Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T17:49:16.185Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T17:49:16.201Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T17:49:59.388Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T17:49:59.412Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T17:50:56.565Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T17:50:56.593Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T17:53:09.144Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T17:53:09.155Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-03T18:00:17.857Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-03T18:00:17.876Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:23:02.076Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:23:02.103Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:23:02.264Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:23:02.529Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff49e532370204069fd5bc","timestamp":"2026-12-03T18:23:02.644Z","unreadCount":7}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-03T18:23:06.320Z","userId":"6aff49e532370204069fd5bc"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:23:10.351Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:23:10.354Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:36:22.903Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:36:22.942Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:36:23.352Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff49e532370204069fd5bc","timestamp":"2026-12-03T18:36:23.766Z","unreadCount":7}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:36:23.981Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:36:24.021Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:38:36.667Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff49e532370204069fd5bc","timestamp":"2026-12-03T18:38:36.676Z","unreadCount":7}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:38:36.751Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:38:36.764Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:38:40.561Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:38:40.610Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:38:40.695Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff49e532370204069fd5bc","timestamp":"2026-12-03T18:38:40.858Z","unreadCount":7}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:38:40.926Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b0dc20ebf3f221f1e61e9cd","timestamp":"2026-12-03T18:38:40.933Z"}
+{"level":"info","message":"User logged out","timestamp":"2026-12-03T18:39:09.501Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-03T18:39:18.418Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:39:18.554Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-03T18:39:18.578Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:39:18.597Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-03T18:39:21.356Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-03T18:41:04.475Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:41:04.477Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:41:36.082Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-03T18:41:36.096Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:42:32.000Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-03T18:42:32.010Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-03T18:42:32.733Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-03T18:42:32.934Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:27:04.727Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:27:04.733Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:27:04.740Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:27:04.744Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:27:04.752Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:27:04.760Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:27:04.789Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:27:04.816Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:28:08.839Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:28:09.457Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:28:20.450Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:28:20.466Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:28:21.161Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:28:21.384Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:31:46.741Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:31:46.775Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:31:47.274Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:31:47.743Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:32:00.316Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:32:00.334Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:33:35.200Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:33:35.207Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:33:58.233Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:33:58.266Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:33:59.284Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:33:59.371Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:34:50.892Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:34:50.900Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:34:57.869Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:34:57.880Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:34:58.408Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:34:58.635Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:36:08.796Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:36:08.815Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:39:36.177Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:39:36.231Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:39:42.372Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:39:42.380Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:39:42.920Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:39:43.197Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:53:15.673Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:53:15.719Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:53:15.927Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:53:16.107Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:53:22.681Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:53:22.689Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:53:23.479Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:53:25.146Z","unreadCount":7}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:53:27.186Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T09:53:27.202Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:53:27.987Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:53:28.546Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:54:11.378Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:54:11.388Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T09:57:01.231Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T09:57:01.242Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:04:10.106Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:04:10.144Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:04:12.729Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:04:12.734Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:04:12.770Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T10:04:13.053Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:04:14.068Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T10:04:14.663Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T10:04:51.562Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:04:51.567Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:08:39.442Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T10:08:39.456Z","unreadCount":0}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:08:43.890Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:08:43.896Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:08:44.484Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T10:08:44.758Z","unreadCount":0}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-04T10:09:09.693Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:09:10.234Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-04T10:09:12.062Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"User team fetched successfully","timestamp":"2026-12-04T10:09:13.612Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"User team fetched successfully","timestamp":"2026-12-04T10:09:17.357Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T10:09:17.363Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:09:17.368Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:09:19.890Z"}
+{"level":"info","message":"User logged out","timestamp":"2026-12-04T10:09:37.349Z"}
+{"error":"Invalid email or password","level":"warn","message":"Login failed","timestamp":"2026-12-04T10:09:50.014Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-04T10:09:59.419Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:09:59.546Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:10:00.265Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T10:10:00.291Z","unreadCount":0}
+{"level":"info","message":"Teams fetched successfully","role":"ADMIN","timestamp":"2026-12-04T10:13:09.628Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","limit":100,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-04T10:13:09.639Z","total":4}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-04T10:13:12.231Z","total":4}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:15:09.367Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:15:09.399Z"}
+{"error":"Invitation is become invalid or expired","level":"warn","message":"Invitation acceptance failed","timestamp":"2026-12-04T10:15:40.379Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:15:49.975Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T10:15:49.981Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-04T10:15:49.999Z","total":4}
+{"count":4,"level":"info","limit":10,"message":"Invitations fetched successfully","page":1,"timestamp":"2026-12-04T10:16:01.094Z"}
+{"invitationId":"6b101d4f22dfb82e204efce0","level":"info","message":"Invitation resent successfully","timestamp":"2026-12-04T10:16:15.323Z"}
+{"count":4,"level":"info","limit":10,"message":"Invitations fetched successfully","page":1,"timestamp":"2026-12-04T10:16:15.356Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:16:27.507Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:16:27.518Z"}
+{"level":"info","message":"Invitation accepted successfully","timestamp":"2026-12-04T10:16:54.261Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:16:54.454Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T10:16:54.664Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T10:16:54.678Z","unreadCount":0}
+{"level":"info","limit":10,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-04T10:17:13.754Z","total":5}
+{"level":"info","message":"Teams fetched successfully","role":"ADMIN","timestamp":"2026-12-04T10:17:22.211Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"count":4,"level":"info","message":"Available team members fetched successfully","timestamp":"2026-12-04T10:17:22.272Z"}
+{"level":"info","message":"Team created successfully","timestamp":"2026-12-04T10:17:50.641Z"}
+{"level":"info","message":"Teams fetched successfully","role":"ADMIN","timestamp":"2026-12-04T10:17:50.660Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","message":"Team fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:17:53.061Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","message":"Team members fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:17:53.069Z"}
+{"count":4,"level":"info","message":"Available team members fetched successfully","timestamp":"2026-12-04T10:17:53.117Z"}
+{"level":"info","message":"Team member added successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:00.475Z"}
+{"level":"info","message":"Team members fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:00.543Z"}
+{"level":"info","message":"Team fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:00.547Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"count":3,"level":"info","message":"Available team members fetched successfully","timestamp":"2026-12-04T10:18:00.553Z"}
+{"level":"info","message":"Team lead changed successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:08.233Z"}
+{"level":"info","message":"Team fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:08.263Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","message":"Team members fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:08.275Z"}
+{"level":"info","message":"Team member added successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:15.803Z"}
+{"level":"info","message":"Team fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:15.854Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","message":"Team members fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:18:15.862Z"}
+{"count":2,"level":"info","message":"Available team members fetched successfully","timestamp":"2026-12-04T10:18:15.865Z"}
+{"level":"info","message":"Teams fetched successfully","role":"ADMIN","timestamp":"2026-12-04T10:18:26.524Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","limit":100,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-04T10:18:26.535Z","total":5}
+{"level":"info","message":"Team members fetched successfully","teamId":"6b12934e948483cf36896005","timestamp":"2026-12-04T10:19:20.421Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:26:23.695Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T10:26:23.716Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T13:20:01.352Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T13:20:01.463Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T13:20:01.697Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T13:20:03.172Z","unreadCount":0}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T17:36:26.691Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T17:36:26.726Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:36:26.905Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T17:36:27.100Z","unreadCount":0}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T17:39:14.375Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T17:39:14.408Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:39:14.510Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T17:39:14.702Z","unreadCount":0}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T17:39:29.696Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T17:39:29.794Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:39:29.847Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T17:39:30.121Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:39:35.108Z"}
+{"count":0,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:39:52.162Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:39:52.185Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:41:28.492Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T17:41:28.507Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:41:32.204Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T17:41:32.206Z","unreadCount":0}
+{"count":0,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:41:32.247Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:41:32.254Z"}
+{"level":"info","message":"Epic created successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:41:36.798Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:41:36.826Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:41:40.791Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:41:40.815Z"}
+{"level":"info","message":"Story created successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:42:53.317Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:42:53.339Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:43:02.532Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:43:02.539Z"}
+{"level":"info","message":"Story updated successfully","projectId":"6b1293b4948483cf36896008","storyId":"6b12fb9d948483cf3689600e","timestamp":"2026-12-04T17:43:26.201Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:43:26.220Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:43:41.294Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:43:41.298Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:43:51.176Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T17:43:51.188Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:44:02.029Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T17:44:02.045Z","unreadCount":0}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:44:02.058Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:44:02.074Z"}
+{"level":"info","message":"User logged out","timestamp":"2026-12-04T17:44:03.808Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-04T17:44:09.820Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:44:10.029Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:44:10.034Z","unreadCount":1}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:44:10.146Z"}
+{"level":"info","message":"Notification marked as read","notificationId":"6b12fbbe948483cf3689600f","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:44:52.029Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:44:52.046Z","unreadCount":0}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:44:52.106Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:44:52.112Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:44:58.814Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:44:58.816Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:49:11.353Z","unreadCount":1}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:51:16.824Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T17:51:16.829Z","unreadCount":0}
+{"level":"info","message":"User logged out","timestamp":"2026-12-04T17:51:18.828Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-04T17:51:28.901Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:51:29.093Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:51:29.119Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T17:51:29.123Z","unreadCount":1}
+{"level":"info","message":"Notification marked as read","notificationId":"6b12fd17948483cf36896011","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T17:51:34.804Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T17:51:34.823Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:51:44.175Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:52:06.154Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:52:06.159Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:52:11.117Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:52:11.122Z"}
+{"level":"info","message":"Story created successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:53:47.863Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:53:47.880Z"}
+{"level":"info","message":"Story created successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:54:35.305Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:54:35.327Z"}
+{"level":"info","message":"Story created successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:55:11.854Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:55:11.873Z"}
+{"level":"info","message":"Story created successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:55:34.179Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:55:34.199Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:55:38.724Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:55:38.748Z"}
+{"level":"info","message":"Story updated successfully","projectId":"6b1293b4948483cf36896008","storyId":"6b12fe96948483cf36896018","timestamp":"2026-12-04T17:56:00.564Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:56:00.595Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:56:00.607Z","unreadCount":2}
+{"level":"info","message":"Story updated successfully","projectId":"6b1293b4948483cf36896008","storyId":"6b12fe7f948483cf36896017","timestamp":"2026-12-04T17:56:15.374Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:56:15.394Z","unreadCount":3}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:56:15.399Z"}
+{"level":"info","message":"Story updated successfully","projectId":"6b1293b4948483cf36896008","storyId":"6b12fe5b948483cf36896016","timestamp":"2026-12-04T17:56:27.208Z","userId":"6aff4297a2b2593ab7a38aad"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T17:56:27.229Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:56:27.231Z","unreadCount":4}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T17:56:42.187Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T17:56:42.211Z","unreadCount":4}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:09:13.084Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T18:09:13.174Z","unreadCount":4}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T18:09:13.892Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-04T18:09:13.900Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:09:13.969Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T18:09:14.032Z","unreadCount":4}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T18:10:38.680Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:10:38.683Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T18:10:38.711Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T18:10:38.715Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:10:41.962Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-04T18:10:41.974Z","unreadCount":4}
+{"level":"info","message":"User logged out","timestamp":"2026-12-04T18:10:46.353Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-04T18:10:53.093Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:10:53.172Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6ad6645f7a001f9c9fbaf22c","timestamp":"2026-12-04T18:10:53.175Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:10:53.212Z"}
+{"level":"info","message":"Teams fetched successfully","role":"ADMIN","timestamp":"2026-12-04T18:11:29.091Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","message":"Teams fetched successfully","role":"ADMIN","timestamp":"2026-12-04T18:11:29.118Z","userId":"6ad6645f7a001f9c9fbaf22c"}
+{"level":"info","limit":100,"message":"Users fetched successfully","page":1,"timestamp":"2026-12-04T18:11:29.128Z","total":5}
+{"level":"info","message":"User logged out","timestamp":"2026-12-04T18:11:37.110Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-04T18:11:41.664Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:11:41.733Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6b129316948483cf36896004","timestamp":"2026-12-04T18:11:41.754Z","unreadCount":1}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:11:41.763Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-04T18:11:46.160Z","userId":"6b129316948483cf36896004"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-04T18:19:24.166Z","unreadCount":0}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-04T18:19:24.170Z"}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T18:19:24.196Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-04T18:19:24.203Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-04T19:07:44.762Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-04T19:07:44.799Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-04T19:09:24.632Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-04T19:09:24.686Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T07:20:38.756Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T07:20:38.827Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T07:20:39.050Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6b129316948483cf36896004","timestamp":"2026-12-05T07:20:39.518Z","unreadCount":1}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:22:06.742Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:22:06.787Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:27:47.355Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:27:47.400Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:29:29.314Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:29:29.353Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:29:40.664Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:29:40.704Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:38:42.523Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:38:42.575Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:40:47.293Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:40:47.313Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:42:51.934Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:42:51.984Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:43:03.485Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:43:03.507Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:46:05.385Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:46:05.419Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:47:13.509Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:47:13.574Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:47:31.216Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:47:31.267Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:48:17.324Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:48:17.371Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:48:49.209Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:48:49.254Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:56:23.375Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:56:23.424Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:56:41.332Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:56:41.363Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:57:36.140Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:57:36.201Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T07:59:27.805Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T07:59:27.835Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:00:03.212Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:00:03.236Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:00:16.898Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:00:16.934Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:26:20.934Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:26:20.975Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:28:07.025Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:28:07.087Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:31:57.102Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:31:57.130Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:32:57.783Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:32:57.837Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:33:56.583Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:33:56.622Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:40:07.563Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:40:07.606Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:41:12.195Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:41:12.232Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:42:29.895Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:42:29.940Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:47:47.543Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:47:47.582Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:50:08.157Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:50:08.200Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:50:40.700Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:50:40.732Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:51:14.663Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:51:14.772Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:53:12.348Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:53:12.370Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T08:55:10.226Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T08:55:10.250Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T09:14:11.512Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T09:14:11.547Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T09:15:14.593Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T09:15:14.633Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T09:53:08.135Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T09:53:08.155Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T09:56:21.491Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T10:00:34.523Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T10:00:40.420Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:17.859Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:17.872Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T10:01:18.502Z","unreadCount":0}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-05T10:01:18.819Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-05T10:01:19.069Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:20.417Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:20.445Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:20.466Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:20.475Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:20.601Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T10:01:20.824Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6b129316948483cf36896004","timestamp":"2026-12-05T10:01:20.877Z","unreadCount":1}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:23.073Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T10:01:23.146Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T10:01:23.244Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6b129316948483cf36896004","timestamp":"2026-12-05T10:01:23.494Z","unreadCount":1}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T10:01:42.112Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T10:01:42.116Z","unreadCount":0}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-05T10:01:42.174Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-05T10:01:42.192Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T10:02:05.543Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T10:45:54.039Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:43.141Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:43.165Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T11:07:43.674Z","unreadCount":1}
+{"count":1,"includeArchived":false,"level":"info","message":"Project epics fetched successfully","projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-05T11:07:43.698Z"}
+{"level":"info","limit":100,"message":"Project stories fetched successfully","page":1,"projectId":"6b1293b4948483cf36896008","timestamp":"2026-12-05T11:07:43.841Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:56.807Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:56.817Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:56.826Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:56.833Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:56.841Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T11:07:56.984Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6b129316948483cf36896004","timestamp":"2026-12-05T11:07:56.998Z","unreadCount":2}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:58.169Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T11:07:58.285Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T11:07:58.411Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6b129316948483cf36896004","timestamp":"2026-12-05T11:07:58.535Z","unreadCount":2}
+{"level":"info","message":"User logged out","timestamp":"2026-12-05T11:08:08.729Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T11:08:13.493Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T11:08:13.640Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T11:08:13.661Z","unreadCount":5}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T11:08:13.743Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-05T11:08:45.871Z","userId":"6aff492632370204069fd5b6"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T11:11:00.395Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T11:11:00.593Z","unreadCount":1}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T11:28:40.118Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T11:28:40.148Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T11:37:29.619Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T11:37:29.647Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T11:41:24.765Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T11:41:24.791Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T11:43:01.314Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T11:43:01.354Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T11:43:46.696Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T11:43:46.717Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T11:59:50.264Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T11:59:50.291Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T12:04:12.185Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:07:09.178Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:07:09.191Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:07:09.681Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:09:14.259Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:09:14.288Z","unreadCount":2}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T12:10:22.840Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:20:17.852Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:20:17.929Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:20:20.358Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:20:20.361Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:21:07.392Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:21:07.399Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:21:10.869Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:21:10.895Z","unreadCount":2}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:21:12.419Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:21:12.463Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:33:06.970Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:33:06.995Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:33:07.004Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:33:07.010Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:33:07.018Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:33:07.149Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:33:07.194Z","unreadCount":6}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:38:58.899Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:38:58.939Z","unreadCount":6}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:40:20.578Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:40:20.676Z","unreadCount":6}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:40:24.405Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:40:24.410Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:40:24.449Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:40:24.492Z","unreadCount":6}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:40:58.947Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:40:58.950Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:40:59.157Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:40:59.290Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:41:16.453Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:41:16.464Z","unreadCount":6}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:42:13.780Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:42:13.817Z","unreadCount":6}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-05T12:42:32.684Z","userId":"6aff492632370204069fd5b6"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:44:38.142Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:44:38.202Z","unreadCount":6}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:45:01.065Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:45:01.080Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:45:01.237Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:45:01.557Z","unreadCount":6}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:47:20.037Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:47:20.044Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:47:28.322Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:47:28.330Z","unreadCount":6}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:47:35.144Z","unreadCount":2}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:47:35.155Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:47:39.524Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:47:39.549Z","unreadCount":6}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:48:08.388Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:48:08.397Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:48:08.448Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:48:08.545Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:49:03.951Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff4297a2b2593ab7a38aad","timestamp":"2026-12-05T12:49:03.990Z","unreadCount":3}
+{"level":"info","message":"User logged out","timestamp":"2026-12-05T12:49:07.744Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-12-05T12:49:17.077Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:49:17.246Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:49:17.252Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:49:17.272Z"}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-05T12:49:22.581Z","userId":"6aff492632370204069fd5b6"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:52:19.587Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:52:19.598Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:55:38.664Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:55:38.668Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:55:47.264Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:55:47.271Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:55:48.149Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:55:48.591Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:57:09.077Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:57:09.085Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:57:23.213Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T12:57:23.223Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:57:23.406Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:57:23.597Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T12:58:26.450Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T12:58:26.460Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T13:05:07.866Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T13:05:07.884Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T13:37:53.316Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:37:53.540Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T13:37:59.116Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T13:37:59.126Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:38:00.489Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:38:01.237Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:39:17.942Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:39:17.997Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:42:35.336Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:42:35.357Z","unreadCount":7}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:44:46.892Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:44:46.906Z","unreadCount":7}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:46:46.459Z","unreadCount":8}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:46:46.471Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:47:11.223Z","unreadCount":8}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:47:11.236Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:51:18.610Z","unreadCount":8}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:51:18.622Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T13:51:50.946Z","unreadCount":8}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T13:51:50.955Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T14:48:43.994Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T14:48:44.034Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T14:53:25.670Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T14:53:25.731Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T14:55:59.563Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T14:55:59.582Z"}
+{"level":"info","message":"MongoDB connected","timestamp":"2026-12-05T15:00:10.156Z"}
+{"level":"info","message":"server running on port http://localhost:5000","timestamp":"2026-12-05T15:00:10.174Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T15:08:41.479Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T15:08:41.515Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:08:45.987Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:08:46.390Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T15:08:46.434Z","unreadCount":8}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T15:21:28.093Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T15:21:28.115Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:21:33.117Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:21:34.789Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T15:21:34.830Z","unreadCount":8}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T15:31:18.748Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T15:31:18.763Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:31:21.304Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:31:22.656Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T15:31:22.670Z","unreadCount":8}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T15:45:23.482Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T15:45:23.548Z","unreadCount":8}
+{"level":"info","message":"Teams fetched successfully","role":"MEMBER","timestamp":"2026-12-05T15:45:26.283Z","userId":"6aff492632370204069fd5b6"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:01:51.839Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:01:51.862Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T16:01:52.357Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T16:01:53.123Z","unreadCount":8}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:06:08.527Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:06:08.549Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T16:06:10.756Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T16:06:12.222Z","unreadCount":8}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:45:23.241Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:45:23.252Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:45:23.257Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:45:27.089Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:45:27.110Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T16:45:29.729Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T16:45:31.191Z","unreadCount":8}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T16:48:42.271Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T16:48:42.300Z","unreadCount":8}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:55:09.639Z"}
+{"level":"info","message":"Refresh token renewed","timestamp":"2026-12-05T16:55:09.669Z"}
+{"level":"info","message":"Organization fetched successfully","timestamp":"2026-12-05T16:55:11.413Z"}
+{"level":"info","message":"Notifications fetched successfully","recipientId":"6aff492632370204069fd5b6","timestamp":"2026-12-05T16:55:12.330Z","unreadCount":8}

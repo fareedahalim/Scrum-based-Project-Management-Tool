@@ -21,6 +21,7 @@ import epicRoutes from './presentation/routes/epic/epic.routes'
 import storyRoutes from './presentation/routes/story/story.routes'
 import notificationRoutes from './presentation/routes/notification/notification.routes'
 import meetingRoutes from './presentation/routes/meeting/meeting.routes';
+import sprintRoutes from './presentation/routes/sprint/sprint.routes';
 
 import { initializeSocketServer } from './infrastructure/socket/socketServer';
 
@@ -62,6 +63,8 @@ console.log("Epic routes mounted at:", env.EPIC_API_PREFIX);
 app.use(env.STORY_API_PREFIX,storyRoutes)
 app.use(env.NOTIFICATION_API_PREFIX,notificationRoutes)
 app.use(env.STORY_API_PREFIX, meetingRoutes);
+app.use(env.PROJECT_API_PREFIX, sprintRoutes);
+
 
 
 app.use(errorHandler);

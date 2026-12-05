@@ -36,6 +36,8 @@ import StoryBacklogPage from "../pages/Story/StoryBacklogPage";
 import BacklogReviewPage from "../pages/Project/BacklogReviewPage";
 import MeetingDetailsPage from "../pages/Meeting/MeetingDetailsPage";
 import SprintPlanningMeetingsPage from "../pages/Meeting/SprintPlanningMeetingsPage";
+import SprintsPage from "../pages/Sprint/SprintPage";
+import SprintDetailsPage from "../pages/Sprint/SprintDetailsPage";
 // import GuestRoute from "./GuestRoute";
 
 const AppRoutes = () => {
@@ -136,6 +138,16 @@ const AppRoutes = () => {
             <Route
               path={FRONTEND_ROUTES.STORY_BACKLOG}
               element={<StoryBacklogPage />}
+            />
+
+            <Route
+              path={FRONTEND_ROUTES.SPRINTS}
+              element={<SprintsPage />}
+            />
+
+            <Route
+              path={FRONTEND_ROUTES.SPRINT_DETAILS}
+              element={<SprintDetailsPage />}
             />
 
             <Route

@@ -3,6 +3,7 @@ import { NotificationEventType } from "../../enums/NotifictionEventType";
 export enum NotificationType {
     STORY = "STORY",
     MEETING = "MEETING",
+    SPRINT = "SPRINT",
 }
 
 export interface INotificationEntity {
