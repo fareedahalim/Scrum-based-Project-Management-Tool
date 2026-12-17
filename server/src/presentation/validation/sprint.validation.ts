@@ -106,3 +106,11 @@ export const completeSprintSchema = z.object({
         sprintId: objectIdSchema("Invalid sprint ID"),
     }),
 });
+
+
+export const getSprintReportSchema = z.object({
+    params: z.object({
+        projectId: z.string().min(1, "Project ID is required."),
+        sprintId: z.string().min(1, "Sprint ID is required."),
+    }),
+});

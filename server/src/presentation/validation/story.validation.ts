@@ -111,6 +111,8 @@ export const getStoriesByProjectSchema = z.object({
 
         status: z.nativeEnum(StoryStatus).optional(),
 
+        priority: z.nativeEnum(ProjectPriority).optional(),
+
         epicId: z
             .string()
             .regex(

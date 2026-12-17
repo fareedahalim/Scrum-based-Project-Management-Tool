@@ -15,8 +15,10 @@ import {
     removeStoryFromSprint,
     completeSprint,
     startSprint,
+    getSprintReport,
 } from "../../services/Sprint/sprintService";
 
+import type { SprintReportResponse } from "../../types/sprintReportTypes";
 import type { CreateSprintPayload } from "../../types/sprintTypes";
 
 // Create Sprint
@@ -134,6 +136,7 @@ export const useRemoveStoryFromSprint = (
 };
 
 // Start Sprint
+
 export const useStartSprint = (
     projectId: string,
     sprintId: string
@@ -158,6 +161,7 @@ export const useStartSprint = (
         },
     });
 };
+
 
 // Complete Sprint
 export const useCompleteSprint = (
@@ -190,5 +194,17 @@ export const useCompleteSprint = (
                 queryKey: ["stories", projectId],
             });
         },
+    });
+};
+
+// Get Sprint Report
+export const useGetSprintReport = (
+    projectId: string,
+    sprintId: string
+) => {
+    return useQuery<SprintReportResponse>({
+        queryKey: ["sprint-report", projectId, sprintId],
+        queryFn: () => getSprintReport(projectId, sprintId),
+        enabled: Boolean(projectId && sprintId),
     });
 };

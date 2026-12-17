@@ -144,7 +144,8 @@ export class AuthMiddleware {
     }
   };
 
-  authorizeProjectRole = (requiredRole: ProjectScrumRole) => {
+
+  authorizeProjectRole = (requiredRoles: ProjectScrumRole | ProjectScrumRole[]) => {
     return async (
       req: AuthRequest,
       res: Response,
@@ -160,8 +161,7 @@ export class AuthMiddleware {
         }
 
         // 2. Get the project ID from the route
-        const projectId = req.params.projectId;
-
+        const projectId = req.params.projectId as string;
         if (!projectId) {
           res.status(HTTP_STATUS.BAD_REQUEST).json({
             message: "Project ID is required.",
@@ -169,10 +169,10 @@ export class AuthMiddleware {
           return;
         }
 
-        // 3. Find the user's active membership in this project
+        // 3. Find the user's active membership
         const membership =
           await this._projectMemberRepository.findMembership(
-            projectId as string,
+            projectId,
             req.user.userId
           );
 
@@ -186,21 +186,84 @@ export class AuthMiddleware {
           return;
         }
 
-        // 4. Verify the required Scrum role
-        if (membership.scrumRole !== requiredRole) {
+        // 4. Convert a single role into an array
+        const allowedRoles = Array.isArray(requiredRoles)
+          ? requiredRoles
+          : [requiredRoles];
+
+        // 5. Check whether the user's role is allowed
+        if (!allowedRoles.includes(membership.scrumRole)) {
           res.status(HTTP_STATUS.FORBIDDEN).json({
             message: ERROR_MESSAGES.FORBIDDEN,
           });
           return;
         }
 
-        // 5. Permission granted
         next();
       } catch (error) {
         next(error);
       }
     };
   };
+
+
+  // authorizeProjectRole = (requiredRole: ProjectScrumRole) => {
+  //   return async (
+  //     req: AuthRequest,
+  //     res: Response,
+  //     next: NextFunction
+  //   ): Promise<void> => {
+  //     try {
+  //       // 1. Ensure the user is authenticated
+  //       if (!req.user) {
+  //         res.status(HTTP_STATUS.UNAUTHORIZED).json({
+  //           message: ERROR_MESSAGES.UNAUTHORIZED,
+  //         });
+  //         return;
+  //       }
+
+  //       // 2. Get the project ID from the route
+  //       const projectId = req.params.projectId;
+
+  //       if (!projectId) {
+  //         res.status(HTTP_STATUS.BAD_REQUEST).json({
+  //           message: "Project ID is required.",
+  //         });
+  //         return;
+  //       }
+
+  //       // 3. Find the user's active membership in this project
+  //       const membership =
+  //         await this._projectMemberRepository.findMembership(
+  //           projectId as string,
+  //           req.user.userId
+  //         );
+
+  //       if (
+  //         !membership ||
+  //         membership.status !== ProjectMemberStatus.ACTIVE
+  //       ) {
+  //         res.status(HTTP_STATUS.FORBIDDEN).json({
+  //           message: ERROR_MESSAGES.FORBIDDEN,
+  //         });
+  //         return;
+  //       }
+
+  //       // 4. Verify the required Scrum role
+  //       if (membership.scrumRole !== requiredRole) {
+  //         res.status(HTTP_STATUS.FORBIDDEN).json({
+  //           message: ERROR_MESSAGES.FORBIDDEN,
+  //         });
+  //         return;
+  //       }
+
+  //       // 5. Permission granted
+  //       next();
+  //     } catch (error) {
+  //       next(error);
+  //     }
+  //   };
+  // };
 
   authorizeProjectAccess = async (
     req: AuthRequest,

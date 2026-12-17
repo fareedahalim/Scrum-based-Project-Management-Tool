@@ -22,8 +22,9 @@ import storyRoutes from './presentation/routes/story/story.routes'
 import notificationRoutes from './presentation/routes/notification/notification.routes'
 import meetingRoutes from './presentation/routes/meeting/meeting.routes';
 import sprintRoutes from './presentation/routes/sprint/sprint.routes';
+import taskRoutes from './presentation/routes/task/task.routes';
 
-import { initializeSocketServer } from './infrastructure/socket/socketServer';
+// import { initializeSocketServer } from './infrastructure/socket/socketServer';
 
 
 
@@ -53,6 +54,8 @@ app.use(express.json())
 
 
 app.use(env.AUTH_API_PREFIX, authRoutes)
+app.use(env.PROJECT_API_PREFIX, taskRoutes);
+
 app.use(env.ORGANIZATION_API_PREFIX, organizationRoutes)
 app.use(env.USER_API_PREFIX, userRoutes)
 app.use(env.INVITATION_API_PREFIX,invitationRoutes)
@@ -72,7 +75,7 @@ app.use(errorHandler);
 const startServer = async () => {
   await connectMongoDB();
   const server = http.createServer(app);
-  const io = initializeSocketServer(server);
+  // const io = initializeSocketServer(server);
   server.listen(env.PORT, () => {
     logger.info(`server running on port ${env.APP_URL}`)
   })

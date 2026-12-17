@@ -42,61 +42,78 @@ export class UpdateSprintPlanningMeetingUseCase implements IUpdateSprintPlanning
     ) { }
     async execute(meetingId: string, dto: UpdateSprintPlanningDTO, userId: string): Promise<GetSprintPlanningMeetingResponseDTO> {
 
-       
-// 1. Find meeting
-const meeting = await this._meetingRepository.findById(meetingId);
 
-if (!meeting) {
-    throw new AppError(
-        MEETING_ERRORS.MEETING_NOT_FOUND,
-        404
-    );
-}
+        // 1. Find meeting
+        const meeting = await this._meetingRepository.findById(meetingId);
 
-// 2. Verify project exists
-const project = await this._projectRepository.findById(
-    meeting.projectId
-);
+        if (!meeting) {
+            throw new AppError(
+                MEETING_ERRORS.MEETING_NOT_FOUND,
+                404
+            );
+        }
 
-if (!project) {
-    throw new AppError(
-        PROJECT_ERRORS.PROJECT_NOT_FOUND,
-        404
-    );
-}
+        // 2. Verify project exists
+        const project = await this._projectRepository.findById(
+            meeting.projectId
+        );
 
-// 3. Verify assigned active Scrum Master
-const membership = await this._projectMemberRepository.findMembership(
-    meeting.projectId,
-    userId
-);
+        if (!project) {
+            throw new AppError(
+                PROJECT_ERRORS.PROJECT_NOT_FOUND,
+                404
+            );
+        }
+        const meetingDateString = new Date(dto.meetingDate)
+            .toISOString()
+            .slice(0, 10);
 
-if (
-    !membership ||
-    membership.status !== ProjectMemberStatus.ACTIVE ||
-    membership.scrumRole !== ProjectScrumRole.SCRUM_MASTER
-) {
-    throw new AppError(
-        MEETING_ERRORS.SCRUM_MASTER_CAN_SCHEDULE_MEETING,
-        403
-    );
-}
+        const todayString = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }).format(new Date());
 
-// 4. Only scheduled meetings can be updated
-if (meeting.status !== MeetingStatus.SCHEDULED) {
-    throw new AppError(
-        MEETING_ERRORS.SCHEDULED_MEETING_ONLY_UPDATED,
-        400
-    );
-}
+        if (Number.isNaN(new Date(dto.meetingDate).getTime())) {
+            throw new AppError("Invalid meeting date", 400);
+        }
 
-// 5. At least one story must be selected
-if (dto.selectedStoryIds.length === 0) {
-    throw new AppError(
-        STORY_ERRORS.SELECT_AT_LEAST_ONE,
-        400
-    );
-}
+        if (meetingDateString < todayString) {
+            throw new AppError("Meeting date cannot be in the past", 400);
+        }
+        // 3. Verify assigned active Scrum Master
+        const membership = await this._projectMemberRepository.findMembership(
+            meeting.projectId,
+            userId
+        );
+
+        if (
+            !membership ||
+            membership.status !== ProjectMemberStatus.ACTIVE ||
+            membership.scrumRole !== ProjectScrumRole.SCRUM_MASTER
+        ) {
+            throw new AppError(
+                MEETING_ERRORS.SCRUM_MASTER_CAN_SCHEDULE_MEETING,
+                403
+            );
+        }
+
+        // 4. Only scheduled meetings can be updated
+        if (meeting.status !== MeetingStatus.SCHEDULED) {
+            throw new AppError(
+                MEETING_ERRORS.SCHEDULED_MEETING_ONLY_UPDATED,
+                400
+            );
+        }
+
+        // 5. At least one story must be selected
+        if (dto.selectedStoryIds.length === 0) {
+            throw new AppError(
+                STORY_ERRORS.SELECT_AT_LEAST_ONE,
+                400
+            );
+        }
 
 
         for (const storyId of dto.selectedStoryIds) {
@@ -148,57 +165,57 @@ if (dto.selectedStoryIds.length === 0) {
         }
 
         const updated = await this._meetingRepository.update(
-    updatedMeeting,
-    meetingId
-);
+            updatedMeeting,
+            meetingId
+        );
 
-if (!updated) {
-    throw new AppError(MEETING_ERRORS.MEETING_NOT_FOUND, 404);
-}
+        if (!updated) {
+            throw new AppError(MEETING_ERRORS.MEETING_NOT_FOUND, 404);
+        }
 
-// Get project members
-const projectMembers =
-    await this._projectMemberRepository.getMembersByProject(
-        meeting.projectId
-    );
+        // Get project members
+        const projectMembers =
+            await this._projectMemberRepository.getMembersByProject(
+                meeting.projectId
+            );
 
-// Notify active PO, SM and Developers
-const recipients = projectMembers.filter(
-    (member) =>
-        member.status === ProjectMemberStatus.ACTIVE &&
-        (
-            member.scrumRole === ProjectScrumRole.PRODUCT_OWNER ||
-            member.scrumRole === ProjectScrumRole.SCRUM_MASTER ||
-            member.scrumRole === ProjectScrumRole.DEVELOPER
-        )
-);
+        // Notify active PO, SM and Developers
+        const recipients = projectMembers.filter(
+            (member) =>
+                member.status === ProjectMemberStatus.ACTIVE &&
+                (
+                    member.scrumRole === ProjectScrumRole.PRODUCT_OWNER ||
+                    member.scrumRole === ProjectScrumRole.SCRUM_MASTER ||
+                    member.scrumRole === ProjectScrumRole.DEVELOPER
+                )
+        );
 
-// Save and emit notifications
-for (const recipient of recipients) {
-    const notification =
-        await this._notificationRepository.createNotification({
-            recipientId: recipient.userId,
-            senderId: userId,
-            eventType: NotificationEventType.SPRINT_PLANNING_MEETING_UPDATED,
-            message: `Sprint Planning meeting for ${project.name} has been updated. New schedule: ${new Date(updated.meetingDate).toLocaleDateString("en-IN", {
-                day: "2-digit",
-                month: "long",
-                year: "numeric",
-            })} at ${updated.meetingTime}.`,
-            resourceId: meetingId,
-            resourceType: NotificationType.MEETING,
-            isRead: false,
-            createdAt: new Date(),
-        });
+        // Save and emit notifications
+        for (const recipient of recipients) {
+            const notification =
+                await this._notificationRepository.createNotification({
+                    recipientId: recipient.userId,
+                    senderId: userId,
+                    eventType: NotificationEventType.SPRINT_PLANNING_MEETING_UPDATED,
+                    message: `Sprint Planning meeting for ${project.name} has been updated. New schedule: ${new Date(updated.meetingDate).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric",
+                    })} at ${updated.meetingTime}.`,
+                    resourceId: meetingId,
+                    resourceType: NotificationType.MEETING,
+                    isRead: false,
+                    createdAt: new Date(),
+                });
 
-    this._socketService.emitToUser(
-        recipient.userId,
-        "notification:sprint-planning-meeting",
-        notification
-    );
-}
+            this._socketService.emitToUser(
+                recipient.userId,
+                "notification:sprint-planning-meeting",
+                notification
+            );
+        }
 
-return MeetingDTOMapper.toMeetingResponseDTO(updated);
+        return MeetingDTOMapper.toMeetingResponseDTO(updated);
 
     }
 

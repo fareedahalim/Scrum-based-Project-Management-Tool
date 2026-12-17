@@ -1,4 +1,5 @@
 import { ProjectPriority } from "../../enums/ProjectPriority";
+import { StoryAcceptanceStatus } from "../../enums/StoryAcceptanceStatus";
 import { StoryStatus } from "../../enums/StoryStatus";
 
 export interface IAcceptenceCriterion {
@@ -19,6 +20,10 @@ export interface IStoryEntity {
     storyPoints: number | null;
     status: StoryStatus;
     acceptanceCriteria: IAcceptenceCriterion[];
+    acceptanceStatus: StoryAcceptanceStatus;
+    acceptanceFeedback: string | null;
+    acceptedBy: string | null;
+    acceptedAt: Date | null;
     labels: string[];
     isArchived: boolean;
     archivedAt: Date | null;

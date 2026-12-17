@@ -55,6 +55,11 @@ export class StartSprintUseCase implements IStartSprintUseCase {
         // 1. Find the Project.
         const project = await this._projectRepository.findById(projectId);
 
+        const existingActiveSprint = await this._sprintRepository.findActiveSprintByProject(projectId)
+        
+        if(existingActiveSprint) {
+            throw new AppError("start this sprint after the completion of the current active sprint")
+        }
         if (!project) {
             throw new AppError(PROJECT_ERRORS.PROJECT_NOT_FOUND, 404);
         }
@@ -69,6 +74,7 @@ export class StartSprintUseCase implements IStartSprintUseCase {
                 400,
             );
         }
+
 
         // 3. Verify the active Scrum Master.
         const membership =

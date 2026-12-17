@@ -2,6 +2,7 @@ import mongoose, { Document, Types } from "mongoose";
 
 import { ProjectPriority } from "../../../../domain/enums/ProjectPriority";
 import { StoryStatus } from "../../../../domain/enums/StoryStatus";
+import { StoryAcceptanceStatus } from "../../../../domain/enums/StoryAcceptanceStatus";
 
 export interface AcceptanceCriterionDocument {
     id: string;
@@ -21,6 +22,10 @@ export interface StoryDocument extends Document {
     storyPoints: number | null;
     status: StoryStatus;
     acceptanceCriteria: AcceptanceCriterionDocument[];
+    acceptanceStatus: StoryAcceptanceStatus;
+    acceptanceFeedback: string | null;
+    acceptedBy: Types.ObjectId | null;
+    acceptedAt: Date | null;
     labels: string[];
     isArchived: boolean;
     archivedAt: Date | null;
@@ -107,6 +112,26 @@ const storySchema = new mongoose.Schema<StoryDocument>(
         acceptanceCriteria: {
             type: [acceptanceCriterionSchema],
             default: [],
+        },
+        acceptanceStatus: {
+            type: String,
+            enum: Object.values(StoryAcceptanceStatus),
+            default: StoryAcceptanceStatus.PENDING,
+            required: true,
+        },
+        acceptanceFeedback: {
+            type: String,
+            default: null,
+            trim: true,
+        },
+        acceptedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            default: null,
+        },
+        acceptedAt: {
+            type: Date,
+            default: null,
         },
         labels: {
             type: [String],

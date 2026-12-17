@@ -15,6 +15,8 @@ export class GetUsersUseCase implements IGetUsersUseCase {
     async execute(params: UserSearchParams) {
         const result = await this._userRepository.findUsers(params);
 
+        
+
         return {
             users: result.users.map((user) =>
                 UserMapper.toResponse(user)

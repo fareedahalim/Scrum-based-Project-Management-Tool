@@ -1,7 +1,7 @@
 
 import { IStoryEntity } from "../../domain/entities/Story/IStoryEntity";
 import { StoryDocument } from "../database/models/Story/StoryModel";
-
+import { StoryAcceptanceStatus } from "../../domain/enums/StoryAcceptanceStatus";
 export class StoryMapper {
     static toEntity(doc: StoryDocument): IStoryEntity {
         return {
@@ -22,6 +22,12 @@ export class StoryMapper {
                 description: criterion.description,
                 isCompleted: criterion.isCompleted,
             })),
+            acceptanceStatus: doc.acceptanceStatus ?? StoryAcceptanceStatus.PENDING,
+            acceptanceFeedback: doc.acceptanceFeedback ?? null,
+            acceptedBy: doc.acceptedBy
+                ? doc.acceptedBy.toString()
+                : null,
+            acceptedAt: doc.acceptedAt ?? null,
             labels: [...doc.labels],
             isArchived: doc.isArchived,
             archivedAt: doc.archivedAt ?? null,

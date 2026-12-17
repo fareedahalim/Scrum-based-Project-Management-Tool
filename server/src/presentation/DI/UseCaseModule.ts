@@ -143,6 +143,36 @@ import { IStartSprintUseCase } from "../../application/interface/sprint/IStartSp
 import { StartSprintUseCase } from "../../application/useCases/sprint/StartSprintUseCase";
 import { ICompleteSprintUseCase } from "../../application/interface/sprint/ICompleteSprintUseCase";
 import { CompleteSprintUseCase } from "../../application/useCases/sprint/CompleteSprintUseCase";
+import { ICreateTaskUseCase } from "../../application/interface/task/ICreateTaskUseCase";
+import { CreateTaskUseCase } from "../../application/useCases/task/CreateTaskUseCase";
+import { IGetTasksByStoryUseCase } from "../../application/interface/task/IGetTasksByStoryUseCase";
+import { GetTasksByStoryUseCase } from "../../application/useCases/task/GetTasksByStoryUseCase";
+import { IAssignTaskUseCase } from "../../application/interface/task/IAssignTaskUseCase";
+import { AssignTaskUseCase } from "../../application/useCases/task/AssignTaskUseCase";
+import { IUpdateTaskUseCase } from "../../application/interface/task/IUpdateTaskUseCase";
+import { UpdateTaskUseCase } from "../../application/useCases/task/UpdateTaskUseCase";
+import { IUpdateTaskStatusUseCase } from "../../application/interface/task/IUpdateTaskStatusUseCase";
+import { UpdateTaskStatusUseCase } from "../../application/useCases/task/UpdateTaskStatusUseCase";
+import { ICreateCommentUseCase } from "../../application/interface/task/comment/ICreateCommentUseCase";
+import { CreateCommentUseCase } from "../../application/useCases/task/comments/CreateCommentUseCase";
+import { IGetCommentsByTaskUseCase } from "../../application/interface/task/comment/IGetCommentsByTaskUseCase";
+import { GetCommentsByTaskUseCase } from "../../application/useCases/task/comments/GetCommentsByTaskUseCase";
+import { IUpdateCommentUseCase } from "../../application/interface/task/comment/IUpdateCommentUseCase";
+import { UpdateCommentUseCase } from "../../application/useCases/task/comments/UpdateCommentUseCase";
+import { IDeleteCommentUseCase } from "../../application/interface/task/comment/IDeleteCommentUseCase";
+import { DeleteCommentUseCase } from "../../application/useCases/task/comments/DeleteCommentUseCase";
+import { IGetDeveloperTasksUseCase } from "../../application/interface/task/IGetDeveloperTasksUseCase";
+import { GetDeveloperTasksUseCase } from "../../application/useCases/task/GetDeveloperTasksUseCase";
+import { IGetTasksBySprintUseCase } from "../../application/interface/task/IGetTasksBySprintUseCase";
+import { GetTasksBySprintUseCase } from "../../application/useCases/task/GetTasksBySprintUseCase";
+import { IGetTasksByProjectUseCase } from "../../application/interface/task/IGetTasksByProjectUseCase";
+import { GetTasksByProjectUseCase } from "../../application/useCases/task/GetTasksByProjectUseCase";
+import { IUpdateStoryAcceptanceUseCase } from "../../application/interface/story/IUpdateStoryAcceptanceUseCase";
+import { UpdateStoryAcceptanceUseCase } from "../../application/useCases/story/UpdateStoryAcceptanceUseCase";
+import { IUpdateAcceptanceCriterionUseCase } from "../../application/interface/story/IUpdateAcceptanceCriterionUseCase";
+import { UpdateAcceptanceCriterionUseCase } from "../../application/useCases/story/UpdateAcceptanceCriterionUseCase";
+import { IGetSprintReportUseCase } from "../../application/interface/sprint/IGetSprintReportUseCase";
+import { GetSprintReportUseCase } from "../../application/useCases/sprint/GetSprintReportUseCase";
 
 export class UseCaseModule {
     static registerModule(): void {
@@ -356,6 +386,7 @@ export class UseCaseModule {
             useClass: GetAvailableProjectMembersUseCase,
         });
 
+        ////epic
         container.register<ICreateEpicUseCase>("ICreateEpicUseCase", {
             useClass: CreateEpicUseCase,
         });
@@ -396,6 +427,16 @@ export class UseCaseModule {
         container.register<IGetStoryByIdUseCase>("IGetStoryByIdUseCase", {
             useClass: GetStoryByIdUseCase,
         });
+        container.register<IUpdateStoryAcceptanceUseCase>("IUpdateStoryAcceptanceUseCase", {
+            useClass: UpdateStoryAcceptanceUseCase,
+        });
+
+        container.register<IUpdateAcceptanceCriterionUseCase>(
+            "IUpdateAcceptanceCriterionUseCase",
+            {
+                useClass: UpdateAcceptanceCriterionUseCase,
+            }
+        );
 
         //notification
         container.register<IGetNotificationsUseCase>("IGetNotificationsUseCase", {
@@ -495,13 +536,104 @@ export class UseCaseModule {
                 useClass: StartSprintUseCase,
             }
         );
-        
+
         container.register<ICompleteSprintUseCase>(
             "ICompleteSprintUseCase",
             {
                 useClass: CompleteSprintUseCase,
             }
         );
+
+        container.register<IGetSprintReportUseCase>(
+            "IGetSprintReportUseCase",
+            {
+                useClass: GetSprintReportUseCase,
+            }
+        );
+
+        //tasks
+
+        container.register<ICreateTaskUseCase>(
+            "ICreateTaskUseCase",
+            {
+                useClass: CreateTaskUseCase,
+            }
+        );
+
+        container.register<IGetTasksByStoryUseCase>(
+            "IGetTasksByStoryUseCase",
+            {
+                useClass: GetTasksByStoryUseCase,
+            }
+        );
+
+        container.register<IAssignTaskUseCase>("IAssignTaskUseCase", {
+            useClass: AssignTaskUseCase,
+        });
+
+        container.register<IUpdateTaskUseCase>("IUpdateTaskUseCase", {
+            useClass: UpdateTaskUseCase,
+        });
+
+        container.register<IUpdateTaskStatusUseCase>(
+            "IUpdateTaskStatusUseCase",
+            {
+                useClass: UpdateTaskStatusUseCase,
+            }
+        );
+
+        container.register<IGetDeveloperTasksUseCase>(
+            "IGetDeveloperTasksUseCase",
+            {
+                useClass: GetDeveloperTasksUseCase,
+            }
+        );
+
+        container.register<IGetTasksBySprintUseCase>(
+            "IGetTasksBySprintUseCase",
+            {
+                useClass: GetTasksBySprintUseCase,
+            }
+        );
+
+        container.register<IGetTasksByProjectUseCase>(
+            "IGetTasksByProjectUseCase",
+            {
+                useClass: GetTasksByProjectUseCase,
+            }
+        );
+
+
+        // Comment use cases
+
+        container.register<ICreateCommentUseCase>(
+            "ICreateCommentUseCase",
+            {
+                useClass: CreateCommentUseCase,
+            }
+        );
+
+        container.register<IGetCommentsByTaskUseCase>(
+            "IGetCommentsByTaskUseCase",
+            {
+                useClass: GetCommentsByTaskUseCase,
+            }
+        );
+
+        container.register<IUpdateCommentUseCase>(
+            "IUpdateCommentUseCase",
+            {
+                useClass: UpdateCommentUseCase,
+            }
+        );
+
+        container.register<IDeleteCommentUseCase>(
+            "IDeleteCommentUseCase",
+            {
+                useClass: DeleteCommentUseCase,
+            }
+        );
+
 
 
 

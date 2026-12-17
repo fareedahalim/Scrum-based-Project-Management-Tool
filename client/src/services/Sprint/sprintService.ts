@@ -5,6 +5,7 @@ import type {
     Sprint,
 } from "../../types/sprintTypes";
 import type { Story } from "../Story/storyService";
+import type { SprintReportResponse } from "../../types/sprintReportTypes";
 
 interface ApiResponse<T> {
     success: boolean;
@@ -133,6 +134,20 @@ export const completeSprint = async (
 ): Promise<Sprint> => {
     const response = await AxiosInstance.patch<ApiResponse<Sprint>>(
         API_ROUTES.SPRINT.COMPLETE_SPRINT(projectId, sprintId)
+    );
+
+    return response.data.data;
+};
+
+// Get Sprint Report
+export const getSprintReport = async (
+    projectId: string,
+    sprintId: string
+): Promise<SprintReportResponse> => {
+    const response = await AxiosInstance.get<
+        ApiResponse<SprintReportResponse>
+    >(
+        API_ROUTES.SPRINT.GET_SPRINT_REPORT(projectId, sprintId)
     );
 
     return response.data.data;

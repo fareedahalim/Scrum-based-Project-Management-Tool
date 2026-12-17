@@ -46,5 +46,24 @@ export interface IStoryRepository {
 
     updateStory(storyId: string, updates: Partial<IStoryEntity>): Promise<IStoryEntity | null>;
 
+    updateAcceptance(
+        storyId: string,
+        updates: Pick<
+            IStoryEntity,
+            | "acceptanceStatus"
+            | "acceptanceFeedback"
+            | "acceptedBy"
+            | "acceptedAt"
+            | "updatedBy"
+        >
+    ): Promise<IStoryEntity | null>;
+
+    updateAcceptanceCriterion(
+    storyId: string,
+    criterionId: string,
+    isCompleted: boolean,
+    updatedBy: string
+): Promise<IStoryEntity | null>;
+
     archiveStory(storyId: string, archivedBy: string): Promise<IStoryEntity | null>;
 }

@@ -1,8 +1,10 @@
+import { ProjectPriority } from "../../../enums/ProjectPriority";
 import type { StoryStatus } from "../../../enums/StoryStatus";
 
 export interface StoryFilter {
     search?: string;
     status?: StoryStatus;
+    priority?: ProjectPriority;
     epicId?: string;
     includeArchived?: boolean;
     page?: number;

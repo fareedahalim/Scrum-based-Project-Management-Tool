@@ -14,6 +14,8 @@ export const FRONTEND_ROUTES = {
 
     ORGANIZATION_SETUP: "/organization/setup",
     DASHBOARD: '/dashboard',
+    MY_TASKS: "/my-tasks",
+    SPRINT_BOARD: "/sprint-board",
 
     INVITATIONS: "/invitations",
     ACCEPT_INVITATION: "/invite/:token",
@@ -34,8 +36,11 @@ export const FRONTEND_ROUTES = {
     STORY_BACKLOG: "/projects/:projectId/stories",
 
     SPRINTS: "/projects/:projectId/sprints",
-SPRINT_DETAILS: "/projects/:projectId/sprints/:sprintId",
-    
+    SPRINT_DETAILS: "/projects/:projectId/sprints/:sprintId",
+    SPRINT_REPORT: "/projects/:projectId/sprints/:sprintId/report",
+
+
+
 
     NOTIFICATIONS: "/notifications",
     SETTINGS: "/settings",

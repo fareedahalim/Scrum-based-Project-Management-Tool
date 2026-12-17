@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
-import type { MouseEvent } from "react";
 
 import {
     useGetTeams,

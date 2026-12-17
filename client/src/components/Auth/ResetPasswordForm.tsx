@@ -18,6 +18,7 @@ import {
 import { useResetPassword } from "../../hooks/Auth/AuthHooks";
 import { FRONTEND_ROUTES } from "../../constants/frontendRoutes";
 import { resetPasswordSchema, type ResetPasswordFormData } from "../../lib/validations/auth.resetPasswordSchema";
+import { isAxiosError } from "axios";
 
 const ResetPasswordForm = () => {
   const navigate = useNavigate();
@@ -73,12 +74,15 @@ const ResetPasswordForm = () => {
           });
         },
 
-        onError: (error: any) => {
-          toast.error(
-            error?.response?.data?.message ||
-              "Unable to reset password"
-          );
-        },
+       onError: (error) => {
+  const message =
+    isAxiosError(error) &&
+    typeof error.response?.data?.message === "string"
+      ? error.response.data.message
+      : "Unable to reset password";
+
+  toast.error(message);
+},
       }
     );
   };

@@ -17,11 +17,16 @@ import { IArchiveStoryUseCase } from "../../../application/interface/story/IArch
 import { IGetStoriesByProjectUseCase } from "../../../application/interface/story/IGetStoriesByProjectUseCase";
 import { IGetStoriesByEpicUseCase } from "../../../application/interface/story/IGetStoriesByEpicUseCase";
 import { IGetStoryByIdUseCase } from "../../../application/interface/story/IGetStoryByIdUseCase";
-
+import { IUpdateAcceptanceCriterionUseCase } from "../../../application/interface/story/IUpdateAcceptanceCriterionUseCase";
+import {
+    IUpdateStoryAcceptanceUseCase,
+    StoryAcceptanceDecision,
+} from "../../../application/interface/story/IUpdateStoryAcceptanceUseCase";
 import { CreateStoryDTO } from "../../../application/dtos/story/requestDTOs/CreateStoryDTO";
 import { UpdateStoryDTO } from "../../../application/dtos/story/requestDTOs/UpdateStoryDTO";
 import logger from "../../../config/logger";
 import { sendError, sendSuccess } from "../../../shared/utils/apiResponse";
+import { ProjectPriority } from "../../../domain/enums/ProjectPriority";
 
 @injectable()
 export class StoryController {
@@ -43,6 +48,12 @@ export class StoryController {
 
         @inject("IGetStoryByIdUseCase")
         private _getStoryByIdUseCase: IGetStoryByIdUseCase,
+
+        @inject("IUpdateStoryAcceptanceUseCase")
+        private updateStoryAcceptanceUseCase: IUpdateStoryAcceptanceUseCase,
+
+        @inject("IUpdateAcceptanceCriterionUseCase")
+        private updateAcceptanceCriterionUseCase: IUpdateAcceptanceCriterionUseCase,
     ) { }
 
     createStory = async (
@@ -254,6 +265,10 @@ export class StoryController {
                         ? (req.query.status as StoryStatus)
                         : undefined,
 
+                priority:
+                    typeof req.query.priority === "string"
+                        ? (req.query.priority as ProjectPriority)
+                        : undefined,
                 epicId:
                     typeof req.query.epicId === "string"
                         ? req.query.epicId
@@ -402,6 +417,126 @@ export class StoryController {
             const status =
                 message === STORY_ERRORS.STORY_NOT_FOUND ? HTTP_STATUS.NOT_FOUND
                     : HTTP_STATUS.INTERNAL_SERVER_ERROR;
+
+            sendError(res, status, message);
+        }
+    };
+
+    updateStoryAcceptance = async (
+        req: AuthRequest,
+        res: Response
+    ): Promise<void> => {
+        const projectId = req.params.projectId as string;
+        const storyId = req.params.storyId as string;
+
+        try {
+            const { decision, feedback } = req.body;
+
+            if (
+                decision !== "ACCEPT" &&
+                decision !== "REJECT"
+            ) {
+                sendError(
+                    res,
+                    HTTP_STATUS.BAD_REQUEST,
+                    "Invalid acceptance decision."
+                );
+                return;
+            }
+
+            if (
+                feedback !== undefined &&
+                typeof feedback !== "string"
+            ) {
+                sendError(
+                    res,
+                    HTTP_STATUS.BAD_REQUEST,
+                    "Feedback must be a string."
+                );
+                return;
+            }
+
+            const story =
+                await this.updateStoryAcceptanceUseCase.execute(
+                    projectId,
+                    storyId,
+                    decision as StoryAcceptanceDecision,
+                    feedback,
+                    req.user!.userId
+                );
+
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                decision === "ACCEPT"
+                    ? "Story accepted successfully."
+                    : "Story rejected successfully.",
+                story
+            );
+
+        } catch (error) {
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : "Failed to update story acceptance.";
+
+            const status =
+                message === "Story not found."
+                    ? HTTP_STATUS.NOT_FOUND
+                    : message.includes("Only the active Product Owner")
+                        ? HTTP_STATUS.FORBIDDEN
+                        : HTTP_STATUS.BAD_REQUEST;
+
+            sendError(res, status, message);
+        }
+    };
+
+    updateAcceptanceCriterion = async (
+        req: AuthRequest,
+        res: Response
+    ): Promise<void> => {
+        const projectId = req.params.projectId as string;
+        const storyId = req.params.storyId as string;
+        const criterionId = req.params.criterionId as string;
+
+        try {
+            const { isCompleted } = req.body;
+
+            if (typeof isCompleted !== "boolean") {
+                sendError(
+                    res,
+                    HTTP_STATUS.BAD_REQUEST,
+                    "isCompleted must be a boolean."
+                );
+                return;
+            }
+
+            await this.updateAcceptanceCriterionUseCase.execute(
+                projectId,
+                storyId,
+                criterionId,
+                isCompleted,
+                req.user!.userId
+            );
+
+            sendSuccess(
+                res,
+                HTTP_STATUS.OK,
+                "Acceptance criterion updated successfully."
+            );
+        } catch (error) {
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : "Failed to update acceptance criterion.";
+
+            const status =
+                message === "Story not found." ||
+                    message === "Acceptance criterion not found."
+                    ? HTTP_STATUS.NOT_FOUND
+                    : message.includes("Only the active Product Owner")
+                        ? HTTP_STATUS.FORBIDDEN
+                        : HTTP_STATUS.BAD_REQUEST;
 
             sendError(res, status, message);
         }

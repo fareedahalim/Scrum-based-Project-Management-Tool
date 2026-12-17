@@ -4,6 +4,7 @@ import { X, Mail, Send } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { useCreateInvitation } from "../../../hooks/Invitation/InvitationHooks";
 import { createInvitationSchema, type CreateInvitationFormData } from "../../../lib/validations/invitation.schema";
+import { isAxiosError } from "axios";
 
 
 
@@ -42,13 +43,15 @@ const InviteUserModal = ({
 
       reset();
       onClose();
-    } catch (error: any) {
-      const message =
-        error?.response?.data?.message ||
-        "Failed to send invitation";
+    } catch (error) {
+  const message =
+    isAxiosError(error) &&
+    typeof error.response?.data?.message === "string"
+      ? error.response.data.message
+      : "Failed to send invitation";
 
-      toast.error(message);
-    }
+  toast.error(message);
+}
   };
 
   return (

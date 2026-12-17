@@ -10,6 +10,8 @@ interface BacklogColumnProps {
     stories: Story[];
     source: "product" | "sprint";
     canDrag: boolean;
+    projectId: string;
+    canCreateTask: boolean;
 }
 
 export default function BacklogColumn({
@@ -18,6 +20,8 @@ export default function BacklogColumn({
     stories,
     source,
     canDrag,
+    projectId,
+    canCreateTask,
 }: BacklogColumnProps) {
     const { setNodeRef, isOver } = useDroppable({
         id,
@@ -50,6 +54,8 @@ export default function BacklogColumn({
                             story={story}
                             canDrag={canDrag}
                             source={source}
+                            projectId={projectId}
+                            canCreateTask={canCreateTask}
                         />
                     ))
                 ) : (

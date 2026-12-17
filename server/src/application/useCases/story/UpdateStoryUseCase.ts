@@ -20,6 +20,8 @@ import { ISocketService } from "../../../domain/interfaces/services/ISocketServi
 import { INotificationRepository } from "../../../domain/interfaces/repositories/Notification/INotificationRepository";
 import { NotificationType } from "../../../domain/entities/Notification/INotificationEntity";
 import { NotificationEventType } from "../../../domain/enums/NotifictionEventType";
+import { ITaskRepository } from "../../../domain/interfaces/repositories/Task/ITaskRepository";
+import { TaskStatus } from "../../../domain/enums/TaskStatus";
 
 @injectable()
 export class UpdateStoryUseCase implements IUpdateStoryUseCase {
@@ -41,6 +43,9 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
 
         @inject("INotificationRepository")
         private _notificationRepository: INotificationRepository,
+
+        @inject("ITaskRepository")
+        private _taskRepository: ITaskRepository,
     ) { }
 
     async execute(
@@ -155,6 +160,35 @@ export class UpdateStoryUseCase implements IUpdateStoryUseCase {
 
             updates.status = data.status;
         }
+
+        // A Story can be marked DONE only when all Tasks
+// and Acceptance Criteria are completed.
+if (data.status === StoryStatus.DONE) {
+
+    const tasks = await this._taskRepository.getTasksByStory(storyId);
+
+    if (tasks.length === 0 || tasks.some(
+        (task) => task.status !== TaskStatus.DONE
+    )) {
+        throw new Error(
+            "All Tasks must be completed before marking the Story as DONE."
+        );
+    }
+
+    const acceptanceCriteria =
+        data.acceptanceCriteria ?? story.acceptanceCriteria;
+
+    if (
+        !acceptanceCriteria.length ||
+        acceptanceCriteria.some(
+            (criterion) => !criterion.isCompleted
+        )
+    ) {
+        throw new Error(
+            "All Acceptance Criteria must be completed before marking the Story as DONE."
+        );
+    }
+}
 
         if (data.acceptanceCriteria !== undefined) {
             updates.acceptanceCriteria = data.acceptanceCriteria;

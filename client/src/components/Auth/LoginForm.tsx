@@ -31,6 +31,7 @@ import { setUser } from "../../store/slice/authSlice";
 import { FRONTEND_ROUTES } from "../../constants/frontendRoutes";
 
 import { getOrganization } from "../../services/Organization/organizationService";
+import { isAxiosError, type AxiosError } from "axios";
 
 const LoginForm = () => {
   const navigate = useNavigate();
@@ -116,9 +117,11 @@ const LoginForm = () => {
           navigate(FRONTEND_ROUTES.DASHBOARD, {
             replace: true,
           });
-        } catch (error: any) {
+        } catch (error) {
           // Organization does not exist yet
-          if (error?.response?.status === 404) {
+          if (
+            (error as AxiosError).response?.status === 404
+          ) {
             toast.success("Login successful!");
 
             navigate(
@@ -143,18 +146,17 @@ const LoginForm = () => {
         }
       },
 
-      onError: (error: any) => {
-        console.error(
-          "Login error:",
-          error
-        );
+      onError: (error) => {
+  console.error("Login error:", error);
 
-        const message =
-          error?.response?.data?.message ||
-          "Login failed. Please try again.";
+  const message =
+    isAxiosError(error) &&
+    typeof error.response?.data?.message === "string"
+      ? error.response.data.message
+      : "Login failed. Please try again.";
 
-        toast.error(message);
-      },
+  toast.error(message);
+},
     });
   };
 

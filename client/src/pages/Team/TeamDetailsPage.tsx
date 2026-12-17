@@ -12,6 +12,7 @@ import {
 
 import AddTeamMemberModal from "../../components/modals/Team/AddTeamMemberModal";
 import ChangeTeamLeadModal from "../../components/modals/Team/ChangeTeamLeadModal";
+import { isAxiosError } from "axios";
 
 const TeamDetailsPage = () => {
     const { teamId } = useParams<{ teamId: string }>();
@@ -105,10 +106,12 @@ const TeamDetailsPage = () => {
                     setSelectedMember(null);
                 },
 
-                onError: (error: any) => {
+                onError: (error) => {
                     const message =
-                        error?.response?.data?.message ||
-                        "Failed to remove team member";
+                        isAxiosError(error) &&
+                            typeof error.response?.data?.message === "string"
+                            ? error.response.data.message
+                            : "Failed to remove team member";
 
                     toast.error(message);
                 },

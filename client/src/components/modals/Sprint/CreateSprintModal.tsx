@@ -14,6 +14,7 @@ import {
     createSprintSchema,
     type CreateSprintFormData,
 } from "../../../lib/validations/createSprint.schema";
+import { isAxiosError } from "axios";
 
 interface CreateSprintModalProps {
     isOpen: boolean;
@@ -97,14 +98,15 @@ const CreateSprintModal = ({
                 resetForm();
                 onClose();
             },
-            onError: (error: any) => {
-                const message =
-                    error.response?.data?.message ||
-                    error.message ||
-                    "Failed to create Sprint";
+            onError: (error) => {
+    const message =
+        isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : "Failed to create Sprint";
 
-                toast.error(message);
-            },
+    toast.error(message);
+},
         });
     };
 

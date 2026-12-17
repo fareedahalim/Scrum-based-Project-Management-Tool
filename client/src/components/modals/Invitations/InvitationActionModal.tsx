@@ -14,6 +14,7 @@ import {
 } from "../../../hooks/Invitation/InvitationHooks";
 
 import type { Invitation } from "../../../types/invitationTypes";
+import { isAxiosError } from "axios";
 
 interface InvitationActionModalProps {
   invitation: Invitation;
@@ -41,10 +42,12 @@ const InvitationActionModal = ({
         onClose();
       },
 
-      onError: (error: any) => {
+      onError: (error) => {
         const message =
-          error?.response?.data?.message ||
-          "Failed to resend invitation";
+          isAxiosError(error) &&
+            typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : "Failed to resend invitation";
 
         toast.error(message);
       },
@@ -80,10 +83,12 @@ const InvitationActionModal = ({
         onClose();
       },
 
-      onError: (error: any) => {
+      onError: (error) => {
         const message =
-          error?.response?.data?.message ||
-          "Failed to cancel invitation";
+          isAxiosError(error) &&
+            typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : "Failed to cancel invitation";
 
         toast.error(message);
       },

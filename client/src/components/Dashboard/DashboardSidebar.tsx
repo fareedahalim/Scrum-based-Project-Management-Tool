@@ -8,6 +8,8 @@ import {
   UserPlus,
   Users,
   UsersRound,
+  ClipboardList,
+  Kanban,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -23,6 +25,9 @@ const DashboardSidebar = () => {
   const location = useLocation();
 
   const isAdmin = currentUser?.role === "ADMIN";
+
+  console.log("Current User:", currentUser);
+console.log("Global Role:", currentUser?.role);
 
   const isActive = (path: string) => {
     if (path === FRONTEND_ROUTES.DASHBOARD) {
@@ -59,8 +64,8 @@ const DashboardSidebar = () => {
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
           >
             <Plus size={18} />
-            Create Project          
-            </Link>
+            Create Project
+          </Link>
         </div>
       )}
 
@@ -111,6 +116,25 @@ const DashboardSidebar = () => {
           <FolderKanban size={18} />
           Projects
         </Link>
+
+        <Link
+          to={FRONTEND_ROUTES.MY_TASKS}
+          className={linkClass(FRONTEND_ROUTES.MY_TASKS)}
+        >
+          <ClipboardList size={18} />
+          My Tasks
+        </Link>
+
+        {/* Sprint Board — Members */}
+        {!isAdmin && currentUser?.role === "MEMBER" && (
+          <Link
+            to={FRONTEND_ROUTES.SPRINT_BOARD}
+            className={linkClass(FRONTEND_ROUTES.SPRINT_BOARD)}
+          >
+            <Kanban size={18} />
+            Sprint Board
+          </Link>
+        )}
 
         {/* Members */}
         {!isAdmin && currentUser?.role === "MEMBER" && (

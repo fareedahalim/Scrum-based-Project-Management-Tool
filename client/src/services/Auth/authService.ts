@@ -1,6 +1,5 @@
 import { AxiosInstance } from "../../axios/axios";
 import { API_ROUTES } from "../../constants/apiRoutes";
-import { resetPasswordSchema } from "../../lib/validations/auth.resetPasswordSchema";
 
 //Register//
 export type RegisterPayload = {

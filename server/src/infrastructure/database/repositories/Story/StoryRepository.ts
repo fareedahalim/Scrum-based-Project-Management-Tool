@@ -67,6 +67,7 @@ export class StoryRepository implements IStoryRepository {
     const {
       search,
       status,
+      priority,
       epicId,
       includeArchived = false,
     } = filters;
@@ -91,6 +92,10 @@ export class StoryRepository implements IStoryRepository {
 
     if (status) {
       mongoFilter.status = status;
+    }
+
+    if (priority) {
+      mongoFilter.priority = priority;
     }
 
     if (epicId) {
@@ -361,4 +366,67 @@ export class StoryRepository implements IStoryRepository {
 
     return result.modifiedCount;
   }
+
+  async updateAcceptance(
+    storyId: string,
+    updates: Pick<
+      IStoryEntity,
+      | "acceptanceStatus"
+      | "acceptanceFeedback"
+      | "acceptedBy"
+      | "acceptedAt"
+      | "updatedBy"
+    >
+  ): Promise<IStoryEntity | null> {
+    const doc = await StoryModel.findOneAndUpdate(
+      {
+        _id: storyId,
+        isArchived: false,
+      },
+      {
+        $set: {
+          acceptanceStatus: updates.acceptanceStatus,
+          acceptanceFeedback: updates.acceptanceFeedback,
+          acceptedBy: updates.acceptedBy,
+          acceptedAt: updates.acceptedAt,
+          updatedBy: updates.updatedBy,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    return doc ? StoryMapper.toEntity(doc) : null;
+  }
+
+
+  async updateAcceptanceCriterion(
+    storyId: string,
+    criterionId: string,
+    isCompleted: boolean,
+    updatedBy: string
+  ): Promise<IStoryEntity | null> {
+    const doc = await StoryModel.findOneAndUpdate(
+      {
+        _id: storyId,
+        isArchived: false,
+        "acceptanceCriteria.id": criterionId,
+      },
+      {
+        $set: {
+          "acceptanceCriteria.$.isCompleted": isCompleted,
+          updatedBy,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    return doc ? StoryMapper.toEntity(doc) : null;
+  }
 }
+

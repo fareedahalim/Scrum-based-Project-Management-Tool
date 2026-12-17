@@ -215,3 +215,44 @@ export const MEETING_ERRORS = {
     SCHEDULED_MEETING_ONLY_UPDATED: "Only scheduled meetings can be updated.",
     ONLY_SCHEDULED_MEETINGS_CAN_BE_CANCELLED: "Only scheduled meetings can be cancelled.",
 }
+
+
+export const TASK_ERRORS = {
+    TASK_NOT_FOUND: "Task not found.",
+    TASK_CREATION_FAILED: "Failed to create task.",
+    TASK_FETCH_FAILED: "Failed to fetch task.",
+    TASK_UPDATION_FAILED: "Failed to update task.",
+
+    TASK_TITLE_REQUIRED: "Task title is required.",
+    TASK_DESCRIPTION_REQUIRED: "Task description is required.",
+    TASK_PRIORITY_INVALID: "Invalid task priority.",
+    TASK_ESTIMATED_HOURS_INVALID: "Estimated hours must be greater than zero.",
+
+    STORY_NOT_FOUND: "Story not found.",
+    STORY_ARCHIVED: "Cannot create tasks under an archived story.",
+    STORY_NOT_ASSIGNED_TO_SPRINT: "The story must belong to a sprint before tasks can be created.",
+
+    SPRINT_NOT_FOUND: "Sprint not found.",
+    SPRINT_NOT_ACTIVE: "Tasks can only be created under an active sprint.",
+    SPRINT_PROJECT_MISMATCH: "Sprint does not belong to the story's project.",
+
+    ONLY_DEVELOPER_OR_SCRUM_MASTER_CAN_CREATE_TASK:
+        "Only an assigned Developer or Scrum Master can create tasks.",
+    TASK_ASSIGNMENT_FORBIDDEN:
+        "Only the active Scrum Master can assign tasks.",
+
+    TASK_ASSIGNEE_INVALID:
+        "The selected user must be an active Developer in this project.",
+
+    TASK_ALREADY_COMPLETED:
+        "A completed task cannot be reassigned.",
+
+    TASK_ASSIGNMENT_FAILED:
+        "Unable to assign this task. Please refresh and try again.",
+    TASK_STATUS_INVALID: "Invalid task status.",
+    TASK_STATUS_UPDATE_FORBIDDEN: "You are not allowed to update this task status.",
+    TASK_STATUS_TRANSITION_INVALID: "This task status transition is not allowed.",
+    TASK_REVIEW_FEEDBACK_REQUIRED: "Feedback is required when requesting changes.",
+    TASK_REVIEW_ONLY_SCRUM_MASTER: "Only the Scrum Master can review a submitted task.",
+
+};

@@ -159,7 +159,13 @@ const ScheduleSprintPlanningModal = ({
             [field]: undefined,
         }));
     };
+console.log("Browser timezone:", Intl.DateTimeFormat().resolvedOptions().timeZone);
 
+console.log("Local date:", new Date().toString());
+
+console.log("UTC date:", new Date().toISOString());
+
+console.log("Timezone offset:", new Date().getTimezoneOffset());
     const updateMeetingTime = (
         hour: string,
         minute: string,

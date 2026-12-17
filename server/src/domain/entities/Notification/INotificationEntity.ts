@@ -4,6 +4,8 @@ export enum NotificationType {
     STORY = "STORY",
     MEETING = "MEETING",
     SPRINT = "SPRINT",
+    TASK = "TASK",
+
 }
 
 export interface INotificationEntity {

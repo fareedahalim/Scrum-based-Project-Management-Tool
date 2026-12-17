@@ -1,6 +1,11 @@
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useSelector } from "react-redux";
+import {
+    useEffect,
+    useRef,
+    useState,
+    useMemo,
+    type FormEvent,
+} from "react"; import { useSelector } from "react-redux";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import {
@@ -35,6 +40,11 @@ import type {
     UpdateStoryPayload,
 } from "../../services/Story/storyService";
 
+import { useGetTasksByProject } from "../../hooks/Task/TaskHook";
+import type { Task } from "../../services/Task/taskService";
+import { calculateStoryProgress } from "../../utils/storyProgress";
+import StoryProgressBar from "../../components/Story/StoryProgressBar";
+
 const priorityClasses: Record<StoryPriority, string> = {
     LOW: "bg-slate-100 text-slate-700",
     MEDIUM: "bg-blue-100 text-blue-700",
@@ -46,6 +56,7 @@ const priorityClasses: Record<StoryPriority, string> = {
 const statusClasses: Record<StoryStatus, string> = {
     DRAFT: "border border-amber-200 bg-amber-50 text-amber-800",
     READY: "border border-emerald-200 bg-emerald-50 text-emerald-800",
+    DONE: "border border-blue-200 bg-blue-50 text-blue-800",
 };
 
 
@@ -97,7 +108,7 @@ export default function StoryBacklogPage() {
         (state: RootState) => state.auth.user,
     );
 
-    
+
 
     const {
         data: projectData,
@@ -130,21 +141,28 @@ export default function StoryBacklogPage() {
         error: storiesError,
         refetch: refetchStories,
     } = useGetStoriesByProject(projectId, {
-    includeArchived: true,
-    page: 1,
-    limit: 100,
-});
+        includeArchived: true,
+        page: 1,
+        limit: 100,
+    });
+
+    const {
+        data: projectTasks,
+        isLoading: isTasksLoading,
+        isError: isTasksError,
+        refetch: refetchTasks,
+    } = useGetTasksByProject(projectId);
 
     const createStoryMutation = useCreateStory(projectId);
     const updateStoryMutation = useUpdateStory(projectId);
     const archiveStoryMutation = useArchiveStory(projectId);
 
-   const [search, setSearch] = useState("");
-const [includeArchived, setIncludeArchived] = useState(false);
+    const [search, setSearch] = useState("");
+    const [includeArchived] = useState(false);
 
-const [statusFilter, setStatusFilter] = useState<
-    "ALL" | StoryStatus
->("ALL");
+    const [statusFilter, setStatusFilter] = useState<
+        "ALL" | StoryStatus
+    >("ALL");
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingStory, setEditingStory] = useState<Story | null>(null);
@@ -166,13 +184,33 @@ const [statusFilter, setStatusFilter] = useState<
     const [pageMessage, setPageMessage] = useState("");
 
     const members = projectMembersData?.members ?? [];
+
     const epicList = epics ?? [];
-const allStories = stories?.stories ?? [];
-const pagination = stories?.pagination;
+
+    const allStories = stories?.stories ?? [];
+
+    const tasksByStory = useMemo(() => {
+        const grouped = new Map<string, Task[]>();
+
+        (projectTasks ?? []).forEach((task) => {
+            const storyId = String(task.storyId);
+            const existingTasks = grouped.get(storyId);
+
+            if (existingTasks) {
+                existingTasks.push(task);
+            } else {
+                grouped.set(storyId, [task]);
+            }
+        });
+
+        return grouped;
+    }, [projectTasks]);
+
+    
     const selectedStory = storyIdFromUrl
         ? allStories.find(
-              (story) => story._id === storyIdFromUrl,
-          )
+            (story) => story._id === storyIdFromUrl,
+        )
         : undefined;
 
     const currentUserId = currentUser
@@ -206,46 +244,46 @@ const pagination = stories?.pagination;
 
     // When a storyId is present, display only that story.
     // Otherwise, apply the regular epic, archive, and search filters.
-   const visibleStories = allStories.filter((story) => {
-    // If a specific story is selected, show only that story.
-    if (storyIdFromUrl) {
-        return story._id === storyIdFromUrl;
-    }
+    const visibleStories = allStories.filter((story) => {
+        // If a specific story is selected, show only that story.
+        if (storyIdFromUrl) {
+            return story._id === storyIdFromUrl;
+        }
 
-    const storyEpicId = String(story.epicId);
+        const storyEpicId = String(story.epicId);
 
-    // Filter by epic.
-    if (epicIdFromUrl && storyEpicId !== epicIdFromUrl) {
-        return false;
-    }
+        // Filter by epic.
+        if (epicIdFromUrl && storyEpicId !== epicIdFromUrl) {
+            return false;
+        }
 
-    // Hide archived stories unless the user enables them.
-    if (!includeArchived && story.isArchived) {
-        return false;
-    }
+        // Hide archived stories unless the user enables them.
+        if (!includeArchived && story.isArchived) {
+            return false;
+        }
 
-    // Filter by story status: ALL, DRAFT, or READY.
-    if (statusFilter !== "ALL" && story.status !== statusFilter) {
-        return false;
-    }
+        // Filter by story status: ALL, DRAFT, or READY.
+        if (statusFilter !== "ALL" && story.status !== statusFilter) {
+            return false;
+        }
 
-    // Search by title, key, description, epic ID, or label.
-    const query = search.trim().toLowerCase();
+        // Search by title, key, description, epic ID, or label.
+        const query = search.trim().toLowerCase();
 
-    if (!query) {
-        return true;
-    }
+        if (!query) {
+            return true;
+        }
 
-    return (
-        story.title.toLowerCase().includes(query) ||
-        story.key.toLowerCase().includes(query) ||
-        story.description.toLowerCase().includes(query) ||
-        storyEpicId.toLowerCase().includes(query) ||
-        story.labels.some((label) =>
-            label.toLowerCase().includes(query),
-        )
-    );
-});
+        return (
+            story.title.toLowerCase().includes(query) ||
+            story.key.toLowerCase().includes(query) ||
+            story.description.toLowerCase().includes(query) ||
+            storyEpicId.toLowerCase().includes(query) ||
+            story.labels.some((label) =>
+                label.toLowerCase().includes(query),
+            )
+        );
+    });
 
     const readyStories = activeStories.filter(
         (story) => story.status === "READY",
@@ -270,6 +308,8 @@ const pagination = stories?.pagination;
             refetchMembers(),
             refetchEpics(),
             refetchStories(),
+            refetchTasks(),
+
         ]);
     };
 
@@ -701,41 +741,41 @@ const pagination = stories?.pagination;
                 </div>
             </div>
 
-            
-{/* Search and filters — show only when viewing all stories */}
-{!storyIdFromUrl && (
-    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search stories by title, key, or label..."
-            aria-label="Search stories"
-            className={`${inputClasses} sm:max-w-md`}
-        />
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <select
-                value={epicIdFromUrl}
-                onChange={(event) =>
-                    handleEpicFilterChange(event.target.value)
-                }
-                aria-label="Filter stories by epic"
-                className={`${inputClasses} sm:min-w-64 sm:w-auto`}
-            >
-                <option value="">All epics</option>
+            {/* Search and filters — show only when viewing all stories */}
+            {!storyIdFromUrl && (
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                    <input
+                        type="search"
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                        placeholder="Search stories by title, key, or label..."
+                        aria-label="Search stories"
+                        className={`${inputClasses} sm:max-w-md`}
+                    />
 
-                {epicList.map((epic) => (
-                    <option
-                        key={epic._id}
-                        value={String(epic._id)}
-                    >
-                        {epic.key} — {epic.name}
-                    </option>
-                ))}
-            </select>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <select
+                            value={epicIdFromUrl}
+                            onChange={(event) =>
+                                handleEpicFilterChange(event.target.value)
+                            }
+                            aria-label="Filter stories by epic"
+                            className={`${inputClasses} sm:min-w-64 sm:w-auto`}
+                        >
+                            <option value="">All epics</option>
 
-            {/* <label className="flex shrink-0 items-center gap-2 text-sm text-slate-600">
+                            {epicList.map((epic) => (
+                                <option
+                                    key={epic._id}
+                                    value={String(epic._id)}
+                                >
+                                    {epic.key} — {epic.name}
+                                </option>
+                            ))}
+                        </select>
+
+                        {/* <label className="flex shrink-0 items-center gap-2 text-sm text-slate-600">
                 <input
                     type="checkbox"
                     checked={includeArchived}
@@ -746,23 +786,24 @@ const pagination = stories?.pagination;
                 />
                 Show archived
             </label> */}
-            <select
-    value={statusFilter}
-    onChange={(event) =>
-        setStatusFilter(
-            event.target.value as "ALL" | StoryStatus,
-        )
-    }
-    aria-label="Filter stories by status"
-    className={`${inputClasses} sm:w-auto`}
->
-    <option value="ALL">All statuses</option>
-    <option value="DRAFT">Draft stories</option>
-    <option value="READY">Ready stories</option>
-</select>
-        </div>
-    </div>
-)}
+                        <select
+                            value={statusFilter}
+                            onChange={(event) =>
+                                setStatusFilter(
+                                    event.target.value as "ALL" | StoryStatus,
+                                )
+                            }
+                            aria-label="Filter stories by status"
+                            className={`${inputClasses} sm:w-auto`}
+                        >
+                            <option value="ALL">All statuses</option>
+                            <option value="DRAFT">Draft stories</option>
+                            <option value="READY">Ready stories</option>
+                            <option value="DONE">Completed stories</option>
+                        </select>
+                    </div>
+                </div>
+            )}
 
 
             {/* Show an error if the requested story is unavailable */}
@@ -784,22 +825,22 @@ const pagination = stories?.pagination;
                         {storyIdFromUrl
                             ? "Story not available"
                             : search.trim()
-                              ? "No matching stories"
-                              : epicIdFromUrl
-                                ? "No stories for this epic"
-                                : includeArchived
-                                  ? "No stories found"
-                                  : "No active stories yet"}
+                                ? "No matching stories"
+                                : epicIdFromUrl
+                                    ? "No stories for this epic"
+                                    : includeArchived
+                                        ? "No stories found"
+                                        : "No active stories yet"}
                     </h2>
 
                     <p className="mt-2 text-sm text-slate-500">
                         {storyIdFromUrl
                             ? "Check that the story belongs to this project and is available."
                             : search.trim()
-                              ? "Try another search term."
-                              : epicIdFromUrl
-                                ? "Choose another epic or select All epics to view other stories."
-                                : "Stories created for this project will appear here."}
+                                ? "Try another search term."
+                                : epicIdFromUrl
+                                    ? "Choose another epic or select All epics to view other stories."
+                                    : "Stories created for this project will appear here."}
                     </p>
 
                     {canManageStories &&
@@ -854,6 +895,33 @@ const pagination = stories?.pagination;
                                             {story.description}
                                         </p>
 
+                                        <div className="mt-4 max-w-md">
+                                            {isTasksLoading ? (
+                                                <p className="text-xs text-slate-500">
+                                                    Loading story progress...
+                                                </p>
+                                            ) : isTasksError ? (
+                                                <div className="text-xs text-red-600">
+                                                    <p>Unable to load story progress.</p>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => refetchTasks()}
+                                                        className="mt-1 underline"
+                                                    >
+                                                        Retry
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <StoryProgressBar
+                                                    progress={calculateStoryProgress(
+                                                        tasksByStory.get(String(story._id)) ?? [],
+                                                    )}
+                                                    showBreakdown={true}
+                                                />
+                                            )}
+                                        </div>
+
                                         {story.labels.length > 0 && (
                                             <div className="mt-2 flex flex-wrap gap-1.5">
                                                 {story.labels.map((label) => (
@@ -883,48 +951,51 @@ const pagination = stories?.pagination;
                                         )}
                                     </td>
 
-                                    
-<td className="px-5 py-4">
-    {(() => {
-        const epic = epicList.find(
-            (item) => String(item._id) === String(story.epicId),
-        );
 
-        return epic ? (
-            <div>
-                <p className="font-medium text-slate-800">
-                    {epic.name}
-                </p>
-                <p className="mt-1 text-xs text-slate-500">
-                    {epic.key}
-                </p>
-            </div>
-        ) : (
-            <span className="text-xs text-slate-500">
-                Epic unavailable
-            </span>
-        );
-    })()}
-</td>
+                                    <td className="px-5 py-4">
+                                        {(() => {
+                                            const epic = epicList.find(
+                                                (item) => String(item._id) === String(story.epicId),
+                                            );
+
+                                            return epic ? (
+                                                <div>
+                                                    <p className="font-medium text-slate-800">
+                                                        {epic.name}
+                                                    </p>
+                                                    <p className="mt-1 text-xs text-slate-500">
+                                                        {epic.key}
+                                                    </p>
+                                                </div>
+                                            ) : (
+                                                <span className="text-xs text-slate-500">
+                                                    Epic unavailable
+                                                </span>
+                                            );
+                                        })()}
+                                    </td>
 
 
-                                    
-<td className="px-5 py-4">
-    <span
-        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[story.status]}`}
-    >
-        <span
-            className={`h-1.5 w-1.5 rounded-full ${
-                story.status === "READY"
-                    ? "bg-emerald-600"
-                    : "bg-amber-500"
-            }`}
-        />
-        {story.status === "READY"
-            ? "Ready for development"
-            : "Draft"}
-    </span>
-</td>
+
+                                    <td className="px-5 py-4">
+                                        <span
+                                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[story.status]}`}
+                                        >
+                                            <span
+                                                className={`h-1.5 w-1.5 rounded-full ${story.status === "READY"
+                                                        ? "bg-emerald-600"
+                                                        : story.status === "DONE"
+                                                            ? "bg-blue-600"
+                                                            : "bg-amber-500"
+                                                    }`}
+                                            />
+                                            {story.status === "READY"
+                                                ? "Ready for development"
+                                                : story.status === "DONE"
+                                                    ? "Completed"
+                                                    : "Draft"}
+                                        </span>
+                                    </td>
 
 
                                     <td className="px-5 py-4">
@@ -1187,38 +1258,38 @@ const pagination = stories?.pagination;
                                     </select>
                                 </div>
 
-                                
-<div>
-    <label htmlFor="story-status" className={labelClasses}>
-        Status
-    </label>
 
-    {editingStory ? (
-        <select
-            id="story-status"
-            value={status}
-            onChange={(event) => {
-                setStatus(event.target.value as StoryStatus);
-                setFormError("");
-            }}
-            className={inputClasses}
-        >
-            <option value="DRAFT">Draft</option>
-            <option value="READY">Ready</option>
-        </select>
-    ) : (
-        <div>
-            <div className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-700">
-                Draft
-            </div>
+                                <div>
+                                    <label htmlFor="story-status" className={labelClasses}>
+                                        Status
+                                    </label>
 
-            <p className="mt-1 text-xs text-slate-500">
-                New stories always start as Draft. Complete the story
-                and its Definition of Ready checks before marking it Ready.
-            </p>
-        </div>
-    )}
-</div>
+                                    {editingStory ? (
+                                        <select
+                                            id="story-status"
+                                            value={status}
+                                            onChange={(event) => {
+                                                setStatus(event.target.value as StoryStatus);
+                                                setFormError("");
+                                            }}
+                                            className={inputClasses}
+                                        >
+                                            <option value="DRAFT">Draft</option>
+                                            <option value="READY">Ready</option>
+                                        </select>
+                                    ) : (
+                                        <div>
+                                            <div className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-700">
+                                                Draft
+                                            </div>
+
+                                            <p className="mt-1 text-xs text-slate-500">
+                                                New stories always start as Draft. Complete the story
+                                                and its Definition of Ready checks before marking it Ready.
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
 
                             </div>
 
@@ -1337,8 +1408,8 @@ const pagination = stories?.pagination;
                                     {isSaving
                                         ? "Saving..."
                                         : editingStory
-                                          ? "Save Changes"
-                                          : "Create Story"}
+                                            ? "Save Changes"
+                                            : "Create Story"}
                                 </button>
                             </div>
                         </form>

@@ -1,4 +1,4 @@
-import { Users, UserRound, Mail, CalendarDays } from "lucide-react";
+import { Users, UserRound, Mail} from "lucide-react";
 import { useGetMyTeam } from "../../hooks/Team/TeamHook";
 
 const MyTeamPage = () => {

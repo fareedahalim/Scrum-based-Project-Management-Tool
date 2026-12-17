@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Building2, Globe, Pencil, X } from "lucide-react";
-
+import { Building2, Globe, Pencil } from "lucide-react";
 import type { Organization } from "../../services/Organization/organizationService";
 import EditOrganizationModal from "../modals/Dashboard/EditOrganizationModal";
 

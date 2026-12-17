@@ -40,6 +40,7 @@ import type {
 } from "../../services/Project/projectMemberService";
 import { useGetSprintsByProject } from "../../hooks/Sprint/sprintHooks";
 import CreateSprintModal from "../../components/modals/Sprint/CreateSprintModal";
+import WorkItemPriorityOverview from "../../components/Project/WorkItemPriorityOverview";
 
 const statusStyles: Record<ProjectStatus, string> = {
     PLANNING: "bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200",
@@ -208,8 +209,7 @@ const ProjectDetailsPage = () => {
     // Backlog access is available to all project roles.
     // Only the Product Owner can manage backlog items.
     const canViewBacklog = isAdmin || Boolean(currentScrumRole);
-    const canManageEpics = isProductOwner;
-    const canManageStories = isProductOwner;
+
 
     // These modules are not linked until their frontend routes/pages exist.
     // Do not display links to unimplemented modules.
@@ -568,28 +568,32 @@ const ProjectDetailsPage = () => {
                                     </p>
 
                                     {/* Project actions: Admin only */}
-                                    {isAdmin && project.status === "PLANNING" && (
+                                    {(canEditProjectNow || canArchiveProjectNow) && (
                                         <div className="mt-6 flex flex-wrap gap-3">
-                                            <button
-                                                type="button"
-                                                onClick={() => navigate(`/projects/${projectId}/edit`)}
-                                                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100"
-                                            >
-                                                <Pencil size={16} />
-                                                Edit Project
-                                            </button>
+                                            {canEditProjectNow && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => navigate(`/projects/${projectId}/edit`)}
+                                                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+                                                >
+                                                    <Pencil size={16} />
+                                                    Edit Project
+                                                </button>
+                                            )}
 
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    setArchiveError("");
-                                                    setIsArchiveModalOpen(true);
-                                                }}
-                                                className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:border-amber-300 hover:bg-amber-100"
-                                            >
-                                                <Archive size={16} />
-                                                Archive Project
-                                            </button>
+                                            {canArchiveProjectNow && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setArchiveError("");
+                                                        setIsArchiveModalOpen(true);
+                                                    }}
+                                                    className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:border-amber-300 hover:bg-amber-100"
+                                                >
+                                                    <Archive size={16} />
+                                                    Archive Project
+                                                </button>
+                                            )}
                                         </div>
                                     )}
                                 </div>
@@ -748,7 +752,7 @@ const ProjectDetailsPage = () => {
                             </div>
                         </div>
                     </section>
-
+                    <WorkItemPriorityOverview projectId={projectId} />
                     {/* Project Sprints */}
                     <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 lg:col-span-3">
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -899,7 +903,7 @@ const ProjectDetailsPage = () => {
                             </div>
                         </div>
 
-                        {isAdmin && project.status !== "ARCHIVED" && (
+                        {canManageMembersNow && (
                             <button
                                 type="button"
                                 onClick={() => {

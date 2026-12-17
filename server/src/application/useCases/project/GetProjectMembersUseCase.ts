@@ -43,7 +43,7 @@ private readonly _teamRepository: ITeamRepository,
             throw new Error(PROJECT_ERRORS.PROJECT_NOT_FOUND);
         }
  
-        const team = await this._teamRepository.findById(project.teamId);
+        // const team = await this._teamRepository.findById(project.teamId);
 
         const [projectMemberships, teamMemberships] = await Promise.all([
             this._projectMemberRepository.getMembersByProject(projectId),

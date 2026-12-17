@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import type { RootState } from "../store/store";
 import { FRONTEND_ROUTES } from "../constants/frontendRoutes";
 import { useGetOrganization } from "../hooks/Organization/OrganizationHooks";
+import { isAxiosError } from "axios";
 
 const PublicRoute = () => {
   const accessToken = useSelector(
@@ -24,7 +25,9 @@ const PublicRoute = () => {
   }
 
   if (organizationQuery.isError) {
-    const status = (organizationQuery.error as any)?.response?.status;
+const status = isAxiosError(organizationQuery.error)
+  ? organizationQuery.error.response?.status
+  : undefined;
 
     if (status === 404) {
       return (

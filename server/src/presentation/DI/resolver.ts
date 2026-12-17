@@ -12,6 +12,7 @@ import { EpicController } from "../controllers/epic/EpicController";
 import { NotificationController } from "../controllers/notification/NotificationController";
 import { SprintPlanningMeetingController } from "../controllers/meeting/sprintPlanningMeetingController";
 import { SprintController } from "../controllers/sprint/sprintController";
+import { TaskController } from "../controllers/task/TaskController";
 ContainerSetup.registerAll();
 
 export const authController = container.resolve(AuthController);
@@ -26,3 +27,4 @@ export const epicController = container.resolve(EpicController);
 export const notificationController = container.resolve(NotificationController);
 export const sprintPlanningMeetingController = container.resolve(SprintPlanningMeetingController);
 export const sprintController = container.resolve(SprintController);
+export const taskController = container.resolve(TaskController);

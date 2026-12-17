@@ -18,6 +18,7 @@ import {
     removeStoryFromSprintSchema,
     startSprintSchema,
     completeSprintSchema,
+    getSprintReportSchema,
 } from "../../validation/sprint.validation";
 
 import { ProjectScrumRole } from "../../../domain/enums/ProjectScrumRole";
@@ -107,6 +108,15 @@ router.patch(
     sprintController.completeSprint
 );
 
+
+// Get Sprint Report — Active project members
+router.get(
+    ROUTES.SPRINT.GET_SPRINT_REPORT,
+    authMiddleware.authenticate,
+    validateRequest(getSprintReportSchema),
+    authMiddleware.authorizeProjectAccess,
+    sprintController.getSprintReport
+);
 // Get Sprint by ID — Active project members
 router.get(
     ROUTES.SPRINT.GET_SPRINT_BY_ID,

@@ -1,5 +1,3 @@
-import DashboardSidebar from "../../components/Dashboard/DashboardSidebar";
-import DashboardHeader from "../../components/Dashboard/DashboardHeader";
 import WelcomeSection from "../../components/Dashboard/WelcomeSection";
 import QuickActions from "../../components/Dashboard/QuickActions";
 import StatsGrid from "../../components/Dashboard/StatsGrid";
@@ -24,7 +22,6 @@ const DashboardPage = () => {
     } = useGetOrganization();
 
     const organization = organizationResponse?.data;
-    const firstName = user?.firstName || "User";
     if (isLoading) {
     return (
       <div className="flex min-h-64 items-center justify-center">

@@ -86,6 +86,25 @@ router.patch(
     storyController.archiveStory
 );
 
+// Accept / Reject Story — Product Owner only
 
+router.patch(
+    ROUTES.STORY.UPDATE_STORY_ACCEPTANCE,
+    authMiddleware.authenticate,
+    authMiddleware.authorizeProjectRole(
+        ProjectScrumRole.PRODUCT_OWNER
+    ),
+    storyController.updateStoryAcceptance
+);
+
+
+router.patch(
+    ROUTES.STORY.UPDATE_STORY_ACCEPTANCE_Criterion,
+    authMiddleware.authenticate,
+    authMiddleware.authorizeProjectRole(
+        ProjectScrumRole.PRODUCT_OWNER
+    ),
+    storyController.updateAcceptanceCriterion
+);
 
 export default router;

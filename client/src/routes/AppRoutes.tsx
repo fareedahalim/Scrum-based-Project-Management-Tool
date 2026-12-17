@@ -38,6 +38,9 @@ import MeetingDetailsPage from "../pages/Meeting/MeetingDetailsPage";
 import SprintPlanningMeetingsPage from "../pages/Meeting/SprintPlanningMeetingsPage";
 import SprintsPage from "../pages/Sprint/SprintPage";
 import SprintDetailsPage from "../pages/Sprint/SprintDetailsPage";
+import MyTasksPage from "../pages/Task/MyTasksPage";
+import SprintBoardPage from "../pages/Sprint/SprintBoardPage";
+import SprintReportPage from "../pages/Sprint/SprintReportPage";
 // import GuestRoute from "./GuestRoute";
 
 const AppRoutes = () => {
@@ -104,6 +107,16 @@ const AppRoutes = () => {
             />
 
             <Route
+              path={FRONTEND_ROUTES.MY_TASKS}
+              element={<MyTasksPage />}
+            />
+
+            <Route
+              path={FRONTEND_ROUTES.SPRINT_BOARD}
+              element={<SprintBoardPage />}
+            />
+
+            <Route
               path={FRONTEND_ROUTES.MEETING_DETAILS}
               element={<MeetingDetailsPage />}
             />
@@ -148,6 +161,11 @@ const AppRoutes = () => {
             <Route
               path={FRONTEND_ROUTES.SPRINT_DETAILS}
               element={<SprintDetailsPage />}
+            />
+
+            <Route
+              path={FRONTEND_ROUTES.SPRINT_REPORT}
+              element={<SprintReportPage />}
             />
 
             <Route

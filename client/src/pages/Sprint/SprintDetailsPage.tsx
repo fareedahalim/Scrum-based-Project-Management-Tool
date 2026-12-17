@@ -9,6 +9,7 @@ import {
     Target,
     UserRound,
     Clock3,
+    BarChart3,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -21,9 +22,9 @@ import {
     useCompleteSprint,
 } from "../../hooks/Sprint/sprintHooks";
 
-
 import type { Sprint } from "../../types/sprintTypes";
 import { useGetProjectMembers } from "../../hooks/Project/ProjectMemberHook";
+import axios from "axios";
 
 const getStatusStyle = (status: Sprint["status"]) => {
     switch (status) {
@@ -54,9 +55,17 @@ const SprintDetailsPage = () => {
         sprintId: string;
     }>();
 
-    const user = useSelector(
+    const currentUser = useSelector(
         (state: RootState) => state.auth.user
     );
+
+    const currentUserId = currentUser
+        ? "id" in currentUser
+            ? String(currentUser.id)
+            : "_id" in currentUser
+                ? String(currentUser._id)
+                : ""
+        : "";
 
     const [showConfirmation, setShowConfirmation] = useState(false);
 
@@ -67,9 +76,7 @@ const SprintDetailsPage = () => {
         refetch,
     } = useGetSprintById(projectId ?? "", sprintId ?? "");
 
-    const {
-        data: projectMembers,
-    } = useGetProjectMembers(projectId ?? "");
+    const { data: projectMembers } = useGetProjectMembers(projectId ?? "");
 
     const startSprintMutation = useStartSprint(
         projectId ?? "",
@@ -81,9 +88,9 @@ const SprintDetailsPage = () => {
         sprintId ?? ""
     );
 
-   const currentMember = projectMembers?.members.find(
-    (member) => member.userId === (user as any)?.id
-);
+    const currentMember = projectMembers?.members.find(
+        (member) => member.userId === currentUserId
+    );
 
     const canManageSprint =
         currentMember?.status === "ACTIVE" &&
@@ -91,26 +98,37 @@ const SprintDetailsPage = () => {
 
     const isStarting = startSprintMutation.isPending;
     const isCompleting = completeSprintMutation.isPending;
-console.log("Logged in user:", user);
-console.log("Project members:", projectMembers);
-console.log("Current member:", currentMember);
-console.log("Can manage sprint:", canManageSprint);
-    const handleConfirmAction = async () => {
-        try {
-            if (sprint?.status === "PLANNED") {
-                await startSprintMutation.mutateAsync();
-                toast.success("Sprint started successfully.");
-            } else if (sprint?.status === "ACTIVE") {
-                await completeSprintMutation.mutateAsync();
-                toast.success("Sprint completed successfully.");
-            }
 
-            setShowConfirmation(false);
-        } catch (error) {
-            console.error("Sprint lifecycle action failed:", error);
-            toast.error("Failed to update Sprint. Please try again.");
+   
+const handleConfirmAction = async () => {
+    try {
+        if (sprint?.status === "PLANNED") {
+            await startSprintMutation.mutateAsync();
+            toast.success("Sprint started successfully.");
+        } else if (sprint?.status === "ACTIVE") {
+            await completeSprintMutation.mutateAsync();
+            toast.success("Sprint completed successfully.");
         }
-    };
+
+        setShowConfirmation(false);
+
+    } catch (error: unknown) {
+        console.error("Sprint lifecycle action failed:", error);
+
+        let message = "Failed to update Sprint. Please try again.";
+
+        if (axios.isAxiosError(error)) {
+            message =
+                error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||
+                message;
+        }
+
+        toast.error(message);
+    }
+};
+
 
     if (!projectId || !sprintId) {
         return (
@@ -146,15 +164,6 @@ console.log("Can manage sprint:", canManageSprint);
                     >
                         Try Again
                     </button>
-
-                    <div>
-                        <Link
-                            to={`/projects/${projectId}/sprints`}
-                            className="mt-4 inline-block text-sm text-gray-500 hover:text-indigo-600"
-                        >
-                            Back to Sprints
-                        </Link>
-                    </div>
                 </div>
             </div>
         );
@@ -166,14 +175,24 @@ console.log("Can manage sprint:", canManageSprint);
         <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
             <div className="mx-auto max-w-5xl">
 
-                {/* Back Navigation */}
-                <Link
-                    to={`/projects/${projectId}/sprints`}
-                    className="mb-6 inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-indigo-600"
-                >
-                    <ArrowLeft size={16} />
-                    Back to Sprints
-                </Link>
+                {/* Back Navigation + Sprint Report */}
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <Link
+                        to={`/projects/${projectId}/sprints`}
+                        className="inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-indigo-600"
+                    >
+                        <ArrowLeft size={16} />
+                        Back to Sprints
+                    </Link>
+
+                    <Link
+                        to={`/projects/${projectId}/sprints/${sprintId}/report`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                    >
+                        <BarChart3 size={17} />
+                        View Sprint Report
+                    </Link>
+                </div>
 
                 {/* Sprint Header */}
                 <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6">
@@ -244,18 +263,14 @@ console.log("Can manage sprint:", canManageSprint);
 
                         <div className="space-y-5">
                             <div>
-                                <p className="text-xs text-gray-500">
-                                    Start Date
-                                </p>
+                                <p className="text-xs text-gray-500">Start Date</p>
                                 <p className="mt-1 text-sm font-medium text-gray-900">
                                     {formatDate(sprint.startDate)}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs text-gray-500">
-                                    End Date
-                                </p>
+                                <p className="text-xs text-gray-500">End Date</p>
                                 <p className="mt-1 text-sm font-medium text-gray-900">
                                     {formatDate(sprint.endDate)}
                                 </p>
@@ -285,21 +300,19 @@ console.log("Can manage sprint:", canManageSprint);
                     </div>
 
                     {/* Created By */}
-                    <div className="rounded-xl border border-gray-200 bg-white p-6">
-                        <div className="mb-5 flex items-center gap-3">
-                            <div className="rounded-lg bg-green-50 p-2 text-green-600">
-                                <UserRound size={19} />
-                            </div>
+                   {/* Created By */}
+{/* <div className="rounded-xl border border-gray-200 bg-white p-6">
+    <h3 className="mb-3 text-sm font-semibold text-gray-500">
+        Created By
+    </h3>
 
-                            <h2 className="font-semibold text-gray-900">
-                                Created By
-                            </h2>
-                        </div>
-
-                        <p className="break-all text-sm font-medium text-gray-900">
-                            {sprint.createdBy}
-                        </p>
-                    </div>
+    <p className="text-sm font-medium text-gray-900">
+        {sprint.createdBy &&
+        typeof sprint.createdBy === "object"
+            ? `${sprint.createdBy.firstName} ${sprint.createdBy.lastName}`
+            : "Unknown"}
+    </p>
+</div> */}
 
                     {/* Created At */}
                     <div className="rounded-xl border border-gray-200 bg-white p-6">
@@ -339,8 +352,8 @@ console.log("Can manage sprint:", canManageSprint);
 
                         <p className="mt-3 text-sm leading-6 text-gray-600">
                             {sprint.status === "PLANNED"
-  ? "Are you sure you want to start this Sprint? Its status will change to ACTIVE."
-  : "Are you sure you want to complete this Sprint? DONE Stories will remain assigned to this Sprint. All unfinished non-archived Stories will return to the Product Backlog."}
+                                ? "Are you sure you want to start this Sprint? Its status will change to ACTIVE."
+                                : "Are you sure you want to complete this Sprint? DONE Stories will remain assigned to this Sprint. All unfinished non-archived Stories will return to the Product Backlog."}
                         </p>
 
                         <div className="mt-6 flex justify-end gap-3">
@@ -357,9 +370,7 @@ console.log("Can manage sprint:", canManageSprint);
                                 disabled={isActionLoading}
                                 className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                {isActionLoading
-                                    ? "Please wait..."
-                                    : "Confirm"}
+                                {isActionLoading ? "Please wait..." : "Confirm"}
                             </button>
                         </div>
                     </div>

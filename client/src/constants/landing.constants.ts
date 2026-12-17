@@ -12,7 +12,6 @@ import {
 import type {
   Faq,
   Feature,
-  NavLink,
   Role,
   Screenshot,
   Step,

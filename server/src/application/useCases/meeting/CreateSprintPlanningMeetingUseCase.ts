@@ -15,6 +15,7 @@ import { INotificationRepository } from "../../../domain/interfaces/repositories
 import { ISocketService } from "../../../domain/interfaces/services/ISocketService";
 import { NotificationEventType } from "../../../domain/enums/NotifictionEventType";
 import { NotificationType } from "../../../domain/entities/Notification/INotificationEntity";
+import { AppError } from "../../../shared/errors/AppError";
 
 @injectable()
 export class CreateSprintPlanningMeetingUseCase implements ICreateSprintPlanningUseCase {
@@ -77,7 +78,24 @@ export class CreateSprintPlanningMeetingUseCase implements ICreateSprintPlanning
                 throw new Error(STORY_ERRORS.ONLY_ACTIVE_READY_STORY_SELECTED);
             }
         }
+        const meetingDateString = new Date(dto.meetingDate)
+            .toISOString()
+            .slice(0, 10);
 
+        const todayString = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }).format(new Date());
+
+        if (Number.isNaN(new Date(dto.meetingDate).getTime())) {
+            throw new AppError("Invalid meeting date", 400);
+        }
+
+        if (meetingDateString < todayString) {
+            throw new AppError("Meeting date cannot be in the past", 400);
+        }
         // 4. Prepare meeting entity
         const meeting: ISprintPlanningMeetingEntity = {
             projectId: dto.projectId,

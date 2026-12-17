@@ -5,6 +5,7 @@ import type { Organization } from "../../../services/Organization/organizationSe
 import { organizationSchema, type OrganizationFormData } from "../../../lib/validations/organization.schema";
 import { useUpdateOrganization } from "../../../hooks/Organization/OrganizationHooks";
 import toast from "react-hot-toast";
+import axios from "axios";
 
 
 interface EditOrganizationModalProps {
@@ -45,13 +46,13 @@ const EditOrganizationModal = ({
       onClose();
     },
 
-    onError: (error: any) => {
-      const message =
-        error?.response?.data?.message ||
-        "Failed to update organization";
+    onError: (error: unknown) => {
+  const message = axios.isAxiosError(error)
+    ? error.response?.data?.message || "Failed to update organization"
+    : "Failed to update organization";
 
-      toast.error(message);
-    },
+  toast.error(message);
+},
   });
 };
 

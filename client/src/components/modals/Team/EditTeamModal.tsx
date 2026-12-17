@@ -5,6 +5,7 @@ import {
     useUpdateTeam,
 } from "../../../hooks/Team/TeamHook";
 import type { UpdateTeamPayload } from "../../../services/Team/teamService";
+import { isAxiosError } from "axios";
 
 interface EditTeamModalProps {
     isOpen: boolean;
@@ -60,12 +61,15 @@ const EditTeamModal = ({
                     toast.success("Team updated successfully");
                     onClose();
                 },
-                onError: (error: any) => {
-                    toast.error(
-                        error?.response?.data?.message ||
-                        "Failed to update team"
-                    );
-                },
+                onError: (error) => {
+    const message =
+        isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : "Failed to update team";
+
+    toast.error(message);
+},
             }
         );
     };

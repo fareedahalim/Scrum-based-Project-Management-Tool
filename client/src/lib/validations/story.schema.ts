@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-const allowedStoryPoints = [1, 2, 3, 5, 8, 13, 21] as const;
 
 export const createStorySchema = z.object({
     title: z

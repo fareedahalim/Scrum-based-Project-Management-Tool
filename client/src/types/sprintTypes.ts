@@ -14,7 +14,11 @@ export interface Sprint {
     endDate: string;
     capacity: number;
     status: SprintStatus;
-    createdBy: string;
+    createdBy: {
+    _id: string;
+    firstName: string;
+    lastName: string;
+};
     createdAt: string;
     updatedAt: string;
 }

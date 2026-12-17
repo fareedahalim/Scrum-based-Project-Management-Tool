@@ -4,8 +4,19 @@ import { API_ROUTES } from "../../constants/apiRoutes";
 
 export type StoryPriority = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
 
-export type StoryStatus = "DRAFT" | "READY";
+export type StoryStatus = "DRAFT" | "READY" | "DONE";
 
+export type StoryAcceptanceStatus =
+    | "PENDING"
+    | "ACCEPTED"
+    | "REJECTED";
+
+export type StoryAcceptanceDecision = "ACCEPT" | "REJECT";
+
+export interface StoryAcceptancePayload {
+    decision: StoryAcceptanceDecision;
+    feedback?: string;
+}
 
 export interface StoryPagination {
     page: number;
@@ -24,6 +35,7 @@ export interface PaginatedStories {
 export interface GetStoriesFilters {
     search?: string;
     status?: StoryStatus;
+    priority?: StoryPriority;
     epicId?: string;
     includeArchived?: boolean;
     page?: number;
@@ -48,6 +60,12 @@ export interface Story {
     storyPoints: number | null;
     status: StoryStatus;
     acceptanceCriteria: AcceptanceCriterion[];
+
+    acceptanceStatus: StoryAcceptanceStatus;
+    acceptanceFeedback: string | null;
+    acceptedBy: string | null;
+    acceptedAt: string | null;
+
     labels: string[];
     isArchived: boolean;
     archivedAt: string | null;
@@ -77,6 +95,9 @@ export interface UpdateStoryPayload {
     labels?: string[];
 }
 
+export interface UpdateAcceptanceCriterionPayload {
+    isCompleted: boolean;
+}
 
 export const getStoriesByProject = async (
     projectId: string,
@@ -94,7 +115,6 @@ export const getStoriesByProject = async (
 
     return response.data.data;
 };
-
 
 export const getStoriesByEpic = async (
     projectId: string,
@@ -146,6 +166,19 @@ export const updateStory = async (
     return response.data.data;
 };
 
+export const updateStoryAcceptance = async (
+    projectId: string,
+    storyId: string,
+    payload: StoryAcceptancePayload,
+): Promise<Story> => {
+    const response = await AxiosInstance.patch(
+        API_ROUTES.STORY.UPDATE_STORY_ACCEPTANCE(projectId, storyId),
+        payload,
+    );
+
+    return response.data.data;
+};
+
 export const archiveStory = async (
     projectId: string,
     storyId: string,
@@ -155,4 +188,20 @@ export const archiveStory = async (
     );
 
     return response.data.data;
+};
+
+export const updateAcceptanceCriterion = async (
+    projectId: string,
+    storyId: string,
+    criterionId: string,
+    payload: UpdateAcceptanceCriterionPayload,
+): Promise<void> => {
+    await AxiosInstance.patch(
+        API_ROUTES.STORY.UPDATE_ACCEPTANCE_CRITERION(
+            projectId,
+            storyId,
+            criterionId,
+        ),
+        payload,
+    );
 };

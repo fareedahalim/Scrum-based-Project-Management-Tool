@@ -6,7 +6,6 @@ import { ITeamRepository } from "../../../domain/interfaces/repositories/Team/IT
 import { CreateTeamDTO } from "../../dtos/team/requestDTOs/CreateTeamDTO";
 import { TeamResponseDTO } from "../../dtos/team/responseDTOs/TeamResponseDTO";
 import { TEAM_ERRORS } from "../../../domain/constants/errorMessages";
-import { USER_ERRORS } from "../../../domain/constants/errorMessages";
 
 import { IUserRepository } from "../../../domain/interfaces/repositories/User/IUserRepository";
 import { ITeamEntity } from "../../../domain/entities/Team/ITeamEntity";

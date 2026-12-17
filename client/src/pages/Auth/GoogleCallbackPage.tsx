@@ -12,6 +12,7 @@ import { setAccessToken } from "../../store/slice/tokenSlice";
 import { setUser } from "../../store/slice/authSlice";
 
 import { getOrganization } from "../../services/Organization/organizationService";
+import { isAxiosError } from "axios";
 
 const GoogleCallbackPage = () => {
     const navigate = useNavigate();
@@ -57,24 +58,25 @@ const GoogleCallbackPage = () => {
                         replace: true,
                     });
 
-                } catch (organizationError: any) {
+               } catch (organizationError) {
 
-                    // Organization does not exist
-                    if (
-                        organizationError?.response?.status === 404
-                    ) {
-                        navigate(
-                            FRONTEND_ROUTES.ORGANIZATION_SETUP,
-                            {
-                                replace: true,
-                            }
-                        );
+    // Organization does not exist
+    if (
+        isAxiosError(organizationError) &&
+        organizationError.response?.status === 404
+    ) {
+        navigate(
+            FRONTEND_ROUTES.ORGANIZATION_SETUP,
+            {
+                replace: true,
+            }
+        );
 
-                        return;
-                    }
+        return;
+    }
 
-                    throw organizationError;
-                }
+    throw organizationError;
+}
 
             } catch (error) {
                 console.error(

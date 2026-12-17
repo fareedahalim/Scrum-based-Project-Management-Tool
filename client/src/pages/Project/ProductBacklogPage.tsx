@@ -1,6 +1,7 @@
 
 import {
     useEffect,
+    useMemo,
     useState,
     type FormEvent,
 } from "react";
@@ -36,7 +37,9 @@ import {
 
 import {
     useGetStoriesByProject,
+    useUpdateAcceptanceCriterion,
     useUpdateStory,
+    useUpdateStoryAcceptance,
 } from "../../hooks/Story/StoryHook";
 
 import type {
@@ -53,6 +56,10 @@ import type {
     StoryStatus,
 } from "../../services/Story/storyService";
 import ScheduleSprintPlanningModal from "../../components/modals/Meeting/ScheduleSprintPlanningModal";
+
+import { useGetTasksByProject } from "../../hooks/Task/TaskHook";
+import { calculateStoryProgress } from "../../utils/storyProgress";
+import StoryProgressBar from "../../components/Story/StoryProgressBar";
 
 type ReadinessCheck = {
     id: string;
@@ -176,6 +183,13 @@ const storyPriorityClasses: Record<StoryPriority, string> = {
 const storyStatusClasses: Record<StoryStatus, string> = {
     DRAFT: "bg-slate-100 text-slate-700",
     READY: "bg-emerald-100 text-emerald-700",
+    DONE: "bg-blue-100 text-blue-700",
+};
+
+const acceptanceStatusClasses = {
+    PENDING: "bg-amber-100 text-amber-800",
+    ACCEPTED: "bg-emerald-100 text-emerald-800",
+    REJECTED: "bg-red-100 text-red-800",
 };
 
 const formatDate = (date: string | null): string => {
@@ -273,10 +287,26 @@ export default function ProductBacklogPage() {
         page: 1,
         limit: 100,
     });
+
+    // Project Tasks
+    const {
+        data: projectTasks,
+        isLoading: isTasksLoading,
+        isError: isTasksError,
+        error: tasksError,
+        refetch: refetchTasks,
+    } = useGetTasksByProject(projectId);
+
     const createEpicMutation = useCreateEpic(projectId);
     const updateEpicMutation = useUpdateEpic(projectId);
     const archiveEpicMutation = useArchiveEpic(projectId);
     const updateStoryMutation = useUpdateStory(projectId);
+
+    const updateAcceptanceMutation =
+        useUpdateStoryAcceptance(projectId);
+
+    const updateCriterionMutation =
+        useUpdateAcceptanceCriterion(projectId);
 
     // Epic modal state
     const [isFormOpen, setIsFormOpen] = useState(false);
@@ -312,7 +342,30 @@ export default function ProductBacklogPage() {
     const allEpics = epics ?? [];
 
     const allStories: Story[] = stories?.stories ?? [];
-    const pagination = stories?.pagination;
+
+
+    const tasksByStory = useMemo(() => {
+        const groupedTasks = new Map<
+            string,
+            NonNullable<typeof projectTasks>
+        >();
+
+        (projectTasks ?? []).forEach((task) => {
+            const storyId = String(task.storyId);
+
+            const existingTasks = groupedTasks.get(storyId);
+
+            if (existingTasks) {
+                existingTasks.push(task);
+            } else {
+                groupedTasks.set(storyId, [task]);
+            }
+        });
+
+        return groupedTasks;
+    }, [projectTasks]);
+
+
     const currentUserId = currentUser
         ? "id" in currentUser
             ? String(currentUser.id)
@@ -397,6 +450,7 @@ export default function ProductBacklogPage() {
             refetchMembers(),
             refetchEpics(),
             refetchStories(),
+            refetchTasks(),
         ]);
     };
 
@@ -625,6 +679,14 @@ export default function ProductBacklogPage() {
     // --------------------------------------------------
     // Story Definition of Ready
     // --------------------------------------------------
+    // Story acceptance review
+    const [rejectingStory, setRejectingStory] =
+        useState<Story | null>(null);
+
+    const [rejectionFeedback, setRejectionFeedback] =
+        useState("");
+
+    const [acceptanceError, setAcceptanceError] = useState("");
 
     const openReadinessReview = (story: Story) => {
         setReviewingStory(story);
@@ -712,6 +774,69 @@ export default function ProductBacklogPage() {
         }
     };
 
+    // --------------------------------------------------
+    // Story acceptance handlers
+    // --------------------------------------------------
+
+    const handleAcceptStory = async (story: Story) => {
+        if (
+            !isProductOwner ||
+            story.status !== "DONE" ||
+            updateAcceptanceMutation.isPending
+        ) {
+            return;
+        }
+
+        setAcceptanceError("");
+
+        try {
+            await updateAcceptanceMutation.mutateAsync({
+                storyId: story._id,
+                payload: {
+                    decision: "ACCEPT",
+                },
+            });
+        } catch (error) {
+            setAcceptanceError(getErrorMessage(error));
+        }
+    };
+
+    const handleRejectStory = async () => {
+        if (
+            !rejectingStory ||
+            !rejectionFeedback.trim() ||
+            updateAcceptanceMutation.isPending
+        ) {
+            return;
+        }
+
+        setAcceptanceError("");
+
+        try {
+            await updateAcceptanceMutation.mutateAsync({
+                storyId: rejectingStory._id,
+                payload: {
+                    decision: "REJECT",
+                    feedback: rejectionFeedback.trim(),
+                },
+            });
+
+            setRejectingStory(null);
+            setRejectionFeedback("");
+            setAcceptanceError("");
+        } catch (error) {
+            setAcceptanceError(getErrorMessage(error));
+        }
+    };
+
+    const closeRejectModal = () => {
+        if (updateAcceptanceMutation.isPending) return;
+
+        setRejectingStory(null);
+        setRejectionFeedback("");
+        setAcceptanceError("");
+    };
+
     const openCreateStory = (epicId: string) => {
         navigate(
             `/projects/${projectId}/stories?epicId=${encodeURIComponent(
@@ -736,7 +861,8 @@ export default function ProductBacklogPage() {
         isProjectLoading ||
         isMembersLoading ||
         isEpicsLoading ||
-        isStoriesLoading
+        isStoriesLoading ||
+        isTasksLoading
     ) {
         return (
             <div className="flex min-h-64 items-center justify-center gap-3 text-slate-600">
@@ -750,13 +876,15 @@ export default function ProductBacklogPage() {
         isProjectError ||
         isMembersError ||
         isEpicsError ||
-        isStoriesError
+        isStoriesError ||
+        isTasksError
     ) {
         const error =
             projectError ??
             membersError ??
             epicsError ??
-            storiesError;
+            storiesError ??
+            tasksError;
 
         return (
             <div className="rounded-xl border border-red-200 bg-white p-6">
@@ -1289,8 +1417,14 @@ export default function ProductBacklogPage() {
                                         </div>
                                     ) : (
                                         <div className="space-y-2">
-                                            {epicStories.map(
-                                                (story: Story) => (
+                                            {epicStories.map((story: Story) => {
+                                                const storyTasks =
+                                                    tasksByStory.get(String(story._id)) ?? [];
+
+                                                const storyProgress =
+                                                    calculateStoryProgress(storyTasks);
+
+                                                return (
                                                     <div
                                                         key={story._id}
                                                         className="rounded-lg border border-slate-200 p-3 transition hover:border-slate-300 hover:bg-slate-50 sm:p-4"
@@ -1303,15 +1437,26 @@ export default function ProductBacklogPage() {
                                                                     </span>
 
                                                                     <span
-                                                                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${storyStatusClasses[story.status]}`}
+                                                                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${storyStatusClasses[story.status]
+                                                                            }`}
                                                                     >
                                                                         {story.status}
                                                                     </span>
 
                                                                     <span
-                                                                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${storyPriorityClasses[story.priority]}`}
+                                                                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${storyPriorityClasses[story.priority]
+                                                                            }`}
                                                                     >
                                                                         {story.priority}
+                                                                    </span>
+
+                                                                    <span
+                                                                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${acceptanceStatusClasses[story.acceptanceStatus]
+                                                                            }`}
+                                                                    >
+                                                                        {story.acceptanceStatus === "PENDING"
+                                                                            ? "Awaiting acceptance"
+                                                                            : story.acceptanceStatus}
                                                                     </span>
 
                                                                     {story.isArchived && (
@@ -1368,7 +1513,145 @@ export default function ProductBacklogPage() {
                                                                         ),
                                                                     )}
                                                                 </div>
+
+                                                                {/* Story Task Progress */}
+                                                                <StoryProgressBar
+                                                                    progress={storyProgress}
+                                                                    showBreakdown={true}
+                                                                />
+
+                                                                {/* Acceptance Criteria Checklist */}
+                                                                {story.status === "DONE" &&
+                                                                    story.acceptanceCriteria.length > 0 && (
+                                                                        <div className="mt-4 rounded-lg border border-slate-200 bg-white p-3">
+                                                                            <div className="mb-3 flex items-center justify-between">
+                                                                                <h5 className="text-sm font-semibold text-slate-800">
+                                                                                    Acceptance Criteria
+                                                                                </h5>
+
+                                                                                <span className="text-xs text-slate-500">
+                                                                                    {
+                                                                                        story.acceptanceCriteria.filter(
+                                                                                            (criterion) => criterion.isCompleted,
+                                                                                        ).length
+                                                                                    } / {story.acceptanceCriteria.length} completed
+                                                                                </span>
+                                                                            </div>
+
+                                                                            <div className="space-y-2">
+                                                                                {story.acceptanceCriteria.map((criterion) => (
+                                                                                    <label
+                                                                                        key={criterion.id}
+                                                                                        className={`flex items-start gap-3 rounded-lg border p-3 ${criterion.isCompleted
+                                                                                            ? "border-emerald-200 bg-emerald-50"
+                                                                                            : "border-slate-200 bg-slate-50"
+                                                                                            } ${isProductOwner && story.acceptanceStatus !== "ACCEPTED"
+                                                                                                ? "cursor-pointer"
+                                                                                                : "cursor-not-allowed"
+                                                                                            }`}
+                                                                                    >
+                                                                                        <input
+                                                                                            type="checkbox"
+                                                                                            checked={criterion.isCompleted}
+                                                                                            disabled={
+                                                                                                !isProductOwner ||
+                                                                                                story.acceptanceStatus === "ACCEPTED" ||
+                                                                                                updateCriterionMutation.isPending
+                                                                                            }
+                                                                                            onChange={async (event) => {
+                                                                                                try {
+                                                                                                    await updateCriterionMutation.mutateAsync({
+                                                                                                        storyId: story._id,
+                                                                                                        criterionId: criterion.id,
+                                                                                                        payload: {
+                                                                                                            isCompleted: event.target.checked,
+                                                                                                        },
+                                                                                                    });
+                                                                                                } catch (error) {
+                                                                                                    setAcceptanceError(
+                                                                                                        getErrorMessage(error),
+                                                                                                    );
+                                                                                                }
+                                                                                            }}
+                                                                                            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                                                                                        />
+
+                                                                                        <span
+                                                                                            className={`text-sm ${criterion.isCompleted
+                                                                                                ? "text-emerald-800"
+                                                                                                : "text-slate-700"
+                                                                                                }`}
+                                                                                        >
+                                                                                            {criterion.description}
+                                                                                        </span>
+
+                                                                                        {criterion.isCompleted && (
+                                                                                            <CheckCircle2 className="ml-auto h-4 w-4 shrink-0 text-emerald-600" />
+                                                                                        )}
+                                                                                    </label>
+                                                                                ))}
+                                                                            </div>
+
+                                                                            {!isProductOwner && (
+                                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                                    Only the assigned Product Owner can update acceptance criteria.
+                                                                                </p>
+                                                                            )}
+                                                                        </div>
+                                                                    )}
+
+                                                                {story.acceptanceStatus === "REJECTED" &&
+                                                                    story.acceptanceFeedback && (
+                                                                        <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
+                                                                            <p className="text-xs font-semibold text-red-800">
+                                                                                Product Owner Feedback
+                                                                            </p>
+
+                                                                            <p className="mt-1 whitespace-pre-wrap text-sm text-red-700">
+                                                                                {story.acceptanceFeedback}
+                                                                            </p>
+                                                                        </div>
+                                                                    )}
+
+                                                                {story.acceptanceStatus === "ACCEPTED" &&
+                                                                    story.acceptedAt && (
+                                                                        <p className="mt-2 text-xs text-emerald-700">
+                                                                            Accepted on {formatDate(story.acceptedAt)}
+                                                                        </p>
+                                                                    )}
+
+                                                                {isProductOwner &&
+                                                                    !story.isArchived &&
+                                                                    story.status === "DONE" &&
+                                                                    story.acceptanceStatus !== "ACCEPTED" && (
+                                                                        <div className="mt-3 flex flex-wrap items-center gap-2">                                                                            <button
+                                                                            type="button"
+                                                                            onClick={() => handleAcceptStory(story)}
+                                                                            disabled={updateAcceptanceMutation.isPending}
+                                                                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                                                        >
+                                                                            <CheckCircle2 className="h-4 w-4" />
+                                                                            Accept
+                                                                        </button>
+
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => {
+                                                                                    setRejectingStory(story);
+                                                                                    setRejectionFeedback("");
+                                                                                    setAcceptanceError("");
+                                                                                }}
+                                                                                disabled={updateAcceptanceMutation.isPending}
+                                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
+                                                                            >
+                                                                                <X className="h-4 w-4" />
+                                                                                Reject
+                                                                            </button>
+                                                                        </div>
+                                                                    )}
+
                                                             </div>
+
 
 
                                                             {canManageBacklog &&
@@ -1406,8 +1689,8 @@ export default function ProductBacklogPage() {
                                                                 )}
                                                         </div>
                                                     </div>
-                                                ),
-                                            )}
+                                                );
+                                            })}
                                         </div>
                                     )}
                                 </div>
@@ -1746,6 +2029,23 @@ export default function ProductBacklogPage() {
                 </div>
             )}
 
+            {acceptanceError && !rejectingStory && (
+                <div
+                    role="alert"
+                    className="flex items-start justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                >
+                    <p>{acceptanceError}</p>
+
+                    <button
+                        type="button"
+                        onClick={() => setAcceptanceError("")}
+                        aria-label="Dismiss acceptance error"
+                    >
+                        <X className="h-4 w-4" />
+                    </button>
+                </div>
+            )}
+
             {/* Archive epic confirmation */}
             {archivingEpic && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -1783,6 +2083,8 @@ export default function ProductBacklogPage() {
                                 {actionError}
                             </p>
                         )}
+
+
 
                         <div className="mt-6 flex justify-end gap-3">
                             <button
@@ -2073,6 +2375,109 @@ export default function ProductBacklogPage() {
                         </p>
                     </div>
 
+                </div>
+            )}
+
+            {/* Story rejection modal */}
+            {rejectingStory && (
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="reject-story-title"
+                        className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+                    >
+                        <div className="flex items-start justify-between gap-3">
+                            <div>
+                                <h2
+                                    id="reject-story-title"
+                                    className="text-xl font-bold text-slate-900"
+                                >
+                                    Reject User Story
+                                </h2>
+
+                                <p className="mt-1 text-sm text-slate-500">
+                                    {rejectingStory.key} — {rejectingStory.title}
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={closeRejectModal}
+                                disabled={updateAcceptanceMutation.isPending}
+                                aria-label="Close rejection modal"
+                                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+
+                        <div className="mt-5">
+                            <label
+                                htmlFor="rejection-feedback"
+                                className="mb-2 block text-sm font-medium text-slate-700"
+                            >
+                                Rejection feedback *
+                            </label>
+
+                            <textarea
+                                id="rejection-feedback"
+                                rows={5}
+                                maxLength={1000}
+                                value={rejectionFeedback}
+                                onChange={(event) => {
+                                    setRejectionFeedback(event.target.value);
+                                    setAcceptanceError("");
+                                }}
+                                placeholder="Explain why this story is not accepted and what needs to be improved..."
+                                disabled={updateAcceptanceMutation.isPending}
+                                className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500 disabled:bg-slate-100"
+                            />
+
+                            <p className="mt-1 text-right text-xs text-slate-500">
+                                {rejectionFeedback.length}/1000 characters
+                            </p>
+                        </div>
+
+                        {acceptanceError && (
+                            <div
+                                role="alert"
+                                className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                            >
+                                {acceptanceError}
+                            </div>
+                        )}
+
+                        <div className="mt-5 flex justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={closeRejectModal}
+                                disabled={updateAcceptanceMutation.isPending}
+                                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={handleRejectStory}
+                                disabled={
+                                    rejectionFeedback.trim().length < 3 ||
+                                    rejectionFeedback.trim().length > 1000 ||
+                                    updateAcceptanceMutation.isPending
+                                }
+                                className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {updateAcceptanceMutation.isPending && (
+                                    <LoaderCircle className="h-4 w-4 animate-spin" />
+                                )}
+
+                                {updateAcceptanceMutation.isPending
+                                    ? "Rejecting..."
+                                    : "Confirm Rejection"}
+                            </button>
+                        </div>
+                    </div>
                 </div>
             )}
             <ScheduleSprintPlanningModal

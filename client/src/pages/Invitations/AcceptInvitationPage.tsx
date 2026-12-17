@@ -11,6 +11,7 @@ import {
 
 import { useAcceptInvitation } from "../../hooks/Invitation/InvitationHooks";
 import { FRONTEND_ROUTES } from "../../constants/frontendRoutes";
+import { isAxiosError } from "axios";
 
 const AcceptInvitationPage = () => {
   const { token } = useParams<{
@@ -58,13 +59,15 @@ navigate(FRONTEND_ROUTES.LOGIN, {
 });
 
       
-    } catch (error: any) {
-      const message =
-        error?.response?.data?.message ||
-        "Unable to accept invitation";
+   } catch (error) {
+  const message =
+    isAxiosError(error) &&
+    typeof error.response?.data?.message === "string"
+      ? error.response.data.message
+      : "Unable to accept invitation";
 
-      toast.error(message);
-    }
+  toast.error(message);
+}
   };
 
   if (!token) {

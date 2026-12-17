@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Bell, CheckCircle2, TrendingUp } from 'lucide-react';
+import { Bell, TrendingUp } from 'lucide-react';
 // import { Container } from '@/components/layout/Container';
 import { LandingButton } from './LandingButton';
 import { Container } from '../common/Container';

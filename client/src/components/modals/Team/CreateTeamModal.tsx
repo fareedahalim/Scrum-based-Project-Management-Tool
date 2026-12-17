@@ -5,6 +5,7 @@ import {
   useGetAvailableTeamMembers,
 } from "../../../hooks/Team/TeamHook";
 import toast from "react-hot-toast";
+import { isAxiosError } from "axios";
 
 interface CreateTeamModalProps {
   isOpen: boolean;
@@ -62,20 +63,26 @@ const CreateTeamModal = ({
       setLeadId("");
 
       onClose();
-    } catch (error: any) {
-      console.error("Create team error:", error);
-      console.error(
-        "Backend response:",
-        error?.response?.data
-      );
+    } catch (error) {
+  console.error("Create team error:", error);
 
-      const message =
-        error?.response?.data?.message ||
-        error?.response?.data?.error ||
-        "Failed to create team";
+  if (isAxiosError(error)) {
+    console.error("Backend response:", error.response?.data);
+  }
 
-      toast.error(message);
-    }
+  const responseData = isAxiosError(error)
+    ? error.response?.data
+    : undefined;
+
+  const message =
+    typeof responseData?.message === "string"
+      ? responseData.message
+      : typeof responseData?.error === "string"
+        ? responseData.error
+        : "Failed to create team";
+
+  toast.error(message);
+}
   };
 
   const handleClose = () => {

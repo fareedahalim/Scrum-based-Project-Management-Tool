@@ -7,7 +7,7 @@ import {
 } from "@dnd-kit/core";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, Info } from "lucide-react";
 
 import type { RootState } from "../../store/store";
 
@@ -23,6 +23,7 @@ import type { Sprint } from "../../types/sprintTypes";
 
 import BacklogColumn from "./BacklogColumn";
 import { useGetProjectMembers } from "../../hooks/Project/ProjectMemberHook";
+import { isAxiosError } from "axios";
 
 interface SprintBacklogProps {
     projectId: string;
@@ -40,10 +41,17 @@ export default function SprintBacklog({
 
     const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
 
-    const currentUserId = useSelector(
-        (state: RootState) => (state.auth.user as any)?.id
+    const currentUser = useSelector(
+    (state: RootState) => state.auth.user
+);
 
-    );
+const currentUserId = currentUser
+    ? "id" in currentUser
+        ? String(currentUser.id)
+        : "_id" in currentUser
+            ? String(currentUser._id)
+            : ""
+    : "";
 
     const {
         data: sprintBacklog,
@@ -75,6 +83,11 @@ export default function SprintBacklog({
         sprintStatus === "PLANNED" &&
         currentMember?.scrumRole === "SCRUM_MASTER";
 
+    const canCreateTasks =
+        sprintStatus === "ACTIVE" &&
+        currentMember?.status === "ACTIVE" &&
+        currentMember?.scrumRole === "SCRUM_MASTER";
+
     const handleDragStart = (event: DragStartEvent) => {
         setActiveStoryId(String(event.active.id));
     };
@@ -104,14 +117,17 @@ export default function SprintBacklog({
                 onSuccess: () => {
                     toast.success("Story added to Sprint Backlog");
                 },
-                onError: (error: any) => {
-                    const message =
-                        error.response?.data?.message ||
-                        error.message ||
-                        "Failed to add story to Sprint";
+               onError: (error) => {
+    const message =
+        isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : isAxiosError(error)
+                ? error.message
+                : "Failed to add story to Sprint";
 
-                    toast.error(message);
-                },
+    toast.error(message);
+},
             });
         }
 
@@ -123,14 +139,17 @@ export default function SprintBacklog({
                 onSuccess: () => {
                     toast.success("Story moved to Product Backlog");
                 },
-                onError: (error: any) => {
-                    const message =
-                        error.response?.data?.message ||
-                        error.message ||
-                        "Failed to remove story from Sprint";
+                onError: (error) => {
+    const message =
+        isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : isAxiosError(error)
+                ? error.message
+                : "Failed to remove story from Sprint";
 
-                    toast.error(message);
-                },
+    toast.error(message);
+},
             });
         }
     };
@@ -190,13 +209,31 @@ export default function SprintBacklog({
                 </div>
             </div>
 
-           {!canManageBacklog && (
-    <div className="mb-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-700">
-        {sprintStatus === "PLANNED"
-            ? "Only the assigned Scrum Master can move stories."
-            : "Sprint has started or finished. Story movement is disabled. You can still view both backlogs."}
-    </div>
-)}
+            {!canManageBacklog && (
+                <div className="mb-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-700">
+                    {sprintStatus === "PLANNED"
+                        ? "Only the assigned Scrum Master can move stories."
+                        : "Sprint has started or finished. Story movement is disabled. You can still view both backlogs."}
+                </div>
+            )}
+
+           {sprintStatus === "PLANNED" &&
+    storiesInSprint.length > 0 && (
+        <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <Info size={20} className="mt-0.5 text-amber-600" />
+
+            <div>
+                <h3 className="text-sm font-semibold text-amber-900">
+                    Sprint Not Started Yet
+                </h3>
+
+                <p className="mt-1 text-sm text-amber-800">
+                    Start this Sprint to enable task creation and begin
+                    the development workflow.
+                </p>
+            </div>
+        </div>
+    )}
 
             <DndContext
                 onDragStart={handleDragStart}
@@ -209,6 +246,8 @@ export default function SprintBacklog({
                         stories={storiesInProductBacklog}
                         source="product"
                         canDrag={canManageBacklog}
+                        projectId={projectId}
+                        canCreateTask={false}
                     />
 
                     <BacklogColumn
@@ -217,6 +256,8 @@ export default function SprintBacklog({
                         stories={storiesInSprint}
                         source="sprint"
                         canDrag={canManageBacklog}
+                        projectId={projectId}
+                        canCreateTask={canCreateTasks}
                     />
                 </div>
             </DndContext>

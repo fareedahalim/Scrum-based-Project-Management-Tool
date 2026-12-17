@@ -72,6 +72,12 @@ export const ROUTES = {
         UPDATE_STORY: "/projects/:projectId/stories/:storyId",
         ARCHIVE_STORY: "/projects/:projectId/stories/:storyId/archive",
         GET_STORY_BY_ID: "/stories/:storyId",
+        UPDATE_STORY_ACCEPTANCE:
+            "/projects/:projectId/stories/:storyId/acceptance",
+
+        UPDATE_STORY_ACCEPTANCE_Criterion: "/projects/:projectId/stories/:storyId/acceptance-criteria/:criterionId",
+
+
     },
 
     EPIC: {
@@ -111,10 +117,30 @@ export const ROUTES = {
         REMOVE_STORY_FROM_SPRINT:
             "/:projectId/sprints/:sprintId/backlog/:storyId",
 
-       START_SPRINT: "/:projectId/sprints/:sprintId/start",
-       
-       COMPLETE_SPRINT: "/:projectId/sprints/:sprintId/complete",
+        START_SPRINT: "/:projectId/sprints/:sprintId/start",
+
+        COMPLETE_SPRINT: "/:projectId/sprints/:sprintId/complete",
+
+        GET_SPRINT_REPORT: "/:projectId/sprints/:sprintId/report",
     },
+
+
+    TASK: {
+        CREATE_TASK: "/:projectId/tasks",
+        GET_TASKS_BY_STORY: "/:projectId/stories/:storyId/tasks",
+        GET_TASKS_BY_SPRINT: "/:projectId/sprints/:sprintId/tasks",
+        GET_TASKS_BY_PROJECT: "/:projectId/tasks",
+        ASSIGN_TASK: "/:projectId/tasks/assign",
+        UPDATE_TASK: "/:projectId/tasks/:taskId",
+        UPDATE_TASK_STATUS: "/:projectId/tasks/:taskId/status",
+        GET_DEVELOPER_TASKS: "/my-tasks",
+        // Comments
+        CREATE_COMMENT: "/:projectId/tasks/:taskId/comments",
+        GET_COMMENTS: "/:projectId/tasks/:taskId/comments",
+        UPDATE_COMMENT: "/:projectId/tasks/:taskId/comments/:commentId",
+        DELETE_COMMENT: "/:projectId/tasks/:taskId/comments/:commentId",
+    },
+
 
 
 }

@@ -29,6 +29,10 @@ import { ISprintPlanningMeetingRepository } from "../../domain/interfaces/reposi
 import { SprintPlanningMeetingRepository } from "../../infrastructure/database/repositories/Meeting/SprintPlanningMeetingRepository";
 import { ISprintRepository } from "../../domain/interfaces/repositories/Sprint/ISprintRepository";
 import { SprintRepository } from "../../infrastructure/database/repositories/Sprint/SprintRepository";
+import { ITaskRepository } from "../../domain/interfaces/repositories/Task/ITaskRepository";
+import { TaskRepository } from "../../infrastructure/database/repositories/Task/TaskRepository";
+import { CommentRepository } from "../../infrastructure/database/repositories/Task/CommentRepository";
+import { ICommentRepository } from "../../domain/interfaces/repositories/Task/ICommentRepository";
 
 export class RepositoryModule {
     static registerModules(): void {
@@ -91,6 +95,14 @@ export class RepositoryModule {
         container.register<ISprintRepository>("ISprintRepository", {
             useClass: SprintRepository
         })
+
+        container.register<ITaskRepository>("ITaskRepository", {
+            useClass: TaskRepository
+        });
+
+        container.register<ICommentRepository>("ICommentRepository", {
+            useClass: CommentRepository
+        });
 
 
 

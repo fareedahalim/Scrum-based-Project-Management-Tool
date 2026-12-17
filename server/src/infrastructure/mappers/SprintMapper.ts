@@ -3,7 +3,6 @@ import { SprintDocument } from "../database/models/Sprint/SprintModel";
 
 export class SprintMapper {
     static toEntity(doc: SprintDocument): ISprintEntity {
-        const creator = doc.createdBy as any;
 
         return {
             _id: doc._id.toString(),
@@ -16,9 +15,7 @@ export class SprintMapper {
             completedAt: doc.completedAt ?? null,
             capacity: doc.capacity,
             status: doc.status,
-            createdBy: creator?._id
-                ? `${creator.firstName} ${creator.lastName}`.trim()
-                : creator.toString(),
+            createdBy: doc.createdBy.toString(),
             createdAt: doc.createdAt,
             updatedAt: doc.updatedAt,
         };

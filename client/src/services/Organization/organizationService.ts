@@ -1,4 +1,3 @@
-import { data } from "react-router-dom";
 import { AxiosInstance } from "../../axios/axios";
 import { API_ROUTES } from "../../constants/apiRoutes";
 

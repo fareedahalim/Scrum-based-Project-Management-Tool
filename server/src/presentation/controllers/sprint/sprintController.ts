@@ -13,7 +13,7 @@ import { IAddStoryToSprintUseCase } from "../../../application/interface/sprint/
 import { IRemoveStoryFromSprintUseCase } from "../../../application/interface/sprint/IRemoveStoryFromSprintUseCase";
 import { IStartSprintUseCase } from "../../../application/interface/sprint/IStartSprintUseCase";
 import { CreateSprintDTO } from "../../../application/dtos/sprint/requestDTOs/CreateSprintDTO";
-
+import { IGetSprintReportUseCase } from "../../../application/interface/sprint/IGetSprintReportUseCase";
 import { HTTP_STATUS } from "../../../domain/constants/httpStatus";
 import { ERROR_MESSAGES, PROJECT_ERRORS } from "../../../domain/constants/errorMessages";
 
@@ -49,6 +49,9 @@ export class SprintController {
 
         @inject("ICompleteSprintUseCase")
         private readonly _completeSprintUseCase: ICompleteSprintUseCase,
+
+        @inject("IGetSprintReportUseCase")
+        private readonly _getSprintReportUseCase: IGetSprintReportUseCase,
     ) { }
 
 
@@ -493,4 +496,44 @@ export class SprintController {
             sendError(res, status, message);
         }
     };
+
+    // Get Sprint Report
+getSprintReport = async (
+    req: AuthRequest,
+    res: Response
+): Promise<void> => {
+    try {
+        const projectId = req.params.projectId as string;
+        const sprintId = req.params.sprintId as string;
+        const userId = req.user!.userId;
+
+        const report = await this._getSprintReportUseCase.execute(
+            projectId,
+            sprintId,
+            userId
+        );
+
+        sendSuccess(
+            res,
+            HTTP_STATUS.OK,
+            "Sprint report fetched successfully.",
+            report
+        );
+    } catch (error: unknown) {
+        const message =
+            error instanceof Error
+                ? error.message
+                : ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
+
+        let status = HTTP_STATUS.INTERNAL_SERVER_ERROR;
+
+        if (message === "Sprint not found.") {
+            status = HTTP_STATUS.NOT_FOUND;
+        } else if (message === ERROR_MESSAGES.FORBIDDEN) {
+            status = HTTP_STATUS.FORBIDDEN;
+        }
+
+        sendError(res, status, message);
+    }
+};
 }

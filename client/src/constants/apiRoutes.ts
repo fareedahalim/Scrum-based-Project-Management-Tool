@@ -122,6 +122,16 @@ export const API_ROUTES = {
 
         GET_STORY_BY_ID: (storyId: string) =>
             `/stories/${storyId}`,
+
+        UPDATE_STORY_ACCEPTANCE: (projectId: string, storyId: string) =>
+            `/projects/${projectId}/stories/${storyId}/acceptance`,
+
+        UPDATE_ACCEPTANCE_CRITERION: (
+            projectId: string,
+            storyId: string,
+            criterionId: string,
+        ) =>
+            `/projects/${projectId}/stories/${storyId}/acceptance-criteria/${criterionId}`,
     },
 
     NOTIFICATION: {
@@ -181,18 +191,81 @@ export const API_ROUTES = {
         ) => `/projects/${projectId}/sprints/${sprintId}/backlog/${storyId}`,
 
 
-         START_SPRINT: (
-        projectId: string,
-        sprintId: string    
-    ) => `/projects/${projectId}/sprints/${sprintId}/start`,
+        START_SPRINT: (
+            projectId: string,
+            sprintId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/start`,
 
-    COMPLETE_SPRINT: (
-        projectId: string,
-        sprintId: string
-    ) => `/projects/${projectId}/sprints/${sprintId}/complete`,
+        COMPLETE_SPRINT: (
+            projectId: string,
+            sprintId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/complete`,
+
+        GET_SPRINT_REPORT: (
+            projectId: string,
+            sprintId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/report`,
     },
 
-   
+
+    TASK: {
+        CREATE_TASK: (projectId: string) =>
+            `/projects/${projectId}/tasks`,
+
+        GET_DEVELOPER_TASKS: "/projects/my-tasks",
+
+        GET_TASKS_BY_STORY: (
+            projectId: string,
+            storyId: string
+        ) => `/projects/${projectId}/stories/${storyId}/tasks`,
+
+        GET_TASKS_BY_SPRINT: (
+            projectId: string,
+            sprintId: string
+        ) => `/projects/${projectId}/sprints/${sprintId}/tasks`,
+
+        GET_TASKS_BY_PROJECT: (projectId: string) =>
+            `/projects/${projectId}/tasks`,
+
+        ASSIGN_TASK: (projectId: string) =>
+            `/projects/${projectId}/tasks/assign`,
+
+        UPDATE_TASK: (
+            projectId: string,
+            taskId: string
+        ) => `/projects/${projectId}/tasks/${taskId}`,
+
+        UPDATE_TASK_STATUS: (
+            projectId: string,
+            taskId: string
+        ) => `/projects/${projectId}/tasks/${taskId}/status`,
+
+
+        // Comments
+        CREATE_COMMENT: (
+            projectId: string,
+            taskId: string
+        ) => `/projects/${projectId}/tasks/${taskId}/comments`,
+
+        GET_COMMENTS: (
+            projectId: string,
+            taskId: string
+        ) => `/projects/${projectId}/tasks/${taskId}/comments`,
+
+        UPDATE_COMMENT: (
+            projectId: string,
+            taskId: string,
+            commentId: string
+        ) => `/projects/${projectId}/tasks/${taskId}/comments/${commentId}`,
+
+        DELETE_COMMENT: (
+            projectId: string,
+            taskId: string,
+            commentId: string
+        ) => `/projects/${projectId}/tasks/${taskId}/comments/${commentId}`,
+    },
+
+
 
 
 }

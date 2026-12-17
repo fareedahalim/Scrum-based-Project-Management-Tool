@@ -10,7 +10,7 @@ export const MESSAGES = {
         USER_ACTIVATED_SUCCESSFULLY: "User activated successfully",
         USER_UPDATED_SUCCESSFULLY: "User updated successfully",
         GOOGLE_LOGIN_SUCCESSFULLY: "Google login successful",
-PASSWORD_RESET_OTP_SENT: "Password reset OTP sent successfully",
+        PASSWORD_RESET_OTP_SENT: "Password reset OTP sent successfully",
 
     },
 
@@ -33,9 +33,9 @@ PASSWORD_RESET_OTP_SENT: "Password reset OTP sent successfully",
     INVITATION: {
         INVITATION_CREATED_SUCCESSFULLY: "Invitation created successfully",
         INVITATIONS_FETCHED_SUCCESSFULLY: "Invitations fetched successfully",
-INVITATION_RESENT_SUCCESSFULLY: "Invitation resent successfully",
-INVITATION_ACCEPTED_SUCCESSFULLY: "Invitation Accepted sucessfully",
-INVITATION_CANCELLED_SUCCESSFULLY: "Invitation cancelled successfully",
+        INVITATION_RESENT_SUCCESSFULLY: "Invitation resent successfully",
+        INVITATION_ACCEPTED_SUCCESSFULLY: "Invitation Accepted sucessfully",
+        INVITATION_CANCELLED_SUCCESSFULLY: "Invitation cancelled successfully",
     },
 
     TEAM: {
@@ -48,11 +48,11 @@ INVITATION_CANCELLED_SUCCESSFULLY: "Invitation cancelled successfully",
         TEAM_LEAD_CHANGED_SUCCESSFULLY: "Team lead changed successfully",
         TEAM_MEMBERS_FETCHED: "Team Members fetched successfully",
         AVAILABLE_TEAM_MEMBERS_FETCHED_SUCCESSFULLY:
-    "Available team members fetched successfully",
-TEAM_DELETED_SUCCESSFULLY:
-    "Team deleted successfully",
-MY_TEAM_FETCHED_SUCCESSFULLY:
-    "My team fetched successfully",
+            "Available team members fetched successfully",
+        TEAM_DELETED_SUCCESSFULLY:
+            "Team deleted successfully",
+        MY_TEAM_FETCHED_SUCCESSFULLY:
+            "My team fetched successfully",
     },
 
 
@@ -63,10 +63,10 @@ MY_TEAM_FETCHED_SUCCESSFULLY:
         PROJECT_UPDATED_SUCCESSFULLY: "Project updated successfully",
         PROJECT_ARCHIVED_SUCCESSFULLY: "Project archived successfully",
         PROJECT_MEMBERS_FETCHED_SUCCESSFULLY: "Project members fetched successfully",
-PROJECT_MEMBER_ADDED_SUCCESSFULLY: "Project member added successfully",
-PROJECT_MEMBER_ROLE_UPDATED_SUCCESSFULLY: "Project member role updated successfully",
-PROJECT_MEMBER_REMOVED_SUCCESSFULLY: "Project member removed successfully",
-AVAILABLE_PROJECT_MEMBERS_FETCHED_SUCCESSFULLY: "Available project members fetched successfully",
+        PROJECT_MEMBER_ADDED_SUCCESSFULLY: "Project member added successfully",
+        PROJECT_MEMBER_ROLE_UPDATED_SUCCESSFULLY: "Project member role updated successfully",
+        PROJECT_MEMBER_REMOVED_SUCCESSFULLY: "Project member removed successfully",
+        AVAILABLE_PROJECT_MEMBERS_FETCHED_SUCCESSFULLY: "Available project members fetched successfully",
     },
 
 
@@ -77,31 +77,39 @@ AVAILABLE_PROJECT_MEMBERS_FETCHED_SUCCESSFULLY: "Available project members fetch
         STORY_ARCHIVED_SUCCESSFULLY: "Story archived successfully",
     },
 
-    
-EPIC: {
-    EPIC_CREATED_SUCCESSFULLY: "Epic created successfully",
-    EPICS_FETCHED_SUCCESSFULLY: "Epics fetched successfully",
-    EPIC_UPDATED_SUCCESSFULLY: "Epic updated successfully",
-    EPIC_ARCHIVED_SUCCESSFULLY: "Epic archived successfully",
-},
 
-NOTIFICATION: {
-    NOTIFICATIONS_FETCHED_SUCCESSFULLY: "Notifications fetched successfully.",
-    NOTIFICATION_MARKED_AS_READ_SUCCESSFULLY: "Notification marked as read successfully.",
-    ALL_NOTIFICATIONS_MARKED_AS_READ_SUCCESSFULLY: "All notifications marked as read successfully.",
-},
+    EPIC: {
+        EPIC_CREATED_SUCCESSFULLY: "Epic created successfully",
+        EPICS_FETCHED_SUCCESSFULLY: "Epics fetched successfully",
+        EPIC_UPDATED_SUCCESSFULLY: "Epic updated successfully",
+        EPIC_ARCHIVED_SUCCESSFULLY: "Epic archived successfully",
+    },
 
-MEETING: {
-    SPRINT_PLANNING_MEETING_SCHEDULED_SUCCESSFULLY:
-        "Sprint planning meeting scheduled successfully",
-    SPRINT_PLANNING_MEETING_FETCHED_SUCCESSFULLY:
-        "Sprint planning meeting fetched successfully.",
-    SPRINT_PLANNING_MEETING_UPDATED_SUCCESSFULLY:
+    NOTIFICATION: {
+        NOTIFICATIONS_FETCHED_SUCCESSFULLY: "Notifications fetched successfully.",
+        NOTIFICATION_MARKED_AS_READ_SUCCESSFULLY: "Notification marked as read successfully.",
+        ALL_NOTIFICATIONS_MARKED_AS_READ_SUCCESSFULLY: "All notifications marked as read successfully.",
+    },
+
+    MEETING: {
+        SPRINT_PLANNING_MEETING_SCHEDULED_SUCCESSFULLY:
+            "Sprint planning meeting scheduled successfully",
+        SPRINT_PLANNING_MEETING_FETCHED_SUCCESSFULLY:
+            "Sprint planning meeting fetched successfully.",
+        SPRINT_PLANNING_MEETING_UPDATED_SUCCESSFULLY:
             "Sprint Planning meeting updated successfully.",
-    SPRINT_PLANNING_MEETING_CANCELLED_SUCCESSFULLY:
+        SPRINT_PLANNING_MEETING_CANCELLED_SUCCESSFULLY:
             "Sprint Planning meeting cancelled successfully.",
 
-},
+    },
+
+    TASK: {
+        TASK_CREATED_SUCCESSFULLY: "Task created successfully",
+        TASKS_FETCHED_SUCCESSFULLY: "Tasks fetched successfully",
+        TASK_ASSIGNED_SUCCESSFULLY: "Task assigned successfully",
+        TASK_UPDATED_SUCCESSFULLY: "Task updated successfully",
+        TASK_STATUS_UPDATED_SUCCESSFULLY: "Task status updated successfully",
+    },
 
 
 

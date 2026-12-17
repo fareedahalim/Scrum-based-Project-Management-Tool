@@ -5,6 +5,7 @@ import { organizationSchema, type OrganizationFormData } from "../../lib/validat
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { FRONTEND_ROUTES } from "../../constants/frontendRoutes";
+import { isAxiosError } from "axios";
 
 const OrganizationSetupForm = () => {
     
@@ -38,11 +39,15 @@ const OrganizationSetupForm = () => {
                     replace: true,
                 })
             },
-            onError: (error: any) => {
-                const message = error?.response?.data?.message || "Failed to create Organization";
+            onError: (error) => {
+    const message =
+        isAxiosError(error) &&
+        typeof error.response?.data?.message === "string"
+            ? error.response.data.message
+            : "Failed to create Organization";
 
-                toast.error(message)
-            }
+    toast.error(message);
+}
         })
     }
 

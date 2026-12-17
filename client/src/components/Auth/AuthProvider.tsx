@@ -48,7 +48,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
 
         dispatch(setAccessToken(accessToken));
         dispatch(setUser(user));
-      } catch (error) {
+      } catch  {
         console.log("No active login session");
 
         dispatch(clearAccessToken());
